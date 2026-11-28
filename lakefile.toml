@@ -1,5 +1,5 @@
 name = "elementary_cellular_automata"
-version = "0.4.0"
+version = "0.5.0"
 keywords = ["math", "cellular-automata", "elementary-cellular-automata", "learning-theory"]
 
 [leanOptions]
@@ -13,12 +13,12 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.35.0"
+rev = "v4.36.0"
 
 [[require]]
 name = "classical_upstream"
 git = "https://github.com/lividgreen/lean-classical-upstream"
-rev = "v0.5.0"
+rev = "v0.6.0"
 
 # Wolfram Institute's `Rule30PrizeKit` comes with it, inherited; it needs no Mathlib.
 [[require]]

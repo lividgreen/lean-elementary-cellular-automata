@@ -27,8 +27,8 @@ one cell, the new left end, and every window holding it reads `0^a 1^b` before a
 code is unchanged by a step at the state itself (the reduction,
 `Nonautonomous.Semiconj.eq_of_iterate_eq`).
 
-The statement is at table `206`; a law of finite order at the other tables carrying a code is not
-stated.
+The statement is at table `206` here, and at tables `220` and `222` in the modules
+`ECA.ConservedReadings220` and `ECA.ConservedReadings222`.
 
 ## Main results
 
@@ -140,26 +140,26 @@ private theorem runState_window (L a : ℕ) (m : Fin L) :
   omega
 
 /-- **The code's local rule is zero on every window with no `10`**: at table `206`, a sliding block
-code with an injective law, semiconjugate on the growing part of the light cone, reads zero at a
-window of clear cells followed by set cells. -/
-private theorem window_eq_zero_of_injective_law_f206 (n : ℕ) {L : ℕ}
+code whose readings agree at two merging states of the growing part of the light cone, which an
+injective law semiconjugate on it forces, reads zero at a window of clear cells followed by set
+cells. -/
+private theorem window_eq_zero_of_merge_f206 (n : ℕ) {L : ℕ}
     (g : (Fin L → ZMod 2) → ZMod 2) (hg : g 0 = 0)
-    {F : FiniteConfiguration → FiniteConfiguration} (hF : Function.Injective F)
-    (hsq : Nonautonomous.Semiconj (LocalRule.finRule f206 hq206) F
-      (fun _ => FiniteConfiguration.blockCode L g hg)
-      (fun t => lightCone n t ∩
-        Nonautonomous.GrowingPart (LocalRule.finRule f206 hq206) FiniteConfiguration.diam))
+    (hmerge : ∀ T : ℕ, ∀ x ∈ lightCone n T ∩
+        Nonautonomous.GrowingPart (LocalRule.finRule f206 hq206) FiniteConfiguration.diam,
+      ∀ y ∈ lightCone n T ∩
+        Nonautonomous.GrowingPart (LocalRule.finRule f206 hq206) FiniteConfiguration.diam,
+      Nonautonomous.Merges (LocalRule.finRule f206 hq206) x y →
+        FiniteConfiguration.blockCode L g hg x = FiniteConfiguration.blockCode L g hg y)
     (a : ℕ) (ha : a ≤ L) :
     g (fun m : Fin L => if a ≤ (m : ℕ) then 1 else 0) = 0 := by
-  have hadv := Nonautonomous.positivelyInvariant_growingPart
-    (size := FiniteConfiguration.diam) (positivelyInvariant_lightCone_finRule f206 hq206 n)
   have hmem : ∀ b : ℕ, runState L b 0 ∈ lightCone n (L + 2) ∩
       Nonautonomous.GrowingPart (LocalRule.finRule f206 hq206) FiniteConfiguration.diam :=
     fun b => ⟨runState_mem_lightCone n L b 0, by
       rw [growingPart_f206_eq_ne_zero]
       exact runState_ne_zero L b⟩
-  have h := Nonautonomous.Semiconj.merges_invariant hF hadv hsq (L + 2) (runState L a 0) (hmem a)
-    (runState L L 0) (hmem L) (merges_runState L a ha)
+  have h := hmerge (L + 2) (runState L a 0) (hmem a) (runState L L 0) (hmem L)
+    (merges_runState L a ha)
   have h0 := congrArg (fun y : FiniteConfiguration => y 0) h
   simp only [FiniteConfiguration.blockCode_apply] at h0
   have e1 : (fun m : Fin L => runState L a 0 (0 + (m : ℕ))) =
@@ -413,7 +413,10 @@ theorem blockCode_finRule_eq_of_injective_law_f206 (n : ℕ) {L : ℕ}
       Nonautonomous.GrowingPart (LocalRule.finRule f206 hq206) FiniteConfiguration.diam) :
     FiniteConfiguration.blockCode L g hg (LocalRule.finRule f206 hq206 s) =
       FiniteConfiguration.blockCode L g hg s := by
-  have hwin := window_threshold_eq_zero g (window_eq_zero_of_injective_law_f206 n g hg hF hsq)
+  have hadv := Nonautonomous.positivelyInvariant_growingPart
+    (size := FiniteConfiguration.diam) (positivelyInvariant_lightCone_finRule f206 hq206 n)
+  have hwin := window_threshold_eq_zero g (window_eq_zero_of_merge_f206 n g hg
+    (Nonautonomous.Semiconj.merges_invariant hF hadv hsq))
   have hs0 : s ≠ 0 := by
     have h := hs.2
     rw [growingPart_f206_eq_ne_zero] at h
@@ -421,8 +424,6 @@ theorem blockCode_finRule_eq_of_injective_law_f206 (n : ℕ) {L : ℕ}
   obtain ⟨e, r, h1, h2, h3⟩ := exists_endpoints hs0
   obtain ⟨k, hk, hnb⟩ := exists_noBad h1 h2 h3 L
   have hread := blockCode_finRule_iterate_eq g hg hwin h1 h2 h3 hk hnb
-  have hadv := Nonautonomous.positivelyInvariant_growingPart
-    (size := FiniteConfiguration.diam) (positivelyInvariant_lightCone_finRule f206 hq206 n)
   have hit : (LocalRule.finRule f206 hq206)^[k] (LocalRule.finRule f206 hq206 s) =
       LocalRule.finRule f206 hq206 ((LocalRule.finRule f206 hq206)^[k] s) := by
     rw [← Function.iterate_succ_apply, Function.iterate_succ_apply']

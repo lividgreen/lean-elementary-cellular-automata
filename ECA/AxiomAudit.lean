@@ -4,12 +4,19 @@ public import ECA.WolframNumber
 public import ECA.WolframSymmetries
 public import ECA.Surjectivity
 public import ECA.BlockCode
+public import ECA.Rescaling
 public import ECA.CheckerboardFront
 public import ECA.ForcingTables
 public import ECA.HolePairs
 public import ECA.WalledTables
 public import ECA.EndsDetermine
 public import ECA.ConservedReadings
+public import ECA.ConservedReadings220
+public import ECA.ConservedReadings222
+public import ECA.ConservedReadings50
+public import ECA.ConservedReadings202
+public import ECA.ConservedReadingTuples
+public import ECA.TriangleFrame
 
 /-!
 # Axiom audit for the `ECA` library root
@@ -686,3 +693,393 @@ set_option linter.style.longLine false in
 /-- info: 'ECA.blockCode_finRule_eq_of_injective_law_f206_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.blockCode_finRule_eq_of_injective_law_f206_nonvacuous
+
+-- Table `220` fixing every reading of a conserved code under an injective law, with its witness.
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCode_finRule_eq_of_injective_law_f220' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCode_finRule_eq_of_injective_law_f220
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.law_apply_blockCode_eq_of_injective_law_f220' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.law_apply_blockCode_eq_of_injective_law_f220
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCode_finRule_eq_of_injective_law_f220_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCode_finRule_eq_of_injective_law_f220_nonvacuous
+
+-- Table `222` conserving the pattern `10101`, fixing every reading of a conserved code under an
+-- injective law, with its witness.
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCode_finRule_f222' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCode_finRule_f222
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCode_finRule_eq_of_injective_law_f222' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCode_finRule_eq_of_injective_law_f222
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.law_apply_blockCode_eq_of_injective_law_f222' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.law_apply_blockCode_eq_of_injective_law_f222
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCode_finRule_eq_of_injective_law_f222_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCode_finRule_eq_of_injective_law_f222_nonvacuous
+
+-- Tables `50` and `178` fixing every reading of a conserved code under an injective law, at two
+-- steps, with their witnesses.
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCode_finRule_two_eq_of_injective_law_f50' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCode_finRule_two_eq_of_injective_law_f50
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.law_apply_law_apply_blockCode_eq_of_injective_law_f50' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.law_apply_law_apply_blockCode_eq_of_injective_law_f50
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCode_finRule_two_eq_of_injective_law_f50_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCode_finRule_two_eq_of_injective_law_f50_nonvacuous
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCode_finRule_two_eq_of_injective_law_f178' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCode_finRule_two_eq_of_injective_law_f178
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.law_apply_law_apply_blockCode_eq_of_injective_law_f178' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.law_apply_law_apply_blockCode_eq_of_injective_law_f178
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCode_finRule_two_eq_of_injective_law_f178_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCode_finRule_two_eq_of_injective_law_f178_nonvacuous
+
+-- Tables `202` and `216` fixing every reading of a conserved code under an injective law, with
+-- their witnesses.
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCode_finRule_eq_of_injective_law_f202' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCode_finRule_eq_of_injective_law_f202
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.law_apply_blockCode_eq_of_injective_law_f202' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.law_apply_blockCode_eq_of_injective_law_f202
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCode_finRule_eq_of_injective_law_f202_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCode_finRule_eq_of_injective_law_f202_nonvacuous
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCode_finRule_eq_of_injective_law_f216' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCode_finRule_eq_of_injective_law_f216
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.law_apply_blockCode_eq_of_injective_law_f216' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.law_apply_blockCode_eq_of_injective_law_f216
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCode_finRule_eq_of_injective_law_f216_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCode_finRule_eq_of_injective_law_f216_nonvacuous
+
+-- The readings of a tuple of conserved codes.
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCodes_finRule_eq_of_injective_law_f206' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCodes_finRule_eq_of_injective_law_f206
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCodes_finRule_eq_of_injective_law_f220' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCodes_finRule_eq_of_injective_law_f220
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCodes_finRule_eq_of_injective_law_f222' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCodes_finRule_eq_of_injective_law_f222
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCodes_finRule_eq_of_injective_law_f202' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCodes_finRule_eq_of_injective_law_f202
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCodes_finRule_eq_of_injective_law_f216' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCodes_finRule_eq_of_injective_law_f216
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCodes_finRule_two_eq_of_injective_law_f50' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCodes_finRule_two_eq_of_injective_law_f50
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCodes_finRule_two_eq_of_injective_law_f178' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCodes_finRule_two_eq_of_injective_law_f178
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCodes_finRule_eq_of_injective_law_f206_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCodes_finRule_eq_of_injective_law_f206_nonvacuous
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCodes_finRule_eq_of_injective_law_f220_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCodes_finRule_eq_of_injective_law_f220_nonvacuous
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCodes_finRule_eq_of_injective_law_f222_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCodes_finRule_eq_of_injective_law_f222_nonvacuous
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCodes_finRule_eq_of_injective_law_f202_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCodes_finRule_eq_of_injective_law_f202_nonvacuous
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCodes_finRule_eq_of_injective_law_f216_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCodes_finRule_eq_of_injective_law_f216_nonvacuous
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCodes_finRule_two_eq_of_injective_law_f50_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCodes_finRule_two_eq_of_injective_law_f50_nonvacuous
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.blockCodes_finRule_two_eq_of_injective_law_f178_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.blockCodes_finRule_two_eq_of_injective_law_f178_nonvacuous
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.FiniteConfiguration.slipCodes_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.FiniteConfiguration.slipCodes_zero
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.FiniteConfiguration.blockCodes_slipCodes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.FiniteConfiguration.blockCodes_slipCodes
+
+-- The growing part at tables `202` and `216`, a single set cell, and rescalings (`ECA/BlockCode.lean`,
+-- `ECA/Rescaling.lean`).
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.LocalRule.not_mem_growingPart_of_noPair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.LocalRule.not_mem_growingPart_of_noPair
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.growingPart_f202_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.growingPart_f202_eq
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.growingPart_f216_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.growingPart_f216_eq
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.single_not_mem_growingPart_f202' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.single_not_mem_growingPart_f202
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.single_not_mem_growingPart_f216' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.single_not_mem_growingPart_f216
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.single_not_mem_growingPart_f202_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.single_not_mem_growingPart_f202_nonvacuous
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.FiniteConfiguration.IsLocalMap.support_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.FiniteConfiguration.IsLocalMap.support_subset
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.SimulatedUpToRescaling.refl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.SimulatedUpToRescaling.refl
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.not_rescaling_f222_f254' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.not_rescaling_f222_f254
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.not_rescaling_f222_f254_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.not_rescaling_f222_f254_nonvacuous
+
+-- The triangle of rule `90` and its edge frame.
+/-- info: 'ECA.triangleFrame_agrees' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.triangleFrame_agrees
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.observedColumn_eq_zero_of_triangleFrame' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.observedColumn_eq_zero_of_triangleFrame
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.observedColumn_eq_zero_of_triangleFrame_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.observedColumn_eq_zero_of_triangleFrame_nonvacuous
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.not_eventuallyPeriodic_observedColumn_of_triangleFrame_mirror' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.not_eventuallyPeriodic_observedColumn_of_triangleFrame_mirror
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.not_eventuallyPeriodic_observedColumn_of_triangleFrame_mirror_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.not_eventuallyPeriodic_observedColumn_of_triangleFrame_mirror_nonvacuous
+
+/-- info: 'ECA.triangleFrameStep_getD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.triangleFrameStep_getD
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.exists_triangleFrame_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.exists_triangleFrame_of_cert
+
+/-- info: 'ECA.triangleSeed_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.triangleSeed_apply
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.exists_triangleFrame_seed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.exists_triangleFrame_seed
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.exists_mirrorFrame_seed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.exists_mirrorFrame_seed
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.eventuallyPeriodic_observedColumn_zero_of_triangleFrameCert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.eventuallyPeriodic_observedColumn_zero_of_triangleFrameCert
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.not_eventuallyPeriodic_observedColumn_zero_of_mirrorFrameCert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.not_eventuallyPeriodic_observedColumn_zero_of_mirrorFrameCert
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.eventuallyPeriodic_observedColumn_min_f82_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.eventuallyPeriodic_observedColumn_min_f82_triangle
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.eventuallyPeriodic_observedColumn_min_f210_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.eventuallyPeriodic_observedColumn_min_f210_triangle
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.not_eventuallyPeriodic_observedColumn_min_f26_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.not_eventuallyPeriodic_observedColumn_min_f26_triangle
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.not_eventuallyPeriodic_observedColumn_min_f154_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.not_eventuallyPeriodic_observedColumn_min_f154_triangle
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.triangleFrame_agrees_of_oneParity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.triangleFrame_agrees_of_oneParity
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.eventuallyPeriodic_observedColumn_iff_of_triangleFrame_oneParity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.eventuallyPeriodic_observedColumn_iff_of_triangleFrame_oneParity
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.eventuallyPeriodic_observedColumn_iff_of_triangleFrame_oneParity_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.eventuallyPeriodic_observedColumn_iff_of_triangleFrame_oneParity_nonvacuous
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.eventuallyPeriodic_observedColumn_iff_of_triangleFrame_oneParity_mirror' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.eventuallyPeriodic_observedColumn_iff_of_triangleFrame_oneParity_mirror
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.eventuallyPeriodic_observedColumn_iff_of_triangleFrame_oneParity_mirror_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.eventuallyPeriodic_observedColumn_iff_of_triangleFrame_oneParity_mirror_nonvacuous
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.triangleSeed_eq_listSeed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.triangleSeed_eq_listSeed
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.iterate_triangleSeed_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.iterate_triangleSeed_apply
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.not_eventuallyPeriodic_observedColumn_zero_of_parityAnchorCert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.not_eventuallyPeriodic_observedColumn_zero_of_parityAnchorCert
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.not_eventuallyPeriodic_observedColumn_zero_of_parityAnchorMirrorCert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.not_eventuallyPeriodic_observedColumn_zero_of_parityAnchorMirrorCert
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.not_eventuallyPeriodic_observedColumn_min_f82_parityAnchor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.not_eventuallyPeriodic_observedColumn_min_f82_parityAnchor
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.not_eventuallyPeriodic_observedColumn_min_f210_parityAnchor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.not_eventuallyPeriodic_observedColumn_min_f210_parityAnchor
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.not_eventuallyPeriodic_observedColumn_min_f26_parityAnchor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.not_eventuallyPeriodic_observedColumn_min_f26_parityAnchor
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.not_eventuallyPeriodic_observedColumn_min_f154_parityAnchor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.not_eventuallyPeriodic_observedColumn_min_f154_parityAnchor
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.not_triangleFrameCert_f82_zero_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.not_triangleFrameCert_f82_zero_two
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.observedColumn_f82_zero_two_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.observedColumn_f82_zero_two_ne_zero

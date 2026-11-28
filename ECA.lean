@@ -46,6 +46,7 @@ public import ECA.RationalRayRate
 public import ECA.RationalRayRule90
 public import ECA.RationalRaySeeds
 public import ECA.RationalRayZero
+public import ECA.Rescaling
 public import ECA.ReproducedPatterns
 public import ECA.ReproductionBracket
 public import ECA.ReproductionClassification
@@ -73,6 +74,11 @@ public import ECA.Rule126Difference
 public import ECA.Rule146AsRule18
 public import ECA.ConservedCodeTransfer
 public import ECA.ConservedReadings
+public import ECA.ConservedReadings220
+public import ECA.ConservedReadings222
+public import ECA.ConservedReadings50
+public import ECA.ConservedReadings202
+public import ECA.ConservedReadingTuples
 public import ECA.Rule18Clearing
 public import ECA.Rule26Clearing
 public import ECA.Rule26Fronts
@@ -84,6 +90,7 @@ public import ECA.StretchColumns
 public import ECA.Surjectivity
 public import ECA.SurjectivityCert
 public import ECA.TranslationClasses
+public import ECA.TriangleFrame
 public import ECA.WalledTables
 public import ECA.WindowCount
 public import ECA.WolframNumber

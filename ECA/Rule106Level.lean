@@ -248,19 +248,19 @@ private theorem local_bad_one (G : ℤ → ZMod 2)
     Int.reduceAdd, Int.reduceSub, Int.reduceMod, Int.reduceDiv, Int.reduceNeg, ↓reduceIte]
     at c3 c4 c5 c6 c7 ⊢
   clear c
-  all_goals generalize G (-5) = x0 at *
-  all_goals generalize G (-4) = x1 at *
-  all_goals generalize G (-3) = x2 at *
-  all_goals generalize G (-2) = x3 at *
-  all_goals generalize G (-1) = x4 at *
-  all_goals generalize G 0 = x5 at *
-  all_goals generalize G 1 = x6 at *
-  all_goals generalize G 2 = x7 at *
-  all_goals generalize G 3 = x8 at *
-  all_goals generalize G 4 = x9 at *
-  all_goals revert c3 c4 c5 c6 c7 g0 g1 g2
-  all_goals revert x0 x1 x2 x3 x4 x5 x6 x7 x8 x9
-  all_goals decide +kernel
+  generalize G (-5) = x0 at *
+  generalize G (-4) = x1 at *
+  generalize G (-3) = x2 at *
+  generalize G (-2) = x3 at *
+  generalize G (-1) = x4 at *
+  generalize G 0 = x5 at *
+  generalize G 1 = x6 at *
+  generalize G 2 = x7 at *
+  generalize G 3 = x8 at *
+  generalize G 4 = x9 at *
+  revert c3 c4 c5 c6 c7 g0 g1 g2
+  revert x0 x1 x2 x3 x4 x5 x6 x7 x8 x9
+  decide +kernel
 
 set_option synthInstance.maxSize 1000 in
 private theorem local_bad_two (G : ℤ → ZMod 2)
@@ -277,20 +277,20 @@ private theorem local_bad_two (G : ℤ → ZMod 2)
     Int.reduceAdd, Int.reduceSub, Int.reduceMod, Int.reduceDiv, Int.reduceNeg, ↓reduceIte]
     at c3 c4 c5 c6 c7 c8 ⊢
   clear c
-  all_goals generalize G (-5) = x0 at *
-  all_goals generalize G (-4) = x1 at *
-  all_goals generalize G (-3) = x2 at *
-  all_goals generalize G (-2) = x3 at *
-  all_goals generalize G (-1) = x4 at *
-  all_goals generalize G 0 = x5 at *
-  all_goals generalize G 1 = x6 at *
-  all_goals generalize G 2 = x7 at *
-  all_goals generalize G 3 = x8 at *
-  all_goals generalize G 4 = x9 at *
-  all_goals generalize G 5 = x10 at *
-  all_goals revert c3 c4 c5 c6 c7 c8 g1 g2 g3
-  all_goals revert x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10
-  all_goals decide +kernel
+  generalize G (-5) = x0 at *
+  generalize G (-4) = x1 at *
+  generalize G (-3) = x2 at *
+  generalize G (-2) = x3 at *
+  generalize G (-1) = x4 at *
+  generalize G 0 = x5 at *
+  generalize G 1 = x6 at *
+  generalize G 2 = x7 at *
+  generalize G 3 = x8 at *
+  generalize G 4 = x9 at *
+  generalize G 5 = x10 at *
+  revert c3 c4 c5 c6 c7 c8 g1 g2 g3
+  revert x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10
+  decide +kernel
 
 /-- A difference of the two sides at the shifted window is a difference at the original. -/
 private theorem ne_of_local {w : ℕ → ZMod 2} (a r : ℕ)

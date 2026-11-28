@@ -119,19 +119,24 @@ theorem LocalRule.kinkCountMono_of_atMostOne_nonvacuous :
 theorem kinkCountMono_f18 : KinkCountMono f18 hq18 :=
   agreesOffAdjacent_f18.kinkCountMono f18 (by unfold f18; decide)
 
-private theorem agreesOffAdjacent_f26 : AgreesOffAdjacent f26 := by
+/-- Rule `26` agrees with rule `90` off adjacent cells. -/
+theorem agreesOffAdjacent_f26 : AgreesOffAdjacent f26 := by
   unfold AgreesOffAdjacent f26; decide
 
-private theorem agreesOffAdjacent_f82 : AgreesOffAdjacent f82 := by
+/-- Rule `82` agrees with rule `90` off adjacent cells. -/
+theorem agreesOffAdjacent_f82 : AgreesOffAdjacent f82 := by
   unfold AgreesOffAdjacent f82; decide
 
-private theorem agreesOffAdjacent_f146 : AgreesOffAdjacent f146 := by
+/-- Rule `146` agrees with rule `90` off adjacent cells. -/
+theorem agreesOffAdjacent_f146 : AgreesOffAdjacent f146 := by
   unfold AgreesOffAdjacent f146; decide
 
-private theorem agreesOffAdjacent_f154 : AgreesOffAdjacent f154 := by
+/-- Rule `154` agrees with rule `90` off adjacent cells. -/
+theorem agreesOffAdjacent_f154 : AgreesOffAdjacent f154 := by
   unfold AgreesOffAdjacent f154; decide
 
-private theorem agreesOffAdjacent_f210 : AgreesOffAdjacent f210 := by
+/-- Rule `210` agrees with rule `90` off adjacent cells. -/
+theorem agreesOffAdjacent_f210 : AgreesOffAdjacent f210 := by
   unfold AgreesOffAdjacent f210; decide
 
 /-- Rule `26` never increases the kink count. -/

@@ -10,6 +10,7 @@ public import ECA.StretchColumns
 public import ErgodicTheory.DrivenColumns
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.Data.Nat.Factorization.Basic
+import all ECA.Doubling
 import all ECA.StretchColumns
 import Rule30Open.Analogs.SymmetricAxes
 
@@ -40,7 +41,8 @@ whose edge, on one side, is the corner of the engine.
 
 The classes of rules that step as rule `90` carry the result over: on one-parity seeds
 (`LocalRule.AgreesOffAdjacent`), and on doubled seeds (`LocalRule.DoubledAgree`) at the doubled
-cell, whose even subsequence of times is rule `90`'s column of the undoubled seed.
+cell, whose even subsequence of times is rule `90`'s column of the undoubled seed, and at every
+cell of a nonzero doubled seed, whose odd subsequence of times is a sum of two such columns.
 
 ## Main results
 
@@ -53,6 +55,13 @@ cell, whose even subsequence of times is rule `90`'s column of the undoubled see
 * `not_eventuallyPeriodic_observedColumn_dbl` — at a rule that agrees with rule `90` where two
   adjacent cells are equal, the column of a doubled seed at the doubled cell is not eventually
   periodic when the undoubled seed is not mirror symmetric about the cell.
+* `not_eventuallyPeriodic_observedColumn_dbl_of_ne_zero` — at the same rules, no column of the
+  doubled state of a nonzero finite state is eventually periodic, at any cell, odd ones included
+  and with no symmetry hypothesis ([RuleSpace] §4 Proposition 4.8, row RS-92); its instances
+  `not_eventuallyPeriodic_observedColumn_f94_eleven`,
+  `not_eventuallyPeriodic_observedColumn_f122_eleven` and
+  `not_eventuallyPeriodic_observedColumn_f126_eleven` are the column of the seed `11` at its
+  leftmost cell, at rules `94`, `122` and `126`.
 * `not_eventuallyPeriodic_observedColumn_min_f90`, `not_eventuallyPeriodic_observedColumn_min_f150`,
   `not_eventuallyPeriodic_observedColumn_min_of_oneParity`,
   `not_eventuallyPeriodic_observedColumn_dbl_min` — a seed of two or more set cells is never mirror
@@ -634,6 +643,173 @@ theorem not_eventuallyPeriodic_observedColumn_dbl_nonvacuous :
   have := h 1
   simp at this
 
+/-- An even number of steps of a doubled-agreeing rule on a doubled seed is the doubled orbit of
+rule `90`. -/
+private theorem iterate_two_mul_dbl (f : LocalRule) (hq : f 0 0 0 = 0)
+    (hA : LocalRule.DoubledAgree f) (x : FiniteConfiguration) (k : ℕ) :
+    (finRule f hq)^[2 * k] (dbl x) = dbl ((finRule f90 hq90)^[k] x) := by
+  rw [Function.iterate_mul]
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [Function.iterate_succ_apply' ((finRule f hq)^[2]) k, ih,
+      Function.iterate_succ_apply' (finRule f90 hq90) k, LocalRule.finRule_two_dbl f hq hA]
+
+/-- The even-time and the odd-time subsequences of an eventually periodic sequence are
+eventually periodic. -/
+private theorem eventuallyPeriodic_even_odd (u : ℕ → ZMod 2)
+    (h : DrivenColumns.EventuallyPeriodic u) :
+    DrivenColumns.EventuallyPeriodic (fun k => u (2 * k)) ∧
+      DrivenColumns.EventuallyPeriodic (fun k => u (2 * k + 1)) := by
+  obtain ⟨P, N, hP, hper⟩ := h
+  refine ⟨⟨P, N, hP, fun k hk => ?_⟩, ⟨P, N, hP, fun k hk => ?_⟩⟩
+  · change u (2 * (k + P)) = u (2 * k)
+    rw [show 2 * (k + P) = (2 * k + P) + P by ring]
+    exact (hper _ (by omega)).trans (hper _ (by omega))
+  · change u (2 * (k + P) + 1) = u (2 * k + 1)
+    rw [show 2 * (k + P) + 1 = (2 * k + 1 + P) + P by ring]
+    exact (hper _ (by omega)).trans (hper _ (by omega))
+
+/-- The difference of two eventually periodic sequences is eventually periodic. -/
+private theorem eventuallyPeriodic_sub {u v : ℕ → ZMod 2}
+    (hu : DrivenColumns.EventuallyPeriodic u) (hv : DrivenColumns.EventuallyPeriodic v) :
+    DrivenColumns.EventuallyPeriodic (fun k => u k - v k) :=
+  DrivenColumns.eventuallyPeriodic_comp (DrivenColumns.eventuallyPeriodic_pair hu hv)
+    (fun p : ZMod 2 × ZMod 2 => p.1 - p.2)
+
+/-- A finite configuration invariant under translation by `2` is zero: a set cell would give
+infinitely many. -/
+private theorem eq_zero_of_two_periodic (x : FiniteConfiguration) (h : ∀ i, x (i + 2) = x i) :
+    x = 0 := by
+  by_contra hx
+  obtain ⟨i, hi⟩ := Finsupp.ne_iff.mp hx
+  have hn : ∀ n : ℕ, x (i + 2 * n) = x i := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [show i + 2 * ((n + 1 : ℕ) : ℤ) = (i + 2 * n) + 2 by push_cast; ring, h, ih]
+  have hinf : (x.support : Set ℤ).Infinite := by
+    refine Set.infinite_of_injective_forall_mem (f := fun n : ℕ => i + 2 * (n : ℤ)) ?_ ?_
+    · intro a b hab
+      simp only at hab
+      omega
+    · intro n
+      simp only [Finset.mem_coe, Finsupp.mem_support_iff]
+      rw [hn n]
+      simpa using hi
+  exact hinf x.support.finite_toSet
+
+/-- **Doubled seeds: no column from the doubled state of a nonzero finite state is eventually
+periodic** ([RuleSpace] §4 Proposition 4.8, row RS-92), at every cell and at every rule that agrees
+with rule `90` where two adjacent cells are equal. The even-time subsequence of the column at the
+doubled cell `2 c` (at the cell `2 c + 1`) is rule `90`'s column of the undoubled seed at `c`, and
+the odd-time subsequence is the sum of its columns at `c - 1` and `c` (at `c` and `c + 1`); so the
+columns at two adjacent cells are eventually periodic, the seed is mirror symmetric about both, and
+is invariant under translation by `2`, hence zero. -/
+theorem not_eventuallyPeriodic_observedColumn_dbl_of_ne_zero (f : LocalRule) (hq : f 0 0 0 = 0)
+    (hA : LocalRule.DoubledAgree f) (x : FiniteConfiguration) (hx : x ≠ 0) (j : ℤ) :
+    ¬ DrivenColumns.EventuallyPeriodic (observedColumn (finRule f hq) (dbl x) j) := by
+  intro hper
+  obtain ⟨hE, hO⟩ := eventuallyPeriodic_even_odd _ hper
+  have hodd : ∀ k : ℕ, ∀ i : ℤ, observedColumn (finRule f hq) (dbl x) (2 * i) (2 * k + 1) =
+      observedColumn (finRule f90 hq90) x (i - 1) k + observedColumn (finRule f90 hq90) x i k ∧
+      observedColumn (finRule f hq) (dbl x) (2 * i + 1) (2 * k + 1) =
+      observedColumn (finRule f90 hq90) x i k + observedColumn (finRule f90 hq90) x (i + 1) k := by
+    intro k i
+    unfold observedColumn
+    rw [Function.iterate_succ_apply', iterate_two_mul_dbl f hq hA x k]
+    exact step_dbl hq hA _ i
+  have heven : ∀ k : ℕ, ∀ i : ℤ, observedColumn (finRule f hq) (dbl x) i (2 * k) =
+      observedColumn (finRule f90 hq90) x (i / 2) k := by
+    intro k i
+    unfold observedColumn
+    rw [iterate_two_mul_dbl f hq hA x k, dbl_apply]
+  have hadj : ∃ d : ℤ, DrivenColumns.EventuallyPeriodic (observedColumn (finRule f90 hq90) x d) ∧
+      DrivenColumns.EventuallyPeriodic (observedColumn (finRule f90 hq90) x (d + 1)) := by
+    obtain ⟨c, rfl | rfl⟩ := Int.even_or_odd' j
+    · have hE' : DrivenColumns.EventuallyPeriodic (observedColumn (finRule f90 hq90) x c) := by
+        have e : (fun k => observedColumn (finRule f hq) (dbl x) (2 * c) (2 * k)) =
+            observedColumn (finRule f90 hq90) x c := by
+          funext k
+          rw [heven, show 2 * c / 2 = c by omega]
+        rwa [e] at hE
+      refine ⟨c - 1, ?_, by rwa [sub_add_cancel]⟩
+      have e : (fun k => observedColumn (finRule f hq) (dbl x) (2 * c) (2 * k + 1) -
+          observedColumn (finRule f90 hq90) x c k) =
+          observedColumn (finRule f90 hq90) x (c - 1) := by
+        funext k
+        rw [(hodd k c).1]
+        ring
+      rw [← e]
+      exact eventuallyPeriodic_sub hO hE'
+    · have hE' : DrivenColumns.EventuallyPeriodic (observedColumn (finRule f90 hq90) x c) := by
+        have e : (fun k => observedColumn (finRule f hq) (dbl x) (2 * c + 1) (2 * k)) =
+            observedColumn (finRule f90 hq90) x c := by
+          funext k
+          rw [heven, show (2 * c + 1) / 2 = c by omega]
+        rwa [e] at hE
+      refine ⟨c, hE', ?_⟩
+      have e : (fun k => observedColumn (finRule f hq) (dbl x) (2 * c + 1) (2 * k + 1) -
+          observedColumn (finRule f90 hq90) x c k) =
+          observedColumn (finRule f90 hq90) x (c + 1) := by
+        funext k
+        rw [(hodd k c).2]
+        ring
+      rw [← e]
+      exact eventuallyPeriodic_sub hO hE'
+  obtain ⟨d, h1, h2⟩ := hadj
+  have m1 := (eventuallyPeriodic_observedColumn_f90_iff x d).mp h1
+  have m2 := (eventuallyPeriodic_observedColumn_f90_iff x (d + 1)).mp h2
+  refine hx (eq_zero_of_two_periodic x fun i => ?_)
+  have a := m1 (i - d)
+  have b := m2 (i + 1 - d)
+  rw [show d + (i - d) = i by ring, show d - (i - d) = 2 * d - i by ring] at a
+  rw [show d + 1 + (i + 1 - d) = i + 2 by ring, show d + 1 - (i + 1 - d) = 2 * d - i by ring] at b
+  rw [b, a]
+
+/-- The joint-satisfiability witness for the nonzero doubled transfer: rule `126` is quiescent and
+agrees with rule `90` where two adjacent cells are equal, and the seed at cell `0` is nonzero. -/
+theorem not_eventuallyPeriodic_observedColumn_dbl_of_ne_zero_nonvacuous :
+    f126 0 0 0 = 0 ∧ LocalRule.DoubledAgree f126 ∧
+      (Finsupp.single (0 : ℤ) (1 : ZMod 2) : FiniteConfiguration) ≠ 0 :=
+  ⟨hq126, doubledAgree_f126, Finsupp.single_ne_zero.mpr one_ne_zero⟩
+
+/-- The seed `11` is the doubled state of the single cell. -/
+private theorem listSeed_eleven_eq_dbl :
+    listSeed [1, 1] = dbl (Finsupp.single (0 : ℤ) (1 : ZMod 2)) := by
+  ext j
+  simp only [listSeed, List.length_cons, List.length_nil, zero_add, Nat.reduceAdd,
+    List.getD_eq_getElem?_getD, Finset.sum_range_succ, Finset.range_one, Finset.sum_singleton,
+    Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply, dbl_apply]
+  split_ifs <;> first | rfl | (exfalso; omega)
+
+/-- **Rule `94`: the column from the seed `11` at its leftmost cell is not eventually periodic**
+([RuleSpace] §4 Proposition 4.8, row RS-92), the seed being the doubled state of the single cell. -/
+theorem not_eventuallyPeriodic_observedColumn_f94_eleven :
+    ¬ DrivenColumns.EventuallyPeriodic (observedColumn (finRule f94 hq94) (listSeed [1, 1]) 0) := by
+  rw [listSeed_eleven_eq_dbl]
+  exact not_eventuallyPeriodic_observedColumn_dbl_of_ne_zero f94 hq94 doubledAgree_f94 _
+    (Finsupp.single_ne_zero.mpr one_ne_zero) 0
+
+/-- **Rule `122`: the column from the seed `11` at its leftmost cell is not eventually periodic**
+([RuleSpace] §4 Proposition 4.8, row RS-92), the seed being the doubled state of the single cell. -/
+theorem not_eventuallyPeriodic_observedColumn_f122_eleven :
+    ¬ DrivenColumns.EventuallyPeriodic
+      (observedColumn (finRule f122 hq122) (listSeed [1, 1]) 0) := by
+  rw [listSeed_eleven_eq_dbl]
+  exact not_eventuallyPeriodic_observedColumn_dbl_of_ne_zero f122 hq122 doubledAgree_f122 _
+    (Finsupp.single_ne_zero.mpr one_ne_zero) 0
+
+/-- **Rule `126`: the column from the seed `11` at its leftmost cell is not eventually periodic**
+([RuleSpace] §4 Proposition 4.8, row RS-92), the seed being the doubled state of the single cell. -/
+theorem not_eventuallyPeriodic_observedColumn_f126_eleven :
+    ¬ DrivenColumns.EventuallyPeriodic
+      (observedColumn (finRule f126 hq126) (listSeed [1, 1]) 0) := by
+  rw [listSeed_eleven_eq_dbl]
+  exact not_eventuallyPeriodic_observedColumn_dbl_of_ne_zero f126 hq126 doubledAgree_f126 _
+    (Finsupp.single_ne_zero.mpr one_ne_zero) 0
+
 /-! ## The leftmost cell of a seed -/
 
 /-- A seed of two or more set cells is not mirror symmetric about its leftmost set cell: the
@@ -1051,3 +1227,28 @@ set_option linter.style.longLine false in
 /-- info: 'ECA.not_eventuallyPeriodic_observedColumn_f146_reaches_oneParity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.not_eventuallyPeriodic_observedColumn_f146_reaches_oneParity
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.not_eventuallyPeriodic_observedColumn_dbl_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.not_eventuallyPeriodic_observedColumn_dbl_of_ne_zero
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.not_eventuallyPeriodic_observedColumn_dbl_of_ne_zero_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.not_eventuallyPeriodic_observedColumn_dbl_of_ne_zero_nonvacuous
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.not_eventuallyPeriodic_observedColumn_f94_eleven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.not_eventuallyPeriodic_observedColumn_f94_eleven
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.not_eventuallyPeriodic_observedColumn_f122_eleven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.not_eventuallyPeriodic_observedColumn_f122_eleven
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.not_eventuallyPeriodic_observedColumn_f126_eleven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.not_eventuallyPeriodic_observedColumn_f126_eleven

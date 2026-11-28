@@ -492,7 +492,10 @@ statement's number in the library's paper is given where it has one.
   rule 90 off adjacent cells from a seed of one parity
   (`eventuallyPeriodic_observedColumn_iff_of_oneParity`), and, in one
   direction, at the doubled-agreeing rules from a doubled seed
-  (`not_eventuallyPeriodic_observedColumn_dbl`); so a seed of two set cells or
+  (`not_eventuallyPeriodic_observedColumn_dbl`), where from the doubled state
+  of a nonzero finite state no column at any cell is eventually periodic
+  (`not_eventuallyPeriodic_observedColumn_dbl_of_ne_zero`), the seed `11`
+  among its instances; so a seed of two set cells or
   more has a column at its leftmost set cell that is not eventually periodic
   at each (`not_eventuallyPeriodic_observedColumn_min_f90` and its three
   siblings); a seed whose orbit reaches a state of one parity is decided by
@@ -529,6 +532,30 @@ statement's number in the library's paper is given where it has one.
   periodic at the twenty-five pairs of `blockingPairs`, tables 94 and 218
   (`eventuallyPeriodic_observedColumn_blockingCensus`). *Rule Space* Proposition 4.12. Boundary:
   sufficient and not necessary; one column at the listed pairs.
+- **Rule 90's triangle with a frame at its edge** (`TriangleFrame.lean`): at a rule agreeing with
+  rule 90 off adjacent cells and sending `011` to `0`, a seed whose one-sided edge frame
+  (`triangleFrameStep`, `triangleFrameOrbit`) keeps the edge set agrees with rule 90 from its
+  leftmost cell up to the edge (`triangleFrame_agrees`), so its column there is clear from step
+  one (`observedColumn_eq_zero_of_triangleFrame`); mirrored, at a rule sending `110` to `0`, a
+  column left of the seed's rightmost cell is not eventually periodic
+  (`not_eventuallyPeriodic_observedColumn_of_triangleFrame_mirror`). Decided by a certificate on
+  the frame's finite orbit (`TriangleFrameCert`), the leftmost column at fifteen seeds of tables
+  82 and 210 is eventually periodic (`eventuallyPeriodic_observedColumn_min_f82_triangle`,
+  `eventuallyPeriodic_observedColumn_min_f210_triangle`) and at fifteen of tables 26 and 154 is
+  not (`not_eventuallyPeriodic_observedColumn_min_f26_triangle`,
+  `not_eventuallyPeriodic_observedColumn_min_f154_triangle`). *Rule Space* Proposition 4.13.
+  Boundary: sufficient and not necessary; one column at the listed pairs.
+  With a one-parity anchor in place of the single cell — a state agreeing up to its edge with a
+  state of one parity whose frame keeps the edge set (`triangleFrame_agrees_of_oneParity`) — a
+  column is eventually periodic exactly where the anchor is mirror-symmetric about its cell
+  (`eventuallyPeriodic_observedColumn_iff_of_triangleFrame_oneParity` and its mirror
+  `eventuallyPeriodic_observedColumn_iff_of_triangleFrame_oneParity_mirror`), which decides the
+  leftmost column, not eventually periodic, at the eighteen other seeds of diameter at most four
+  not of one parity at the four tables
+  (`not_eventuallyPeriodic_observedColumn_min_f82_parityAnchor`,
+  `not_eventuallyPeriodic_observedColumn_min_f210_parityAnchor`,
+  `not_eventuallyPeriodic_observedColumn_min_f26_parityAnchor`,
+  `not_eventuallyPeriodic_observedColumn_min_f154_parityAnchor`). *Rule Space* Proposition 4.14.
 - **The Markov error count: a predictor on the last symbols, and what bounds
   its errors** (`MarkovErrorCount.lean`): a sequence is eventually exact at
   order `k` when one fixed function of its last `k` symbols gives the next
@@ -1424,6 +1451,15 @@ statement's number in the library's paper is given where it has one.
   (`encard_image_iterate_f254_lightCone_le`), while at least `2^⌊(n − 3)/2⌋`
   blocks with single holes stay apart under every number of steps of rule 222
   (`exists_finset_injOn_iterate_f222`). *Guests* Proposition 7.29.
+- **Rule 222 is not simulated by rule 254 up to rescaling** (`Rescaling.lean`):
+  in the sub-automaton order up to rescaling (Boyer and Theyssier 2010) on
+  finite configurations — block widths and time factors, and an injective map
+  fixing the zero configuration whose image blocks are read from a bounded
+  neighbourhood of blocks (`FiniteConfiguration.IsLocalMap`,
+  `SimulatedUpToRescaling`, `SimulatedUpToRescaling.refl`) — no such map
+  carries rule 222 into rule 254 (`not_rescaling_f222_f254`), by the two counts
+  above; rule 254 is a factor of rule 222 all the same, the dilation.
+  *Guests* Proposition 7.29.
 - **The kink count never increases at forty-eight rules** (`KinkMonotone.lean`): the kink
   count of a state is the number of kinks of its configuration in the classical package's sense
   (`kinkCount_eq_kinks`), so a rule sending `000` and `010` to zero and at most one of `011` and
@@ -1534,8 +1570,10 @@ injective law.
   not its own swap (`swap_slipPhases_ne`), and the growing part is the
   nonzero states there and at tables 206 and 220
   (`growingPart_f50_eq_ne_zero` and its three twins), while at tables 202
-  and 216 a state holding two adjacent set cells is in it
-  (`mem_growingPart_f202_of_pair`, `mem_growingPart_f216_of_pair`).
+  and 216 it is exactly the states holding two adjacent set cells
+  (`growingPart_f202_eq`, `growingPart_f216_eq`, over
+  `LocalRule.not_mem_growingPart_of_noPair`), so a single set cell does not
+  grow (`single_not_mem_growingPart_f202`, `single_not_mem_growingPart_f216`).
   *Guests* Propositions 7.33, 7.34 and 7.37.
 - **A table forcing a one from one end conserves no code but zero**
   (`ForcingTables.lean`): at a quiescent table where every neighbourhood with
@@ -1602,7 +1640,7 @@ injective law.
   (`blockCode_eq_zero_of_injective_law_f234` to
   `blockCode_eq_zero_of_injective_law_f254`); the injectivity is needed
   (`blockCode_walled_injective_load_bearing`). *Guests* Proposition 7.40.
-- **An injective law fixes every reading at rule 206** (`ConservedReadings.lean`, with
+- **An injective law fixes every reading at rules 206, 220 and 222** (`ConservedReadings.lean`, with
   `MergeQuotient.lean`): under a factor with an injective law, readings along an orbit that agree
   after `k + p` and after `k` steps agree after `p` steps and at the start
   (`Semiconj.eq_of_iterate_eq`, *Rule Space* Proposition 2.6(iv)); at table 206 every sliding
@@ -1610,8 +1648,34 @@ injective law.
   part is conserved by a step, at every window
   (`blockCode_finRule_eq_of_injective_law_f206`), so the law fixes the code's values at the stage states
   (`law_apply_blockCode_eq_of_injective_law_f206`), the hypotheses met by the code of the
-  pattern `10` (`blockCode_finRule_eq_of_injective_law_f206_nonvacuous`). Boundary: table 206
-  alone.
+  pattern `10` (`blockCode_finRule_eq_of_injective_law_f206_nonvacuous`). The same at its mirror,
+  table 220 (`ConservedReadings220.lean`: `blockCode_finRule_eq_of_injective_law_f220`,
+  `law_apply_blockCode_eq_of_injective_law_f220`, the witness at the pattern `01`), and at table
+  222 (`ConservedReadings222.lean`: `blockCode_finRule_eq_of_injective_law_f222`,
+  `law_apply_blockCode_eq_of_injective_law_f222`, the witness at the pattern `10101`, whose
+  conservation is `blockCode_finRule_f222`). *Guests* Propositions 7.42 and 7.43. Boundary: tables
+  206, 220 and 222 alone, the four below being the next item's.
+- **An injective law has order at most two at rules 50 and 178, and fixes every reading at 202 and
+  216** (`ConservedReadings50.lean`, `ConservedReadings202.lean`): at tables 50 and 178 every
+  sliding block code fixing zero read with an injective law on the light cone restricted to the
+  growing part is conserved by two steps, at every window
+  (`blockCode_finRule_two_eq_of_injective_law_f50`,
+  `blockCode_finRule_two_eq_of_injective_law_f178`), so the law applied twice fixes the code's
+  values at the stage states (`law_apply_law_apply_blockCode_eq_of_injective_law_f50` and its
+  sibling at 178); at tables 202 and 216 the same holds with one step
+  (`blockCode_finRule_eq_of_injective_law_f202`, `blockCode_finRule_eq_of_injective_law_f216`,
+  with `law_apply_blockCode_eq_of_injective_law_f202` and its sibling at 216); each with its
+  `_nonvacuous` witness at the table's conserved code. *Guests* Proposition 7.44. Boundary: one
+  code with values in `{0, 1}`.
+- **The same for a tuple of codes** (`ConservedReadingTuples.lean`): a tuple of sliding block
+  codes read together (`FiniteConfiguration.blockCodes`) with an injective law is conserved by a
+  step at tables 206, 220, 222, 202 and 216 (`blockCodes_finRule_eq_of_injective_law_f206` and its
+  four siblings) and by two at tables 50 and 178
+  (`blockCodes_finRule_two_eq_of_injective_law_f50`, `blockCodes_finRule_two_eq_of_injective_law_f178`);
+  the slip pair (`FiniteConfiguration.slipCodes`, `FiniteConfiguration.blockCodes_slipCodes`) with
+  the exchange law is the witness at tables 50 and 178, one step changing its reading
+  (`blockCodes_finRule_two_eq_of_injective_law_f50_nonvacuous`). *Guests* Proposition 7.45.
+  Boundary: codes of one window length.
 - **A state of rule 188 is decided by its ends** (`EndsDetermine.lean`): two
   finite configurations with the same ends and the same cell before the
   right end merge at rule 188 (`EndsDetermine`, proved as
@@ -1701,7 +1765,7 @@ library content the paper does not state.
 
 - No `sorry`, `admit`, or `native_decide`; standard axioms only
   (`propext`, `Classical.choice`, `Quot.sound`).
-- **Build-enforced axiom hygiene**: 1095 `#guard_msgs in #print axioms` guards
+- **Build-enforced axiom hygiene**: 1176 `#guard_msgs in #print axioms` guards
   assert each capstone's exact axiom set — most in the audit modules
   `Nonautonomous/AxiomAudit.lean` and `ECA/AxiomAudit.lean`, the
   rest in-file in the modules they certify; `lake build` fails on any drift.

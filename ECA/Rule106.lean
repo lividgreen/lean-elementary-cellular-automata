@@ -876,7 +876,7 @@ private theorem rule106Class_pair : Rule106Class (pairLattice {0}) := by
   unfold pairLattice at h0 h1 h2
   split_ifs at h0 h1 h2
   all_goals simp_all
-  all_goals omega
+  omega
 
 private theorem renorm_pair : renorm (pairLattice {0}) = pairLattice {0} := by
   rw [renorm_pairLattice]

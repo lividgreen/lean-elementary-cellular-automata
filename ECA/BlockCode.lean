@@ -48,6 +48,14 @@ table.
   state with two adjacent set cells is in the growing part, with
   `mem_growingPart_f202_of_pair_nonvacuous` its hypotheses holding together; the growing part is
   not the nonzero states there, a single set cell moving without growing.
+* `LocalRule.not_mem_growingPart_of_noPair` — a state with no two adjacent set cells is not in the
+  growing part of a quiescent rule whose nonzero image cells each have the cell `e` places to
+  their right set, wherever there is no such pair.
+* `growingPart_f202_eq` and `growingPart_f216_eq` — at tables `202` and `216` the growing part
+  under the support diameter is exactly the states with two adjacent set cells.
+* `single_not_mem_growingPart_f202` and `single_not_mem_growingPart_f216` — a state with one set
+  cell is not in the growing part, with `single_not_mem_growingPart_f202_nonvacuous` its
+  hypothesis holding.
 -/
 
 @[expose] public section
@@ -644,5 +652,160 @@ theorem blockCode_finRule_carry_nonvacuous :
   simp [code100110]
 
 end LocalRule
+
+namespace LocalRule
+
+/-- A support inside `[m, M]` has diameter at most `M - m + 1`. -/
+private theorem diam_le_of_support_subset_bounds {t : FiniteConfiguration} {m M : ℤ}
+    (h : ∀ x ∈ t.support, m ≤ x ∧ x ≤ M) :
+    FiniteConfiguration.diam t ≤ (M - m).toNat + 1 := by
+  by_cases ht : t.support.Nonempty
+  · rw [FiniteConfiguration.diam, dite_eq_left ht]
+    have h1 := (h _ (Finset.min'_mem t.support ht)).1
+    have h2 := (h _ (Finset.max'_mem t.support ht)).2
+    omega
+  · rw [FiniteConfiguration.diam, dite_eq_right ht]
+    omega
+
+/-- **A state with no two adjacent set cells is not in the growing part** of a quiescent rule whose
+nonzero image cells each have the cell `e` places to their right set, wherever the state has no
+two adjacent set cells: such a rule moves the support's ends by `e` a step, the two adjacent
+cells never arise, and the support diameter stays at most the initial one. -/
+theorem not_mem_growingPart_of_noPair {f : LocalRule} {hq : f 0 0 0 = 0} (e : ℤ)
+    (hsrc : ∀ (s : FiniteConfiguration) (i : ℤ), (¬∃ j, s j ≠ 0 ∧ s (j + 1) ≠ 0) →
+      LocalRule.finRule f hq s i ≠ 0 → s (i + e) ≠ 0)
+    {s : FiniteConfiguration} (hs : ¬∃ j, s j ≠ 0 ∧ s (j + 1) ≠ 0) :
+    s ∉ Nonautonomous.GrowingPart (LocalRule.finRule f hq) FiniteConfiguration.diam := by
+  obtain ⟨m, hm⟩ := s.support.bddBelow
+  obtain ⟨M, hM⟩ := s.support.bddAbove
+  have key : ∀ k : ℕ, (¬∃ j, ((LocalRule.finRule f hq)^[k] s) j ≠ 0 ∧
+        ((LocalRule.finRule f hq)^[k] s) (j + 1) ≠ 0) ∧
+      ∀ x ∈ ((LocalRule.finRule f hq)^[k] s).support, m - k * e ≤ x ∧ x ≤ M - k * e := by
+    intro k
+    induction k with
+    | zero =>
+      refine ⟨hs, fun x hx => ?_⟩
+      simpa using ⟨hm hx, hM hx⟩
+    | succ k ih =>
+      obtain ⟨ih1, ih2⟩ := ih
+      rw [Function.iterate_succ_apply']
+      refine ⟨?_, fun x hx => ?_⟩
+      · rintro ⟨j, hj, hj'⟩
+        have a := hsrc _ j ih1 hj
+        have b := hsrc _ (j + 1) ih1 hj'
+        exact ih1 ⟨j + e, a, by rwa [show j + e + 1 = j + 1 + e by ring]⟩
+      · have hx' : LocalRule.finRule f hq ((LocalRule.finRule f hq)^[k] s) x ≠ 0 :=
+          Finsupp.mem_support_iff.mp hx
+        have a := hsrc _ x ih1 hx'
+        have := ih2 (x + e) (Finsupp.mem_support_iff.mpr a)
+        push_cast
+        constructor <;> nlinarith [this.1, this.2]
+  intro hg
+  obtain ⟨k, hk⟩ := hg ((M - m).toNat + 1)
+  have := diam_le_of_support_subset_bounds (key k).2
+  have h2 : M - k * e - (m - k * e) = M - m := by ring
+  rw [h2] at this
+  omega
+
+end LocalRule
+
+/-- At table `202` a nonzero image cell has its right neighbour set, wherever the state has no
+two adjacent set cells. -/
+private theorem finRule_f202_src (s : FiniteConfiguration) (i : ℤ)
+    (hs : ¬∃ j, s j ≠ 0 ∧ s (j + 1) ≠ 0) (h : LocalRule.finRule f202 hq202 s i ≠ 0) :
+    s (i + 1) ≠ 0 := by
+  have h1 : ¬(s (i - 1) ≠ 0 ∧ s i ≠ 0) := fun hh =>
+    hs ⟨i - 1, hh.1, by rw [show i - 1 + 1 = i by ring]; exact hh.2⟩
+  have h2 : ¬(s i ≠ 0 ∧ s (i + 1) ≠ 0) := fun hh => hs ⟨i, hh⟩
+  rw [LocalRule.finRule_apply] at h
+  revert h h1 h2
+  generalize s (i - 1) = a
+  generalize s i = b
+  generalize s (i + 1) = c
+  revert a b c
+  decide
+
+/-- At table `216` a nonzero image cell has its left neighbour set, wherever the state has no two
+adjacent set cells. -/
+private theorem finRule_f216_src (s : FiniteConfiguration) (i : ℤ)
+    (hs : ¬∃ j, s j ≠ 0 ∧ s (j + 1) ≠ 0) (h : LocalRule.finRule f216 hq216 s i ≠ 0) :
+    s (i + -1) ≠ 0 := by
+  have h1 : ¬(s i ≠ 0 ∧ s (i + 1) ≠ 0) := fun hh => hs ⟨i, hh⟩
+  have h2 : ¬(s (i - 1) ≠ 0 ∧ s i ≠ 0) := fun hh =>
+    hs ⟨i - 1, hh.1, by rw [show i - 1 + 1 = i by ring]; exact hh.2⟩
+  rw [LocalRule.finRule_apply] at h
+  rw [show i + -1 = i - 1 by ring]
+  revert h h1 h2
+  generalize s (i - 1) = a
+  generalize s i = b
+  generalize s (i + 1) = c
+  revert a b c
+  decide
+
+/-- **The growing part of rule `216` under the support diameter is the states with two adjacent
+set cells**, the mirror of rule `202`. -/
+theorem growingPart_f216_eq :
+    Nonautonomous.GrowingPart (LocalRule.finRule f216 hq216) FiniteConfiguration.diam =
+      {s | ∃ i, s i = 1 ∧ s (i + 1) = 1} := by
+  ext s
+  constructor
+  · intro hg
+    by_contra hne
+    refine LocalRule.not_mem_growingPart_of_noPair (-1) (finRule_f216_src) ?_ hg
+    rintro ⟨j, hj, hj'⟩
+    refine hne ⟨j, ?_, ?_⟩
+    · revert hj; generalize s j = a; revert a; decide
+    · revert hj'; generalize s (j + 1) = a; revert a; decide
+  · rintro ⟨i, h0, h1⟩
+    exact mem_growingPart_f216_of_pair s i h0 h1
+
+/-- **The growing part of rule `202` under the support diameter is the states with two adjacent
+set cells**: such a state is in it by `mem_growingPart_f202_of_pair`, and a state without them
+keeps that property along its orbit (a nonzero image cell has its right neighbour set) while its
+support moves one cell left a step, so its diameter never exceeds the initial one. -/
+theorem growingPart_f202_eq :
+    Nonautonomous.GrowingPart (LocalRule.finRule f202 hq202) FiniteConfiguration.diam =
+      {s | ∃ i, s i = 1 ∧ s (i + 1) = 1} := by
+  ext s
+  constructor
+  · intro hg
+    by_contra hne
+    refine LocalRule.not_mem_growingPart_of_noPair 1 (finRule_f202_src) ?_ hg
+    rintro ⟨j, hj, hj'⟩
+    refine hne ⟨j, ?_, ?_⟩
+    · revert hj; generalize s j = a; revert a; decide
+    · revert hj'; generalize s (j + 1) = a; revert a; decide
+  · rintro ⟨i, h0, h1⟩
+    exact mem_growingPart_f202_of_pair s i h0 h1
+
+/-- **A state with exactly one set cell is not in the growing part of rule `202`**: a single `1`
+moves one cell left a step and its support's diameter stays `1`. -/
+theorem single_not_mem_growingPart_f202 (s : FiniteConfiguration) (hs : s.support.card = 1) :
+    s ∉ Nonautonomous.GrowingPart (LocalRule.finRule f202 hq202) FiniteConfiguration.diam := by
+  rw [growingPart_f202_eq]
+  obtain ⟨a, ha⟩ := Finset.card_eq_one.mp hs
+  rintro ⟨i, h0, h1⟩
+  have m0 : i ∈ s.support := Finsupp.mem_support_iff.mpr (by rw [h0]; decide)
+  have m1 : i + 1 ∈ s.support := Finsupp.mem_support_iff.mpr (by rw [h1]; decide)
+  rw [ha, Finset.mem_singleton] at m0 m1
+  omega
+
+/-- **A state with exactly one set cell is not in the growing part of rule `216`**, the mirror. -/
+theorem single_not_mem_growingPart_f216 (s : FiniteConfiguration) (hs : s.support.card = 1) :
+    s ∉ Nonautonomous.GrowingPart (LocalRule.finRule f216 hq216) FiniteConfiguration.diam := by
+  rw [growingPart_f216_eq]
+  obtain ⟨a, ha⟩ := Finset.card_eq_one.mp hs
+  rintro ⟨i, h0, h1⟩
+  have m0 : i ∈ s.support := Finsupp.mem_support_iff.mpr (by rw [h0]; decide)
+  have m1 : i + 1 ∈ s.support := Finsupp.mem_support_iff.mpr (by rw [h1]; decide)
+  rw [ha, Finset.mem_singleton] at m0 m1
+  omega
+
+/-- **The statement about a single set cell is not vacuous**: the state with one set cell at `0`
+has a support of one cell and is not in the growing part of rule `202`. -/
+theorem single_not_mem_growingPart_f202_nonvacuous :
+    ∃ s : FiniteConfiguration, s.support.card = 1 ∧
+      s ∉ Nonautonomous.GrowingPart (LocalRule.finRule f202 hq202) FiniteConfiguration.diam :=
+  ⟨Finsupp.single 0 1, by simp, single_not_mem_growingPart_f202 _ (by simp)⟩
 
 end ECA

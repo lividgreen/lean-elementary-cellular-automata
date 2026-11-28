@@ -336,7 +336,7 @@ private theorem finRule_majRule_single (p : ℤ) :
   simp only [Finsupp.coe_zero, Pi.zero_apply]
   by_cases h1 : i - 1 = p <;> by_cases h2 : i = p <;> by_cases h3 : i + 1 = p <;>
     simp_all [majRule]
-  all_goals omega
+  omega
 
 private theorem zmod2_eq_one_of_ne_zero : ∀ a : ZMod 2, a ≠ 0 → a = 1 := by decide
 
