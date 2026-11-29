@@ -1719,11 +1719,11 @@ itself, each in two steps (`ParityEmulation.lean`, `Doubling.lean`,
 `Decimation.lean`). Brummitt and Rowland (2012) observed, from one seed and by
 experiment, the unbounded growth of rules 106 and 120 that `Growth.lean`
 proves, and the Markov error count is, before normalization, the Markov
-predictability of Feder, Merhav and Gutman (1992). In cubical Agda,
-[avikj/math](https://github.com/avikj/math) proves at rule 30 from a single
-seed that no two adjacent columns are both eventually periodic and that every
-right diagonal is periodic; no statement of this library was found in any
-prover.
+predictability of Feder, Merhav and Gutman (1992). In cubical Agda, the
+repository `avikj/math`, public at that read and not reachable on 2026-11-29,
+proved at rule 30 from a single seed that no two adjacent columns are both
+eventually periodic and that every right diagonal is periodic; no statement of
+this library was found in any prover.
 
 A third read on 2026-11-17 found Lean repositories, each begun after this
 library, that work at rule `30` and its neighbours. Wolfram Institute's
@@ -1790,7 +1790,7 @@ As a dependency:
 [[require]]
 name = "elementary_cellular_automata"
 git = "https://github.com/lividgreen/lean-elementary-cellular-automata"
-rev = "<tag>"  -- pin to a tagged release
+rev = "<tag>"  # pin to a tagged release
 ```
 
 ## Citation and license
