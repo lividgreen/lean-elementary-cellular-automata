@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: >-
   If you use this library, please cite this repository as below, and cite the
-  original authors of each classical result it builds on, named in the README
+  original authors of each classical result it builds on, named in the RESULTS.md
   of lean-classical-upstream.
 title: >-
   lean-elementary-cellular-automata: growth, columns, rays and the erasure of
