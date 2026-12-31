@@ -42,6 +42,10 @@ projection to `Fin k` with a coarse rule that the supercell rule commutes with.
 
 @[expose] public section
 
+-- The certificate checks run one after another: run together they need about nineteen gigabytes,
+-- in turn about three, in the same time.
+set_option Elab.async false
+
 namespace ECA
 
 open LocalRule
