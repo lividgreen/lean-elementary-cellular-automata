@@ -7,7 +7,13 @@ other libraries found, what is proved, and the related work.
 
 - **Growth.** The growing width of a rule is zero at every time or unbounded at
   every one of the 128 quiescent rules, and unbounded at exactly 54 of them
-  (`growth_census`), one theorem over the Wolfram number.
+  (`growth_census`), one theorem over the Wolfram number. As the radius grows a
+  typical rule grows, over any finite set of at least two states
+  (`RadiusRule.tendsto_growingFraction`); and at one fixed rule of radius two no
+  algorithm decides which finite configurations grow
+  (`exists_not_computablePred_growingPart`), nor, from the table of a rule of
+  radius one over any finite number of states, whether some configuration grows
+  (`RadiusRule.not_computablePred_growingPart_ofTable`).
 - **Columns, windows and rays.** At every quiescent rule whose diameter never
   grows, every column and every ray of rational speed of an orbit is
   eventually periodic; at every quiescent rule the columns between two
@@ -37,8 +43,8 @@ other libraries found, what is proved, and the related work.
   reproduces every state on the orbit of a pair.
 - **Conserved sliding block codes.** Seven quiescent tables whose support
   grows conserve a sliding block code that is not zero, seventeen conserve
-  none, and at eight no nonzero code is read with an injective law on the
-  growing part.
+  none, at eight no nonzero code is read with an injective law on the
+  growing part, and at 29 more none of a window of at most seven cells.
 - **The rule space itself.** The Wolfram number with its two symmetries acting
   on the dynamics, the 88 classes they generate, the permutive rules counted,
   the six rules that are injective, and the 226 shown not surjective.
@@ -69,7 +75,10 @@ modulo two and Lucas's criterion at the prime two — are in
 which this package requires. It also requires
 [lhallee/rule30-open](https://github.com/lhallee/rule30-open), pinned at a
 commit, whose two mirror-column statements at rules `90` and `150` the equivalences
-of `MirrorColumns.lean` are proved from.
+of `MirrorColumns.lean` are proved from; and `GrowthUndecidable.lean` and
+`TableUndecidable.lean` use the universal Turing machine of
+[cslib-frontier](https://github.com/cslib-community/cslib-frontier), which comes
+with the first.
 
 ## What is proved here
 
@@ -176,7 +185,13 @@ statement's number in the library's paper is given where it has one.
   Propositions 2.9 to 2.11. Boundary: the counts are
   additive (`ℕ∞` subtraction is truncated), the closed forms being the paper's
   restatement; the permutivity-to-injectivity route is classical; the
-  cap says nothing about attainment beyond the rules named.
+  cap says nothing about attainment beyond the rules named. At rule `30` the
+  objects have prior art: the finite predecessor, the earliest finite
+  ancestor and its age are OEIS entries A269162, A269165 and A269166
+  (A. Karttunen, 2016), and Wolfram Institute's Rule30PrizeKit proves a unique
+  root and age for every nonzero finite row and counts the rows of a given
+  width that have a finite predecessor; what is stated here is the count at
+  two endpoint-move constants and its reading as a width.
 - **Orbit segments** (`OrbitSegments.lean`): the points reached within `t`
   steps from a set (`orbitSegments`) form a positively invariant family
   (`positivelyInvariant_orbitSegments`) of at most `|S|·(t + 1)` points
@@ -287,7 +302,8 @@ statement's number in the library's paper is given where it has one.
   (`TranslationClass.diam`, by `diam_translate`); finitely many classes have
   each diameter (`finite_diam_le`), so a class's orbit is finite exactly when
   its configuration's diameter stays bounded
-  (`finite_range_classRule_iff`), and the identity, table 204 (`f204`), and
+  (`finite_range_classRule_iff`), and a rule injective on finite configurations is
+  injective on the classes (`classRule_injective`); the identity, table 204 (`f204`), and
   both shifts fix every class (`classRule_f204_eq_id`,
   `classRule_f170_eq_id`, `classRule_f240_eq_id`). Boundary: classical
   counting.
@@ -320,6 +336,79 @@ statement's number in the library's paper is given where it has one.
   is not, with 128 quiescent numbers, 54 growing and 74 not
   (`growth_census`, both branches met at rules `90` and `170` by
   `growth_census_nonvacuous`). *Rule Space* Proposition 3.8.
+- **Rules of radius `r` over any set of states, and typical growth**
+  (`RadiusRule.lean`, `RadiusRuleCount.lean`): a local rule of radius `r` over
+  a set of states with a quiescent one (`RadiusRule`), its global map on the
+  finitely supported configurations (`RadiusRule.finMap`, the radius-one map at
+  two states by `RadiusRule.finMap_ofLocalRule`) and the support diameter
+  (`supportDiam`). Both ends of every nonzero finite configuration move out in
+  one step exactly when the rule stalls at neither end
+  (`RadiusRule.endsMoveOut_iff`), and then the diameter grows by at least two
+  at every step (`RadiusRule.supportDiam_iterate_ge`), met at rule `90`
+  (`RadiusRule.endsMoveOut_nonvacuous`) and not at the rule copying its center
+  cell (`RadiusRule.not_endsMoveOut_center`). Over `q` states the quiescent
+  rules with this property are counted exactly, the fraction
+  `(1 - p_r) ^ (2 (q - 1))` with `p` the recursion `stallProb`
+  (`RadiusRule.card_endsMoveOut`); it is at least `1 - 4 / (r + 1)` at every
+  `q` (`RadiusRule.one_sub_le_fraction_endsMoveOut`), so with at least two
+  states the fraction of quiescent rules with a configuration of unbounded
+  diameter tends to one as the radius grows
+  (`RadiusRule.one_sub_le_growingFraction`,
+  `RadiusRule.tendsto_growingFraction`). *Rule Space* Proposition 3.9.
+  Boundary: a lower bound with content from radius four on; the growing width
+  is not stated at a radius above one, and nothing is said of typical starts.
+- **No algorithm decides which finite configurations grow**
+  (`MachineRule.lean`, `GrowthUndecidable.lean`): a Turing machine of Mathlib's
+  `Turing.TM0` has a quiescent rule of radius two (`RadiusRule.ofTM0`) whose
+  start configuration for an input word, the word between two ends that move
+  out by one cell a step (`startWord`, `ofWord`), has unbounded diameter
+  exactly when the machine does not halt on the word
+  (`RadiusRule.mem_growingPart_ofTM0_iff`, both sides met by
+  `RadiusRule.mem_growingPart_ofTM0_both`). At the universal machine of
+  [cslib-frontier](https://github.com/cslib-community/cslib-frontier) the words
+  whose configuration grows are not a computable set
+  (`RadiusRule.not_computablePred_growingPart_universal`), so there is one such
+  rule over a finite set of states (`exists_not_computablePred_growingPart`).
+  *Rule Space* Proposition 3.10; the construction is after Culik and Yu,
+  *Undecidability of CA classification schemes*, Complex Systems 2 (1988).
+  Boundary: one rule, its number of states not stated; the form with a rule's
+  table as the input is the next entry.
+- **No algorithm decides from a rule's table whether some configuration grows**
+  (`WalledMachine.lean`, `TableUndecidable.lean`): a machine of `Turing.TM0`
+  and a word have a quiescent rule of radius one (`RadiusRule.ofWalled`) some
+  finite configuration of which has unbounded diameter exactly when the machine
+  halts on the word (`RadiusRule.growingPart_ofWalled_nonempty_iff`, both sides
+  met by `RadiusRule.growingPart_ofWalled_both`). A segment between two walls
+  (`walledStart`) runs the machine, and when it halts writes the word again and
+  moves its right wall out by one cell
+  (`RadiusRule.exists_walledStart_mem_growingPart`). With the rule of radius one
+  over the states `0, …, q` given by a list (`RadiusRule.ofTable`, every rule
+  being one, `RadiusRule.exists_ofTable_eq`), whether it is quiescent and has
+  such a configuration is not computable from `q` and the list
+  (`RadiusRule.not_computablePred_growingPart_ofTable`). *Rule Space*
+  Proposition 3.12. Boundary: the number of states is part of the input, so
+  nothing is said at a fixed one.
+- **Factors that forget something and keep a growing configuration**
+  (`GrowingFactor.lean`, `BlockFactor.lean`, `BlockFactorCount.lean`): a
+  semiconjugacy from some number of steps of an update onto a law that cannot
+  create size (`SizeControlled`), is not injective and reaches an orbit of
+  unbounded size (`IsProperGrowingFactor`) forces such an orbit on the update
+  (`IsProperGrowingFactor.mem_growingPart`), so the identity and the two shifts
+  have none (`not_isProperGrowingFactor_id`, `not_isProperGrowingFactor_f170`,
+  `not_isProperGrowingFactor_f240`); without the control of size the conclusion
+  fails (`exists_growing_law_not_sizeControlled`). By a map on blocks
+  (`blockMap`), a quiescent rule of radius `r` that is not injective on finite
+  configurations has one exactly when some finite configuration of it grows
+  (`RadiusRule.hasProperBlockFactor_iff`), over one coarse state fewer than the
+  rows (`RadiusRule.exists_blockMap_card_add_one`). The rules injective on
+  finite configurations are at most the fraction `4 / q ^ r` of the quiescent
+  ones (`RadiusRule.fraction_injective_le`), so a typical rule has such a
+  factor as the radius grows (`RadiusRule.tendsto_properFactorFraction`). Rule
+  `90`'s decimation and the dilation from rule `222` onto rule `254` are two
+  (`isProperGrowingFactor_decim_f90`, `isProperGrowingFactor_dilation_f222`).
+  *Rule Space* Proposition 3.11. Boundary: the factor constructed forgets one
+  row of a block and is a near-copy of the rule; nothing is stated at the rules
+  injective on finite configurations.
 - **The symmetries of the rule space, and the permutive and bijective rules**
   (`WolframSymmetries.lean`, on `ElementaryRuleClasses.lean` of
   lean-classical-upstream): reflection of the line conjugates the step of
@@ -359,7 +448,9 @@ statement's number in the library's paper is given where it has one.
   on finitely supported configurations keeps the number of set cells of every
   state exactly at rules 170, 184, 204, 226 and 240
   (`card_support_finRule_ofWolfram_iff`), an instance of the classical package's
-  statement in `NumberConservation.lean`, the list of Boccara and Fukś (1998).
+  statement in `NumberConservation.lean`, the list of Boccara and Fukś (1998);
+  and never increases it exactly at the rules below one of those five
+  (`card_support_finRule_ofWolfram_le_iff`), an instance of the same module's.
 - **Which rules are injective, and which are not surjective**
   (`Surjectivity.lean`, data in `SurjectivityCert.lean`): a word has no
   preimage word when the set of pairs of the last two cells of a preimage,
@@ -456,6 +547,27 @@ statement's number in the library's paper is given where it has one.
   existence of a period only; velocities `1` and `−1` only; nothing about
   any other column of rule `90`, any other seed, or any column of another
   growing rule.
+- **At most one eventually periodic column at a rule permutive at a moving
+  end** (`PermutiveColumns.lean`, on `LocalRuleColumns.lean` of
+  lean-classical-upstream; classical, Jen 1990, Proposition 3): at a quiescent
+  rule that is left-permutive with `001 ↦ 1`, from every nonzero finitely
+  supported state two cells whose columns are eventually periodic are the same
+  cell (`LocalRule.eventuallyPeriodic_observedColumn_unique_of_leftPermutive`),
+  and likewise at a right-permutive rule with `100 ↦ 1`
+  (`LocalRule.eventuallyPeriodic_observedColumn_unique_of_rightPermutive`); so
+  no window of two or more adjacent cells is eventually periodic there
+  (`LocalRule.not_eventuallyPeriodic_observedWindow_of_leftPermutive`,
+  `LocalRule.not_eventuallyPeriodic_observedWindow_of_rightPermutive`), stated
+  at rules `30` and `86` (`not_eventuallyPeriodic_observedWindow_f30`,
+  `not_eventuallyPeriodic_observedWindow_f86`). The left form's hypotheses hold
+  together at rule `90` from the single seed
+  (`LocalRule.eventuallyPeriodic_observedColumn_unique_of_leftPermutive_nonvacuous`).
+  Duplicated at rule `30`: Wolfram Institute's
+  [Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit), which
+  this package already has through `lhallee/rule30-open`, proves that no two
+  different columns of rule `30` are both eventually periodic from every
+  configuration with a leftmost set cell; the statement here is over the class
+  of rules and over this package's carrier, and does not use it.
 - **Three classes of eventually periodic columns** (`ObservedColumnClasses.lean`):
   at a quiescent rule with `f(0, 0, 1) = 0` and `f(0, 1, 0) = f(0, 1, 1) = 1`
   the column at a finite seed's leftmost set cell reads `1` at every step
@@ -539,12 +651,221 @@ statement's number in the library's paper is given where it has one.
   column is eventually periodic exactly where the anchor is mirror-symmetric about its cell
   (`eventuallyPeriodic_observedColumn_iff_of_triangleFrame_oneParity` and its mirror
   `eventuallyPeriodic_observedColumn_iff_of_triangleFrame_oneParity_mirror`), which decides the
-  leftmost column, not eventually periodic, at the eighteen other seeds of diameter at most four
+  leftmost column, not eventually periodic, at the eighteen other seeds of diameter at most five
   not of one parity at the four tables
   (`not_eventuallyPeriodic_observedColumn_min_f82_parityAnchor`,
   `not_eventuallyPeriodic_observedColumn_min_f210_parityAnchor`,
   `not_eventuallyPeriodic_observedColumn_min_f26_parityAnchor`,
   `not_eventuallyPeriodic_observedColumn_min_f154_parityAnchor`). *Rule Space* Proposition 4.14.
+- **Rule 22's two-cell law** (`Rule22TwoCells.lean`): at rule 22 a finite state
+  whose set cells span an interval, set at the two cells at each end, with no two
+  adjacent clear cells and no isolated set cell inside, is sent to the two cells
+  just outside it (`finRule_f22_eq_ends`); the single cell is at step `2^m - 1`,
+  `m ≥ 2`, the pattern set where the distance is at most `2^m - 1` and not a
+  multiple of four (`pattern22`, `iterate_f22_single`), which splits into the two
+  cells `2^m` to either side (`finRule_f22_pattern22`); at any quiescent rule,
+  orbits more than twice the time apart add (`iterate_finRule_add_of_separated`);
+  and two cells at distance `2^j - e`, `e ≤ 2`, `j ≥ 2`, are after `2^(j-1)` steps
+  two cells `2^(j-1)` further out each (`iterate_f22_two_cells`,
+  `iterate_f22_two_cells_pow`). From the seed `11` the column at cell 0 is set
+  exactly at the steps `2^k - 2` (`observedColumn_f22_eleven_eq_one_iff`), and
+  from seven seeds of diameter at most five the column at cell 0 is not
+  eventually periodic (`not_eventuallyPeriodic_observedColumn_f22_twoCells`).
+  *Rule Space* Proposition 4.16.
+- **Rule 22's frames of two more seeds** (`Rule22SeedFrames.lean`): from the
+  seed `10101` the state at every step `2^k + 2`, `k ≥ 3`, is the three cells
+  `-2`, `2` and `6` moved `2^k` to either side, two steps of rule 22 being rule
+  90's on one coset of `4ℤ` (`iterate_f22_seed10101_two_pow_add_two`); from the
+  seed `11101` the state at every step `2^k`, `k ≥ 3`, is the seed moved `2^k` to
+  the left beside the one cell `2^k + 4` (`iterate_f22_seed11101_two_pow`). The
+  columns at cell 0 these frames fix are given exactly
+  (`observedColumn_f22_seed10101_eq_one_iff`,
+  `observedColumn_f22_seed11101_eq_one_iff`) and neither is eventually periodic
+  (`not_eventuallyPeriodic_observedColumn_f22_seedFrames`). *Rule Space*
+  Proposition 4.17.
+- **Rule 22's frame of the seed `1101`** (`Rule22Seed1101.lean`): the seven
+  cells `-11, -3, 1, 5, 9, 13, 17`, on one coset of `4ℤ`, are at every step `2^k`,
+  `k ≥ 4`, themselves moved `2^k` to either side
+  (`iterate_f22_seed1101_right_end_two_pow`), and the ten cells
+  `-14, -13, -12, -10, -2, 2, 6, 10, 14, 18` are themselves moved `2^k` to the left
+  beside their last seven moved `2^k` to the right
+  (`iterate_f22_seed1101_left_end_two_pow`); from the seed `1101` the state at every
+  step `2^k + 14`, `k ≥ 5`, is the ten cells moved `2^k` left beside the seven moved
+  `2^k` right (`iterate_f22_seed1101_two_pow_add_fourteen`). The column at cell 0 is
+  given exactly (`observedColumn_f22_seed1101_eq_one_iff`) and is not eventually
+  periodic (`not_eventuallyPeriodic_observedColumn_f22_seed1101`). *Rule Space*
+  Proposition 4.18.
+- **Three more columns of rule 22** (`Rule22MoreSeeds.lean`): a step of rule 22
+  commutes with the reflection (`finRule_f22_reflect`); the column at cell 0 is set
+  exactly at the steps 0 and 1 from the single cell
+  (`observedColumn_f22_single_eq_one_iff`) and at 0, 1 and 3 from `10111`
+  (`observedColumn_f22_seed10111_eq_one_iff`), both eventually periodic
+  (`eventuallyPeriodic_observedColumn_f22_single`,
+  `eventuallyPeriodic_observedColumn_f22_seed10111`), and from `1011` it is given
+  exactly (`observedColumn_f22_seed1011_eq_one_iff`) and is not eventually periodic
+  (`not_eventuallyPeriodic_observedColumn_f22_seed1011`). *Rule Space*
+  Proposition 4.28.
+- **Rule 22's frame of the seed `1111`** (`Rule22Seed1111.lean`): the five
+  cells `-16, -15, -14, -12, 16` are at every step `2^k`, `k ≥ 2`, themselves moved
+  `2^k` to the left beside the cells `-12` and `16` moved `2^k` to the right
+  (`iterate_f22_seed1111_left_end_two_pow`), and their mirror image about `3/2`, the
+  cells `-13, 15, 17, 18, 19`, likewise to the right
+  (`iterate_f22_seed1111_right_end_two_pow`); from the seed `1111` the state at every
+  step `2^k + 16`, `k ≥ 5`, is the first five cells moved `2^k` left beside the
+  second five moved `2^k` right (`iterate_f22_seed1111_two_pow_add_sixteen`). The
+  column at cell 0 is given exactly (`observedColumn_f22_seed1111_eq_one_iff`) and is
+  not eventually periodic (`not_eventuallyPeriodic_observedColumn_f22_seed1111`).
+  *Rule Space* Proposition 4.29.
+- **The census of leftmost columns** (`LeftmostColumnCensus.lean`): the quiescent
+  tables below 256 growing by their endpoints are exactly fifty-two
+  (`mem_leftmostCensusTables_iff`), and at each of them and each of the sixteen seeds of
+  diameter at most five, tables 30 and 86 and the seeds `11001` and `10011` of table 22
+  aside (`leftmostCensusExcepted`), the column at cell 0 is eventually periodic exactly
+  where the listed answer says so (`leftmostPeriodic`,
+  `eventuallyPeriodic_observedColumn_leftmost_census`), at 632 of the 798 pairs
+  (`leftmost_census_counts`). The statement gathers the column results above, one
+  table at a time. *Rule Space* Proposition 4.30.
+- **Rule 182 on states set at every cell of one parity** (`Rule182Domain.lean`):
+  a finite state supported in `[a, b]`, `b - a` even, set at every cell of
+  `[a, b]` of the parity of `a`, runs under rule 182 as `1` plus rule 90 from its
+  source, the cells `a - 1` and `b + 1` with the clear cells of `[a, b]`
+  (`FiniteConfiguration.oneParitySource`, `iterate_f182_eq_of_parity`), so a
+  column is eventually periodic exactly where the source is mirror-symmetric
+  (`eventuallyPeriodic_observedColumn_f182_iff`). Deleting a column commutes with
+  a step under four local conditions (`FiniteConfiguration.deleteColumn`,
+  `finRule_f182_deleteColumn`), and with every step at the center of a
+  symmetric such state, whose deletion has no eventually periodic column
+  (`iterate_f182_deleteColumn`,
+  `not_eventuallyPeriodic_observedColumn_f182_deleteColumn`); a block of
+  `2^m - e` ones, `e` in `{1, 2}`, is `2^(m-1)` cells wider on each side after
+  `2^(m-1)` steps (`iterate_f182_block`). From fourteen seeds of diameter at
+  most four the column at cell 0 is eventually periodic exactly from the single
+  cell (`eventuallyPeriodic_observedColumn_f182_census`). The mechanism, rule 90
+  on one parity, is Grassberger's (1982) and Letourneau's (2010). *Rule Space*
+  Proposition 4.20.
+- **Closed forms and leftmost columns of the census** (`CensusClosedForms.lean`):
+  at rules 18 and 146 a state of one parity on each side of a wall pinned at the
+  cells 1 and 2 by its mirror symmetry runs as rule 90 on each side
+  (`FiniteConfiguration.kinkFold`, `iterate_kinkFold`), which decides the seed
+  `1111` at rule 146 (`not_eventuallyPeriodic_observedColumn_f146_one_one_one_one`);
+  four seeds at rules 94 and 126 are a doubled state moved one cell after one step
+  (`not_eventuallyPeriodic_observedColumn_doubled_census`); at a rule sending
+  `(a, 0, c)` to `a` or `c` and `010` to `0` a state of one parity grows as a
+  dilation (`iterate_apply_of_oneParity_dilation`), which makes four columns of
+  rule 122 eventually periodic (`eventuallyPeriodic_observedColumn_f122_census`);
+  and at rules 126 and 122 a state doubled toward its center from a symmetric row
+  runs as rule 90 at half speed (`FiniteConfiguration.dblCenter`,
+  `iterate_f126_two_mul_dblCenter`, `iterate_f122_two_mul_dblCenter`), which
+  decides nine more seeds (`not_eventuallyPeriodic_observedColumn_dblCenter_census`),
+  and two seeds at rule 126 that are not mirror-symmetric reach the state a
+  symmetric one does (`not_eventuallyPeriodic_observedColumn_f126_merged_census`,
+  *Rule Space* Proposition 4.22).
+  Rule 18 on one parity as rule 90 is Grassberger's (1982). *Rule Space*
+  Proposition 4.21.
+  At a rule sending `010` to `0` and `001` and `101` to `1`, a lone cell two
+  cells left of a finite body moves one cell left a step while the body runs as
+  if it were absent (`iterate_finRule_add_single_left`), and mirrored on the right
+  (`iterate_finRule_add_single_right`), which decides the seven seeds of diameter
+  at most five left at rule 122, none eventually periodic at its leftmost cell
+  (`not_eventuallyPeriodic_observedColumn_f122_lone_census`). *Rule Space*
+  Proposition 4.23.
+- **Rule 126 from `10111` at every power of two** (`Rule126Powers.lean`): from the
+  seed `10111` the state at every step `2^k`, `k ≥ 3`, is a pair, a long run and a
+  run of four (`iterate_f126_seed10111_two_pow`), proved through the conjugacy of
+  rule 126 to rule 18 by one step of rule 102, where two triples of opposite parity
+  run as rule 90 until they meet; a run of set cells turns clear inward at speed
+  one (`iterate_f126_eq_zero_of_run`); so the leftmost columns of `10111` and of
+  its mirror `11101` are not eventually periodic
+  (`not_eventuallyPeriodic_observedColumn_f126_powers_census`). *Rule Space*
+  Proposition 4.24.
+- **Rule 182 from `1011` at every power of two** (`Rule182Powers.lean`): from the
+  seed `1011` the state at every step `2^k`, `k ≥ 3`, is a short end, a long run and
+  a short end (`iterate_f182_seed1011_two_pow`), proved by cutting it into two states
+  with one parity set, each carried by rule 90 through the closed form of
+  `Rule182Domain.lean`, until they meet; a run of set cells between two clear cells
+  shrinks inward at speed one (`iterate_f182_of_run`); so the leftmost columns of
+  `1011` and of its mirror `1101` are not eventually periodic
+  (`not_eventuallyPeriodic_observedColumn_f182_powers_census`). *Rule Space*
+  Proposition 4.25.
+- **The stretch decided on numbers, and rule 110 from three seeds** (`StretchNat.lean`):
+  the hypotheses of the stretch theorem decided on two natural numbers, the states at
+  two steps with one bit a cell (`natStretchCheck`); an accepted check makes every
+  column eventually periodic (`eventuallyPeriodic_observedColumn_of_natStretchCheck`),
+  and it agrees with the check on lists at rule 50 from the single seed
+  (`natStretchCheck_wolframRule50_eq_stretchCheck`). At rule 110 from the seeds `101`,
+  `1111` and `11001` it accepts at step 600 with period 160, so every column of those
+  orbits is eventually periodic
+  (`eventuallyPeriodic_observedColumn_wolframRule110_seed101`,
+  `eventuallyPeriodic_observedColumn_wolframRule110_seed1111`,
+  `eventuallyPeriodic_observedColumn_wolframRule110_seed11001`), and from `11` it
+  rejects there (`natStretchCheck_wolframRule110_seed11`). *Rule Space*
+  Proposition 4.26.
+- **A certificate by pieces, and rule 110 from the sixteen small seeds** (`Pieces.lean`,
+  `PiecesNat.lean`, `Rule110Pieces.lean`, `Rule110PiecesData.lean`): a configuration
+  that is pieces between spatially periodic backgrounds, each piece moved a fixed
+  number of cells left by a fixed number of steps, the backgrounds wide enough, the
+  speeds falling from left to right and the last piece at rest, has every column
+  eventually periodic (`eventuallyPeriodic_column_of_pieces`); the hypotheses are
+  decided on natural numbers for the state a seed reaches at a step
+  (`natPiecesCheck`, `eventuallyPeriodic_observedColumn_of_natPiecesCheck`). At rule
+  110 the check accepts a certificate at each of the thirteen seeds of diameter at
+  most five that the stretch leaves, so every column from each of the sixteen is
+  eventually periodic (`eventuallyPeriodic_observedColumn_wolframRule110_smallSeeds`),
+  and it rejects the single seed's certificate with one shift raised
+  (`natPiecesCheck_wolframRule110_seed1_raised_shift`). *Rule Space* Proposition 4.27.
+- **The supercell rule over any alphabet** (`CoarseGrainingAlphabet.lean`): the
+  supercell rule and its congruences read over any alphabet, the rows shortened by
+  their end cells at each step (`superRuleOn`, `IsSuperCongruenceOn`), agree with
+  the binary ones (`superRuleOn_eq_superRule`, `isSuperCongruenceOn_iff`); over
+  three states the rule `(1 + c^2) a + c` is permutive at its left end, its local
+  maps generate the whole symmetric group, it ignores its middle cell, and at size
+  2 its supercell rule has a congruence neither the equality nor total
+  (`rule3`, `rule3_counterexample`). *Rule Space* Proposition 5.50.
+  Two more rules over three states, `middleRule2` and `middleRule3`, are
+  permutive at their left end with the whole symmetric group as local group,
+  read their middle cell, are not affine, and have a congruence neither the
+  equality nor total at size 2 (`middleRule2_counterexample`,
+  `middleRule3_counterexample`). A rule's `N`-th power is read as a rule of
+  radius `N` on a window of `2N + 1` cells (`powerRuleOn`), cell `j` of the
+  supercell rule is that power on a window of the three rows
+  (`superRuleOn_eq_powerRuleOn`), and the square of `middleRule2` and the cube
+  of `middleRule3` do not depend on the window's second cell
+  (`ReadsSecondCell`, `not_readsSecondCell_middleRule2`,
+  `not_readsSecondCell_middleRule3`). *Rule Space* Proposition 5.51.
+  A third rule, `middleRuleEvery`, meets the same conditions and has a
+  congruence at size 2 with two classes, while its `N`-th power reads the
+  window's second cell at every `N ≥ 1`
+  (`powerRuleOn_middleRuleEvery_window`, `readsSecondCell_middleRuleEvery`,
+  `middleRuleEvery_counterexample`). *Rule Space* Proposition 5.52.
+- **A common fixed state gives a congruence at every size**
+  (`CoarseGrainingFixedState.lean`): at a
+  rule over any alphabet whose maps of the first input are injective and all fix
+  one state `p`, cell `j` of the supercell rule's image holds `p` exactly when cell
+  `j` of the left row does (`superRuleOn_eq_iff_of_fixed`), so holding `p` at the
+  same cells is a congruence at every size (`isSuperCongruenceOn_fixedPattern`),
+  and with two other states it gives one neither the equality nor total at every
+  size from one (`exists_nontrivial_superCongruenceOn_of_fixed`); over three
+  states the rule `(1 + b^2)(1 + c^2) a` is an instance (`fixedStateRule3`,
+  `fixedStateRule3_counterexample`). *Rule Space* Proposition 5.53.
+  At every size and over any alphabet the equivalence generated by joining a row
+  to its images under the first-slot maps is a congruence
+  (`isSuperCongruenceOn_firstSlotEqvGen`), so where some such map moves a row and
+  the maps do not connect all rows a congruence neither the equality nor total
+  exists (`exists_nontrivial_superCongruenceOn_of_firstSlot`). *Rule Space*
+  Proposition 5.54.
+- **Affine rules over three states coarse-grain** (`CoarseGrainingAffine.lean`):
+  over any alphabet the supercell rule is the `N`-th iterate of the rule on the
+  line, read at the cell of the middle row (`superRuleOn_eq_iterate_step`,
+  `iterate_rowStepOn_getD`, `rowToLine`); at an affine rule over `ZMod 3`
+  (`affineRule3`) and `3^M` cells, cell `j` of the image is the rule's linear
+  combination of cell `j` of the three rows plus a constant, by the Frobenius
+  identity in characteristic three (`superRuleOn_affineRule3_three_pow`), so the
+  agreement at one cell is a congruence (`isSuperCongruenceOn_cellAgree_affineRule3`),
+  neither the equality nor total from three cells
+  (`exists_nontrivial_superCongruenceOn_affineRule3`). The rule `a + b`
+  (`addRule3`, `addRule3_eq`) has only trivial congruences at one and two cells
+  and a nontrivial one at three (`isSuperCongruenceOn_trivial_addRule3`,
+  `addRule3_counterexample`). *Rule Space* Proposition 5.55.
 - **The Markov error count: a predictor on the last symbols, and what bounds
   its errors** (`MarkovErrorCount.lean`): a sequence is eventually exact at
   order `k` when one fixed function of its last `k` symbols gives the next
@@ -594,6 +915,124 @@ statement's number in the library's paper is given where it has one.
   given in terms of another; no rate of the count is stated; the class
   statement says nothing at the twenty-eight rules in neither class.
 
+- **An observer with finitely many states** (`FiniteObserver.lean`): it predicts the next letter
+  of a word from its state, then reads the letter and moves (`observerState`, `observerErrors`).
+  At a word linearly recurrent with constant `L` and with no period (`LinearlyRecurrent`, of the
+  classical package), every observer with `S` states errs at least `t / ((L + 1) S + L)` times
+  before step `t`, rounded down (`div_le_observerErrors`), and for every `N ≥ 1` some observer
+  with at most `2 (L + 1) N` states has errors times `N` at most `4 L² t + 2 L N`
+  (`exists_observerErrors_mul_le`). From the single seed, rule 150's column at the cell beside it
+  reads `0` at even steps and at step `2t + 1` the other letter than at step `t`
+  (`observedColumn_f150_single_one`; the word is in Wolfram 2002, p. 885), is linearly recurrent
+  with constant `8` (`linearlyRecurrent_observedColumn_f150_single_one`) and has no period
+  (`not_periodic_observedColumn_f150_single_one`), so both bounds hold there
+  (`observerErrors_observedColumn_f150_single_one`). *Rule Space* Proposition 4.31. Boundary: the
+  constants are not claimed to be the best, and the second bound says something only for `N`
+  above `4 L²`.
+- **An observer at a word with few factors, and the additive rules** (`FactorCountObserver.lean`): a
+  word with at most `P` factors of length `n` has an observer with at most `n P` states that errs
+  at most `(t / n + 1) log₂ P` times before step `t` (`exists_observerErrors_le_of_factors`). A
+  column of an additive elementary rule from a finite configuration has at most `C n` factors of
+  length `n` (`exists_ncard_factors_observedColumn_additive_le`; classical, Castronuovo, Dennunzio
+  and Margara 2026, Corollary 4.2 and Proposition 5.12, by automatic sequences, here by an
+  elementary proof), so for every `n` some observer of it with at most `C n²` states errs at most
+  `(t / n + 1) log₂ (C n)` times (`exists_observerErrors_observedColumn_additive_le`). *Rule Space*
+  Proposition 4.32. Boundary: no value of `C` and no lower bound.
+- **An observer at rules 18, 146 and 126** (`KinkObserver.lean`): a column of one of these rules
+  from any finite configuration has at most `C n²` factors of length `n`
+  (`exists_ncard_factors_observedColumn_kink_le`), so for every `n` some observer of it with at most
+  `C n³` states errs at most `(t / n + 1) log₂ (C n²)` times before step `t`
+  (`exists_observerErrors_observedColumn_kink_le`). It rests on Jen's insertion of a clear cell into
+  a kink (`Rule18Kinks.lift` in the classical package). *Rule Space* Proposition 4.33. Boundary: no
+  value of `C` and no lower bound.
+- **An observer at the rules agreeing with rule 90 off adjacent cells**
+  (`ParitySuffixObserver.lean`): at a rule sending `000`, `010` and `101` to `0` and `001` and `100`
+  to `1`, a finite configuration whose part from some cell on is, after some steps, of one parity
+  and whose orbit then agrees with that part's own on every cell the part's left end reaches moving
+  left at one cell a step has columns with at most `C n` factors of length `n`
+  (`LocalRule.exists_ncard_factors_observedColumn_of_oneParitySuffix`). Rule 154 comes to such a
+  suffix from every finite configuration (`eventuallyOneParitySuffix_f154`; it follows from Ohi
+  2003, Proposition 3.1 and Theorem 3.3, and is proved here by another argument), as rule 26 does.
+  The orbit of rule 218 from a finite configuration is that of rule 90 at every step, or every
+  column is eventually periodic (`iterate_f218_eq_f90_or_eventuallyPeriodic`; an observation of
+  Wolfram 2002, p. 952, with no proof there), and each case fails at an instance
+  (`iterate_f218_ne_f90_pair`, `not_eventuallyPeriodic_observedColumn_f218_single_one`). So a
+  column of rule 154, 210, 26, 82 or 218 from any finite configuration has at most `C n` factors
+  of length `n` (`exists_ncard_factors_observedColumn_offAdjacent_le`), and for every `n` some
+  observer of it with at most `C n²` states errs at most `(t / n + 1) log₂ (C n)` times before step
+  `t` (`exists_observerErrors_observedColumn_offAdjacent_le`); and a column of any of the eight
+  rules of the class has at most `C n²` factors
+  (`LocalRule.AgreesOffAdjacent.exists_ncard_factors_observedColumn_le`), some observer with at
+  most `C n³` states erring at most `(t / n + 1) log₂ (C n²)` times
+  (`LocalRule.AgreesOffAdjacent.exists_observerErrors_observedColumn_le`). *Rule Space* Lemma 4.34
+  and Propositions 4.35 to 4.37. Boundary: no value of `C` and no lower bound, and the linear count
+  is not proved at rules 18 and 146.
+- **Columns set rarely at eight rules, and the observer with one state** (`SparseColumns.lean`): a
+  column of rule 90 from a finite configuration differs from zero at no more than the sum, over
+  the set cells `j`, of `|i - j| k + 1` of the steps before `2^k`
+  (`card_observedColumn_f90_ne_zero_le`); the zero stretches behind the count are Jen's (1990,
+  proof of Proposition 2), a column of rule 90 from a finite configuration being zero for about
+  `2^k` steps from each step `2^k`, and the count follows from them in a line with a constant in
+  place of the sum. At a rule agreeing with rule 90 off adjacent cells at which every finite
+  configuration comes to hold a suffix of one parity, a column differs from zero at no more than
+  `C (k + 1)` of the steps before `2^k`
+  (`LocalRule.EventuallyOneParitySuffix.exists_card_observedColumn_ne_zero_le`, the hypotheses met
+  together at rule 26), and so it does at rules 18, 26, 82, 90, 126, 146, 154 and 210
+  (`exists_card_observedColumn_ne_zero_le`; at rule 18 the zero stretches are in Jen 1990, proof
+  of Proposition 5). So there the observer with one state that always predicts `0` errs at most
+  `C (log₂ t + 2)` times before step `t` (`exists_observerErrors_observedColumn_zero_le`). At rule
+  218 a finite configuration has every column so, or every column eventually periodic
+  (`exists_card_observedColumn_f218_le_or_eventuallyPeriodic`). The order is exact at rule 90:
+  from one cell the column beside it differs from zero exactly at the steps one below a power of
+  two (`observedColumn_f90_single_one_ne_zero_iff`; the characteristic sequence of the powers of
+  two as a column of rule 90 is in Rowland and Yassawi 2015, §1), and every observer with `S`
+  states errs there at least `k - ⌈log₂ (S + 1)⌉` times before step `2^k`
+  (`le_observerErrors_observedColumn_f90_single_one`). At the eight rules a window holds a nonzero
+  cell at no more than `C (k + 1)` of the steps before `2^k` (`exists_card_window_ne_zero_le`), is
+  all zeros at some step past any given one (`exists_ge_iterate_window_eq_zero`), and so each of
+  the eight clears windows (`clearsWindows_of_sparse_columns`, which is weaker and whose only
+  hypotheses are the rule's quiescence and the list). The list is not the class of rules agreeing
+  with rule 90 off adjacent cells: rule 126 is on it and not of the class, rule 218 of the class
+  and not on it, and the guards are rule 150 from one cell and rule 218 from two adjacent cells,
+  where a cell reads `1` at every step (`observedColumn_f150_single_zero_eq_one`,
+  `observedColumn_f218_pair_zero_eq_one`). Rule 154 holds a suffix of one parity from every spaced
+  configuration (`spacedHeld_f154`), and it is not the case that every finite configuration
+  reaches a spaced one under it (`not_reachesSpaced_f154`, whose statement names no configuration;
+  the proof runs three adjacent cells), so rule 26's route to a held suffix does not carry to rule
+  154, which holds one by another argument (`eventuallyOneParitySuffix_f154`). *Rule Space* Lemmas
+  4.38 and 4.39, Propositions 4.40 to 4.43 and Corollary 4.44. Boundary: `C` is explicit only at
+  rule 90 and is not uniform in the configuration or the cell; the lower bound is at one column
+  of rule 90 from one cell (`DyadicStretches.lean` takes more) and says nothing for `k` up to
+  `⌈log₂ (S + 1)⌉`; nothing is stated at a rule outside the list, and at rule 218 no test says
+  which side a configuration falls on.
+- **Every finite observer errs about `k` times before step `2^k`** (`DyadicStretches.lean`): a
+  word that, for every `n` with `S + W ≤ 2^n`, is zero at the steps `2^n + r` with `r + W < 2^n`
+  and nonzero at some step of the block from `2^n` costs every observer with `S` states at least
+  `k - ⌈log₂ (S + W)⌉` errors before step `2^k` (`le_observerErrors_of_dyadic_zero_stretches`, the
+  two conditions met together by the column of rule 90 beside one cell; at `W = 0` they exclude
+  one another). The step from a stretch of zeros to an error is the pumping one, as in the proof
+  of Theorem 1 of Smith, *Prediction of infinite words with automata* (arXiv:1603.02597). At rule
+  90, from a finite configuration whose nonzero cells are within `W` of the cell `i`, the cell is
+  zero at the steps `2^n + r` with `r + W < 2^n` (`observedColumn_f90_two_pow_add_eq_zero`; the
+  zero stretches are Jen's, 1990, proof of Proposition 2) and, for `W < 2^n` and `r < 2^n`, reads
+  at step `3 * 2^n + r` what it reads at step `2^n + r`
+  (`observedColumn_f90_three_mul_two_pow_add`). So a column of rule 90 that is nonzero past every
+  step costs every observer with `S` states at least `k - ⌈log₂ (S + W)⌉` errors before step `2^k`
+  (`le_observerErrors_observedColumn_f90`), and so does the column at a cell about which the
+  configuration is not mirror symmetric (`le_observerErrors_observedColumn_f90_of_not_mirror`). At
+  a rule agreeing with rule 90 off adjacent cells at which every finite configuration comes to
+  hold a suffix of one parity, a column is zero from some step on or has a constant `c` with
+  every observer erring at least `k - ⌈log₂ (S + c)⌉ - c` times before step `2^k`
+  (`LocalRule.EventuallyOneParitySuffix.eventually_zero_or_le_observerErrors`, the hypotheses met
+  together at rule 26), and at rules 26, 82, 90, 154, 210 and 218 a column from a finite
+  configuration is eventually periodic or has such a constant
+  (`eventuallyPeriodic_or_le_observerErrors_observedColumn`). The first alternative is needed:
+  at rule 90 from one cell, at that cell, no constant gives the bound
+  (`not_exists_le_observerErrors_observedColumn_f90_single_zero`). *Rule Space* Lemmas 4.45 and
+  4.46 and Propositions 4.47 to 4.49. Boundary: no bound at a step that is not a power of two;
+  `c` is not computed and is not uniform in the configuration or the cell; nothing says which
+  alternative holds at a column of rules 26, 82, 154, 210 and 218; rules 18, 126 and 146 are not
+  taken.
 - **A window's count against its ends'** (`WindowCount.lean`): the error
   count of a factor is the fewest errors, over the functions of the last `k`
   states, in predicting a fixed function of the next state
@@ -1449,6 +1888,278 @@ statement's number in the library's paper is given where it has one.
   carries rule 222 into rule 254 (`not_rescaling_f222_f254`), by the two counts
   above; rule 254 is a factor of rule 222 all the same, the dilation.
   *Guests* Proposition 7.29.
+- **From which starts three rules come to a reproduced pattern** (`ReproductionArrival.lean`): at
+  rules 18 and 146 some iterate of a finite configuration is a reproduced pattern exactly when its
+  support diameter is odd (`exists_reproduces_iterate_f18_iff`, `exists_reproduces_iterate_f146_iff`,
+  by Jen's kink annihilation in the classical package), at rule 126 exactly when it is nonzero of
+  even diameter (`exists_reproduces_iterate_f126_iff`, through one step of rule 102); of the `2 ^ n`
+  configurations on `n` cells (`ncard_support_subset_Ico`) the number of odd diameter and of nonzero
+  ones of one parity have closed forms (`ncard_odd_diam`, `ncard_oneParity`); and at rule 154, which
+  reproduces the same patterns and is injective on finite configurations, a start of odd diameter
+  never comes to one (`exists_odd_diam_not_reproduces_iterate_f154`). *Rule Space* Proposition 5.56.
+  Boundary: no bound on the step at which the pattern comes.
+- **Three more rules where no start comes to a reproduced pattern** (`ReproductionArrivalParity.lean`):
+  at rules 26, 82 and 218 one step takes a nonzero finite configuration whose set cells are not all
+  of one parity to one that is not of one parity (`not_oneParity_step_f26`,
+  `not_oneParity_step_f82`, `not_oneParity_step_f218`, each with its `_nonvacuous` witness), so some
+  iterate is a reproduced pattern exactly when the configuration is one already
+  (`exists_reproduces_iterate_f26_iff`, `exists_reproduces_iterate_f82_iff`,
+  `exists_reproduces_iterate_f218_iff`). *Rule Space* Proposition 5.58.
+  Boundary: nothing at rule 22; rules 94 and 122 are the next entry's.
+- **The starts that come to a reproduced pattern at rules 122 and 94**
+  (`ReproductionArrivalDoubled.lean`): at rule 122 some iterate of a nonzero finite configuration
+  is a reproduced pattern exactly when its diameter is even and it has two set cells at each end
+  (`exists_reproduces_iterate_f122_iff`), since from such ends the orbit is rule 126's from some
+  step no later than half the diameter (`exists_iterate_f122_eq_f126`); on `n ≥ 1` cells their
+  number `N` satisfies `36 N + 32 = (5 - n % 2) 2 ^ n + 24 n` (`ncard_reproduces_iterate_f122`).
+  At rule 94 some iterate is one exactly when the configuration or its image is
+  (`exists_reproduces_iterate_f94_iff`), which is when it is a row of the blocks `00`, `11` and
+  `1001`, read from its first set cell, with no `11` next to a `1001`
+  (`exists_reproduces_iterate_f94_iff_blocks`); no image under rule 94 reads `00100`
+  (`finRule_f94_not_lone`). *Rule Space* Propositions 5.59 and 5.60.
+  Boundary: nothing at rule 22, the next entry's; Gravner and Griffeath (2012) have the agreement
+  of rules 122 and 126 where no set cell is isolated.
+- **Which starts of one parity come to a reproduced pattern at rule 22**
+  (`ReproductionArrivalRule22.lean`): some iterate of a finite configuration of one parity is a
+  reproduced pattern exactly when its diameter is 1 modulo 4
+  (`exists_reproduces_iterate_f22_iff_of_oneParity`); a configuration with an iterate of one parity
+  that is a reproduced pattern has diameter 1 modulo 4 and clear neighbours of both end cells, or 3
+  modulo 4 and set ones (`ends_of_reproduces_iterate_f22`); and eleven of the words of six cells at
+  the left end exclude an iterate of one parity (`not_oneParity_iterate_f22_of_reads`). *Rule Space*
+  Proposition 5.61. Boundary: which starts of mixed parity arrive is not decided.
+- **The left end at rules 18, 146 and 22** (`LeftEnd.lean`): read after `t` steps from the cell `t`
+  places left of the first set cell of a finite configuration, at rules 18 and 146 the cells at
+  the odd offsets below any bound are clear from some step on
+  (`exists_forall_odd_offset_eq_zero_f18`, `exists_forall_odd_offset_eq_zero_f146`); at rule 22,
+  cells clear at the odd offsets below a bound at one step are clear off the multiples of 4 at the
+  later steps of that parity, from some step on (`exists_forall_off_four_eq_zero_f22`). *Rule
+  Space* Proposition 5.62. Boundary: no bound on the step, and which left ends of rule 22 come to
+  one parity is not decided.
+- **Which second-order rules send every finite start apart** (`SecondOrder.lean`): the second-order
+  rule of a quiescent rule, `(x, y) ↦ (y, F y + x)` on pairs of finite configurations with `F` its
+  step (`LocalRule.secondOrder`), is a bijection (`LocalRule.secondOrder_bijective`), and a pair flies
+  apart when from some step on every row is the row before moved right by one cell right of some cell
+  and moved left by one left of it (`FliesApart`). Every pair does at exactly the tables 90, 94, 122,
+  218 and 250 (`forall_fliesApart_iff`), from step `3 * ((w + 4) / 2)` for a pair on `w` cells
+  (`LocalRule.OuterColumnClear.fliesApart`), by a condition on six cells that holds at these five
+  (`outerColumnClear_ofWolfram_iff`); the pairs on two cells decide it
+  (`forall_fliesApart_two_cells_iff`); and a pair flies apart exactly when its orbit comes to be rule
+  90's (`exists_fliesApart_iff_eventually_f90`). Between the two rows stands a column of period two
+  (`FliesApart.background`, `background_values`). At rule 250 every pair becomes two rows moving apart
+  with nothing between (`splitsInTwo_secondOrder_250`), at rule 90 the pairs with two even parities,
+  one in four (`splitsInTwo_secondOrder_90_iff`, `four_mul_ncard_splitsInTwo_90`). *Rule Space*
+  Proposition 5.57. The construction is classical, apparently first suggested by Fredkin. Boundary:
+  which pairs split in two at 94, 122 and 218 is not decided.
+- **One state for every start under a flip a step** (`HitErasure.lean`): `z` is reached from `x` in
+  `k` steps when some run of the rule leads from `x` to `z` with at most one cell flipped after each
+  step (`ReachesWithHits`). At every quiescent rule one configuration is reached in exactly `4 * r + 6`
+  steps from all the configurations on `r` cells in a row (`exists_forall_reachesWithHits`), so any
+  finite set of configurations is brought to one (`exists_forall_mem_reachesWithHits`) and from some
+  step on no function of the configuration tells two starts apart (`not_exists_reading_of_hits`). At
+  93 rules the runs are steered through a table of words in a moving frame, which the kernel checks.
+  *Rule Space* Proposition 6.4. Boundary: flips rarer than one a step, and wider rules.
+- **Rare flips at the additive rules with at most two neighbours** (`AdditiveHits.lean`): with at
+  most one cell flipped after every `g`-th step (`ReachesWithHits` at `U^[g]`), any two finite
+  configurations are brought to one, in one number of blocks, at the additive rule whose new cell
+  `i` is the sum of the old cells `i - a` and `i - b`, for any integers `a` and `b` and every `g ≥
+  1` (`twoNeighbourRule`, `exists_reachesWithHits_common_twoNeighbourRule`), at every translation
+  (`exists_reachesWithHits_common_translate`), and so at rules 60, 90, 102, 170, 204 and 240
+  (`exists_reachesWithHits_common_of_additive`). The difference of the two runs plays alone, and
+  after `2 ^ s` steps one of its cells has two images that two flips remove. *Rule Space*
+  Proposition 6.5. Boundary: no bound on the number of blocks, two starts only, and nothing at rule
+  150, which `Rule150Hits.lean` takes at four odd parts of the rate, or at a rule that is not
+  additive.
+- **The rules that reach the zero configuration at every rate of flips** (`ClearingHits.lean`): with
+  at most one cell flipped after every `g`-th step, every finite configuration is brought to the
+  zero configuration from some number of blocks on, for every `g`, at a quiescent rule with value
+  zero at `001` and `100`, whose configurations never leave the interval of their cells
+  (`exists_forall_reachesWithHits_zero_of_still`; 32 of the 256 rules, `card_still_rules`), and at a
+  quiescent rule whose step never increases the number of set cells
+  (`exists_forall_reachesWithHits_zero_of_card_le`). By number the two kinds are 56 rules
+  (`exists_forall_reachesWithHits_zero_ofWolfram`, `card_clearing_rules`), and at those and at
+  rules 60, 90 and 102, 59 rules in all, any two finite configurations are brought to one
+  (`exists_reachesWithHits_common_ofWolfram`, `card_common_rules`). *Rule Space* Proposition 6.6.
+  Boundary: nothing at the other 69 quiescent rules; 26 of them are `PatchHits.lean`'s, ten
+  `BoundedHits.lean`'s, two `SeededHits.lean`'s and fourteen `FixedColumnHits.lean`'s.
+- **Rare flips at 26 more rules, by patterns that persist** (`PatchHits.lean`): with at most one
+  cell flipped after every `g`-th step, any two finite configurations are brought to one, for every
+  `g`, at a quiescent rule at which two adjacent set cells stay set and an end grows
+  (`exists_reachesWithHits_common_of_solid`), at one carrying the checkerboard
+  (`exists_reachesWithHits_common_of_checkerboard`), at one whose columns in the frame that moves
+  left are decided from the left (`exists_reachesWithHits_common_of_columns`), at one with
+  standing stretches of alternate cells (`exists_reachesWithHits_common_of_standing`), and at the
+  mirror image of any rule with the property (`exists_reachesWithHits_common_mirrorRule`). At the
+  eight rules agreeing with rule 90 off adjacent cells two configurations of one common parity
+  are, for `g ≥ 1` (`exists_reachesWithHits_common_of_oneParity`), and so any two at rules 18 and
+  146 (`exists_reachesWithHits_common_f18`, `exists_reachesWithHits_common_f146`). By number, with
+  the 59 of `ClearingHits.lean`, 85 of the 128 quiescent rules
+  (`exists_reachesWithHits_common_ofWolfram_of_mem`, `card_common_rules_of_mem`). *Rule Space*
+  Proposition 6.7. Boundary: no bound on the number of blocks, and nothing at the other 43
+  quiescent rules, ten of them `BoundedHits.lean`'s, two `SeededHits.lean`'s and fourteen
+  `FixedColumnHits.lean`'s.
+- **Rare flips at ten bounded rules** (`BoundedHits.lean`): with at most one cell flipped after
+  every `g`-th step, `g ≥ 1`, every finite configuration is brought to the zero configuration from
+  some number of blocks on at a quiescent rule with the values of rules 6 and 134 off `111`
+  (`exists_forall_reachesWithHits_zero_of_removal`) and at rule 166
+  (`exists_forall_reachesWithHits_zero_f166`), the flips removing the leftmost cells, and any two
+  finite configurations are brought to one at a quiescent rule with the values of rules 14 and 142
+  off `111` (`exists_reachesWithHits_common_of_matching`), the flips matching blocks of two cells.
+  By number, with the 85 of `PatchHits.lean` and the mirror images, 95 of the 128 quiescent rules
+  (`exists_reachesWithHits_common_ofWolfram_of_mem_or_bounded`,
+  `card_common_rules_of_mem_or_bounded`). *Rule Space* Proposition 6.8. Boundary: no bound on the
+  number of blocks, and nothing at the other 33 quiescent rules at `g ≥ 2` beyond the pairs of
+  one parity of `PatchHits.lean`, two of them `SeededHits.lean`'s and fourteen
+  `FixedColumnHits.lean`'s.
+- **Rare flips at rules 78 and 92** (`SeededHits.lean`): rule 78 is `b + c + b c + a c` (`f78`,
+  `LocalRule.ofWolfram_78`), and with at most one cell flipped after every `g`-th step, `g ≥ 1`,
+  any two finite configurations are brought to one there (`exists_reachesWithHits_common_f78`):
+  a set cell followed by a clear cell stays, so one flip far to the left of both makes the two
+  runs agree left of it, and flips at the rightmost `110` sweep each run to the blocks `10`.
+  By number, with the 95 of `BoundedHits.lean` and the mirror image 92, 97 of the 128 quiescent
+  rules (`exists_reachesWithHits_common_ofWolfram_of_mem_or_seeded`,
+  `card_common_rules_of_mem_or_seeded`). *Rule Space* Proposition 6.9. Boundary: no bound on the
+  number of blocks, and nothing at the other 31 quiescent rules at `g ≥ 2` beyond the pairs of
+  one parity of `PatchHits.lean` at rules 26, 82, 154 and 210, fourteen of them
+  `FixedColumnHits.lean`'s.
+- **Rare flips at fourteen more rules, by columns that stay** (`FixedColumnHits.lean`): with at
+  most one cell flipped after every `g`-th step, every finite configuration is brought to a nonzero
+  one all of whose set cells `i` have `i + k g` of a chosen parity after `k` blocks, at a
+  quiescent rule with `f 0 b c = c` and `f 1 1 0 = 0`
+  (`exists_reachesWithHits_parity_of_fixedColumns`); with `f 1 0 0 = 1` also, and
+  `g ≥ 1`, any two are brought to one, rules 26, 58, 154 and 186
+  (`exists_reachesWithHits_common_of_fixedColumns`). Rule 74 is brought to the zero configuration
+  (`exists_forall_reachesWithHits_zero_f74`), and any two are brought to one at rules 246 and 230
+  (`exists_reachesWithHits_common_f246`, `exists_reachesWithHits_common_f230`). By number, with
+  the 97 of `SeededHits.lean` and the mirror images, 111 of the 128 quiescent rules
+  (`exists_reachesWithHits_common_ofWolfram_of_mem_or_fixedColumn`,
+  `card_common_rules_of_mem_or_fixedColumn`). *Rule Space* Proposition 6.10. Boundary: no bound on
+  the number of blocks, and nothing at the other 17 quiescent rules at `g ≥ 2` beyond
+  `ScheduleCount.lean`'s two schedules, `Rule150Hits.lean`'s rates at rule 150,
+  `Rule94Hits.lean`'s rule 94 and `Rule126Hits.lean`'s rule 126.
+- **Rare flips at rule 94, between two words that stay** (`Rule94Hits.lean`): with at most one
+  cell flipped after every `g`-th step, `g ≥ 1`, any two finite configurations are brought to one
+  in one number of blocks (`exists_reachesWithHits_common_f94`). The word `101` stays whatever
+  surrounds it, so one such word on each side confines the two runs to an interval, where the
+  flips bring both to one word. *Rule Space* Proposition 6.14. Boundary: no bound on the number of
+  blocks, and no statement counts this rule with the 111 of `FixedColumnHits.lean`.
+- **Settings beside a set cell, and a normal form at the rule with two adjacent neighbours**
+  (`GuardedHits.lean`): a run with guarded settings applies a map and then sets at most one clear
+  cell that has a set neighbour (`ReachesWithSets`); it is a run with flips
+  (`ReachesWithSets.reachesWithHits`), it composes (`reachesWithSets_add_iff`), the run that sets
+  nothing is one (`reachesWithSets_iterate`), and from the zero configuration it reaches nothing
+  else (`reachesWithSets_zero_iff`). At the additive rule `twoNeighbourRule 0 1`, run `g ≥ 1`
+  steps a block, one number of blocks and one configuration serve every configuration whose lowest
+  set cell is `lo` and that has no set cell beyond `hi`
+  (`exists_forall_reachesWithSets_twoNeighbourRule`), so any two nonzero configurations are brought
+  to one in one number of blocks (`exists_reachesWithSets_common_twoNeighbourRule`); the zero
+  configuration and a single cell are not, at any `g`
+  (`not_exists_reachesWithSets_common_zero_single`). *Rule Space* Lemma 6.20. Boundary: no bound on
+  the number of blocks, no closed form of the configuration reached, and nothing at another rule.
+- **Rare flips at rule 126, through doubled configurations** (`Rule126Hits.lean`): a rule agreeing
+  with rule 90 where two adjacent cells are equal takes the doubling of a configuration in one step
+  to the doubling of its image under `twoNeighbourRule 0 1`, moved one cell left
+  (`LocalRule.finRule_dbl`). At rule 126 a flip beside four equal cells with a different cell
+  beyond flips two cells of the image (`finRule_f126_add_single_of_ne_left`,
+  `finRule_f126_add_single_of_ne_right`), and not without the different cell
+  (`finRule_f126_add_single_load_bearing`); so one flip of a doubling makes a guarded setting of
+  the image (`exists_finRule_f126_dbl_add_single`), and a run with guarded settings lifts to a run
+  of rule 126 with flips (`ReachesWithSets.exists_reachesWithHits_f126`). With at most one cell
+  flipped after every `g`-th step, `g ≥ 1`, any two finite configurations of rule 126 are brought
+  to one in one number of blocks (`exists_reachesWithHits_common_f126`). *Rule Space* Lemmas 6.20
+  and 6.21 and Proposition 6.22. Boundary: no bound on the number of blocks, nothing on a flip
+  elsewhere, and no statement counts this rule with the 111 of `FixedColumnHits.lean`.
+- **Some two states meet at every local rule and every rate** (`ScheduleCount.lean`): a run under
+  a schedule of cells changes, after each block of `g` steps, the cell the schedule names by a
+  fixed map of the states (`changedRun`). At a quiescent local rule of radius `r` over `q` states,
+  when a finite state and a set `P` of cells lie in `w` consecutive cells and
+  `q ^ (w + 2 r g K) < |P| ^ K`, two schedules over `P` of `K` blocks, alike before some block
+  and naming two different cells there, end in one state
+  (`RadiusRule.exists_changedRun_eq_of_lt`), so from every finite state at every `g` once `P` has
+  more than `q ^ (2 r g)` cells (`RadiusRule.exists_changedRun_eq`). With a change of at most one
+  cell after each block (`ReachesWithChange`, the flips of `HitErasure.lean` over two states,
+  `reachesWithChange_iff_reachesWithHits`), at a rule one-to-one on finite states two states
+  reached from any start that never meet with no change are brought to one
+  (`RadiusRule.exists_ne_reachesWithChange`); the witnesses stand at rule 150. *Rule Space*
+  Proposition 6.11. Boundary: no bound on the number of blocks in the last two, and two
+  schedules from one start, or two states reached from it, not two given starts and not any two.
+- **Two starts kept apart, and one start with two runs kept apart** (`ScheduleCount.lean`): at a
+  map of the finite configurations onto themselves, over any values with a zero, with a change of
+  at most one cell after each block of `g` steps, two configurations that reach no common one in
+  equal numbers of blocks exist if and only if one start reaches, in one number of blocks, two
+  such configurations (`exists_apart_iff_exists_apart_runs`); a local rule other than the identity
+  meets the hypothesis (`exists_apart_iff_exists_apart_runs_nonvacuous`). *Rule Space* Proposition
+  6.15. Boundary: neither side is shown to hold at any map, and nothing is said where the map is
+  not onto.
+- **Rare changes read backwards, and a count that never rises** (`MirrorHits.lean`): for a map `G`
+  and an involution `R` with `R ∘ G` an involution, and changes that `R` reverses, `z` is reached
+  from `x` in `k` blocks exactly when `R (G x)` is reached from `R (G z)` in `k` blocks
+  (`ReachesBy`, `reachesBy_iff_mirror`). The second-order rule of every quiescent elementary rule
+  is such a map, `R` the exchange of its two rows (`secondOrder_reachesBy_iff_mirror`), so every
+  finite state is reached from the zero state exactly when the zero state is reached from every
+  one (`secondOrder_forall_made_iff_forall_cleared`). And where a count, zero at the zero state
+  alone, never rises and some change of one cell lowers it from every other state, every finite
+  state is brought to zero at every rate (`reachesWithChange_zero_of_count`), as at a quiescent
+  rule of any radius that never gains a nonzero cell
+  (`RadiusRule.reachesWithChange_zero_of_card_support_le`); rule 170 meets the hypotheses
+  (`reachesWithChange_zero_of_count_nonvacuous`). *Rule Space* Proposition 6.16. Boundary: neither
+  side of the second equivalence is shown at any rule.
+- **Rare changes that make a blocking word** (`BlockingHits.lean`): a word on at least `r` cells is
+  blocking when it fixes its own cells at every later step, whatever stands beside it
+  (`RadiusRule.IsBlocking`; Kari's lecture notes, with the whole word as the blocked segment). At a
+  quiescent rule of any radius `r` over finitely many states, one-to-one on the finite
+  configurations, where some run from the zero configuration with at most one cell changed after
+  every `g`-th step holds such a word, any two finite configurations are brought to one
+  (`exists_reachesWithChange_common_of_isBlocking`); rule 18's second-order rule meets the
+  hypotheses (`exists_reachesWithChange_common_of_isBlocking_nonvacuous`). At the second-order rules
+  of 46 elementary rules the conclusion holds at every `g` (`exists_reachesBy_common_secondOrder`).
+  *Rule Space* Proposition 6.17. Boundary: no bound on the number of blocks, and nothing at the
+  other quiescent rules.
+- **Blocking words that take several changes, and every word at a permutive rule**
+  (`BlockingHitsLater.lean`): at the second-order rules of 6, 20, 22, 38, 52, 54 and 146 too, any
+  two finite configurations are brought to one at every `g`
+  (`exists_reachesBy_common_secondOrder_later`). At a quiescent rule of any radius over finitely
+  many states that is permutive in its leftmost cell, runs from the zero configuration with at most
+  one cell changed after every `g`-th step make every finite word somewhere on the line
+  (`exists_reachesWithChange_word_of_leftPermutive`); rule 30, which is not additive, meets the
+  hypotheses (`exists_reachesWithChange_word_of_leftPermutive_nonvacuous`). *Rule Space*
+  Propositions 6.18 and 6.19. Boundary: no bound on the number of blocks, and the statement
+  gives no place for the word.
+- **One pair of starts decides an additive map, and a rate reduces to its odd part**
+  (`AdditiveHits.lean`): for a map of the finite configurations that is additive, commutes with
+  translations and meets the squaring identity (two steps on a configuration spread to the even
+  cells are one step, spread), with at most one cell flipped after every `g`-th step, any two
+  finite configurations are brought to one, in one number of blocks, once the single cell left
+  alone for one block and the zero configuration are (`exists_reachesWithHits_common_of_single`);
+  and under the squaring identity alone that pair's meeting at rate `m` gives it at rate
+  `m * 2 ^ r` (`exists_reachesWithHits_single_two_pow_mul`); where the map fixes the zero
+  configuration too, the wait may be left out of the hypothesis
+  (`exists_reachesWithHits_image_single_of_single`). *Rule Space* Proposition 6.12.
+  Boundary: the squaring identity is a hypothesis, no bound on the number of blocks, and no
+  hypothesis is shown to be needed.
+- **A finite set of cells that serves every wait is enough at an additive map**
+  (`AdditiveHits.lean`): for a map of the finite configurations that is additive and commutes
+  with translations, with at most one cell flipped after every `g`-th step and no squaring
+  identity asked, any two finite configurations are brought to one, in one number of blocks, once
+  two different cells are such that for every `w` the configuration of those two set cells, left
+  alone for `w` blocks, and the zero configuration are
+  (`exists_reachesWithHits_common_of_pair`), or once a finite set of cells holds such a pair for
+  every `w`, the pair free to change with `w` (`exists_reachesWithHits_common_of_finset`); the
+  witness of the second statement's hypotheses is
+  `exists_reachesWithHits_common_of_finset_nonvacuous` of `Rule150Hits.lean`, existential in the
+  map, the rate and the set. *Rule Space* Proposition 6.13.
+  Boundary: no map or rate is shown to have such a pair or set beyond the witness's proof, at
+  rule 150 and rate 1; the first statement has no witness of its own; no bound on the number of
+  blocks.
+- **Rule 150 at the rates of odd part 1, 3, 5 and 7** (`Rule150Hits.lean`): the single cell left
+  alone for one block and the zero configuration are brought to one at the rates 1, 3, 5 and 7,
+  by four schedules of flips replayed in the kernel on states held as natural numbers
+  (`exists_reachesWithHits_single_f150`), so any two finite configurations are brought to one at
+  every rate `m * 2 ^ r` with `m` equal to 1, 3, 5 or 7 (`exists_reachesWithHits_common_f150`); the
+  witnesses of the three general statements stand here, at rates 5, 3 and 7
+  (`exists_reachesWithHits_common_of_single_nonvacuous`,
+  `exists_reachesWithHits_single_two_pow_mul_nonvacuous`,
+  `exists_reachesWithHits_image_single_of_single_nonvacuous`). *Rule Space* Proposition 6.12.
+  Boundary: nothing at a rate whose odd part is 9 or more, and no bound on the number of blocks.
 - **The kink count never increases at forty-eight rules** (`KinkMonotone.lean`): the kink
   count of a state is the number of kinks of its configuration in the classical package's sense
   (`kinkCount_eq_kinks`), so a rule sending `000` and `010` to zero and at most one of `011` and
@@ -1680,6 +2391,107 @@ injective law.
   hypotheses met at once by `blockCode_eq_zero_of_injective_law_f188_nonvacuous`
   and `blockCode_eq_zero_of_injective_law_f230_nonvacuous`). *Guests*
   Proposition 7.41.
+- **Merge paths: 29 tables with no code read with an injective law, to
+  window seven** (`MergePaths.lean`, `MergePathsTables.lean`,
+  `MergePathsData.lean`): a list of pairs of states that merge, each read at
+  a place, is accepted when the window of each pair's second state is the
+  zero window or the window of an earlier pair's first state and the first
+  states' windows are all the windows (`MergeStepsAccepted`, over
+  `FiniteConfiguration.windowAt`); a code read with an injective law on
+  positively invariant fibers one of which holds the list's states is then
+  zero (`blockCode_eq_zero_of_mergeSteps`, with
+  `blockCode_eq_zero_of_mergeSteps_nonvacuous`). The check on states held as
+  numbers (`natMergeStepsCheck`, over `FiniteConfiguration.ofBits` and
+  `natWindow`) decides it
+  (`blockCode_eq_zero_of_natMergeStepsCheck`, with
+  `blockCode_eq_zero_of_natMergeStepsCheck_nonvacuous`), and at a table
+  where an end taps and the other taps or holds every nonzero state is in
+  the growing part (`mem_growingPart_of_ne_zero_of_endTaps`, in
+  `EndpointClasses.lean`). So at each of the 29 tables of
+  `openMergingTables` no nonzero code of a window of at most seven cells is
+  read with an injective law on the light cone restricted to the growing
+  part (`blockCode_eq_zero_of_injective_law_of_mem_openMergingTables`, with
+  its `_nonvacuous` witness), one kernel decision a table and a window over
+  the generated lists of `mergeCertificates`. *Guests* Proposition 7.47.
+  Boundary: windows of at most seven cells; a wider window is not excluded.
+
+- **The supercell rule and its congruences** (`CoarseGraining.lean`): Israeli
+  and Goldenfeld's coarse-graining groups the cells in supercells of `N` cells
+  and reads `N` steps as one step of a rule on three supercells
+  (`LocalRule.superRule`, over `superConfiguration`, independent of what lies
+  outside the three rows by `LocalRule.superRule_eq_iterate`); a projection
+  that a coarse rule commutes with has a congruence of that rule as its kernel
+  (`LocalRule.IsSuperCongruence`, `LocalRule.isSuperCongruence_of_projection`),
+  the equality and the total relation being congruences at every rule
+  (`LocalRule.isSuperCongruence_eq`, `LocalRule.isSuperCongruence_top`). One
+  conditional theorem: if every relation the first-slot maps respect is an
+  agreement of the last cells (`LocalRule.LeftSlotRelationsAreLevel`) and the
+  last cell of the image can change with the first cell of the second row
+  (`LocalRule.SecondSlotSeesFirstCell`), every congruence is the equality or
+  total, and every such projection is injective or constant
+  (`LocalRule.isSuperCongruence_trivial_of`,
+  `LocalRule.projection_injective_or_const_of`). The second hypothesis holds
+  at every rule permutive at its left end whose dependence on the right cell
+  varies with the middle cell
+  (`LocalRule.secondSlotSeesFirstCell_of_leftPermutive`, in
+  `CoarseGrainingPermutive.lean`, with rule `30` meeting its hypotheses,
+  `LocalRule.secondSlotSeesFirstCell_of_leftPermutive_nonvacuous`) and fails
+  at the affine rule `90` (`LocalRule.not_secondSlotSeesFirstCell_rule90`);
+  the proof runs on finite rows (`LocalRule.rowStep`, `LocalRule.rowTop`,
+  tied to the supercell rule by `LocalRule.superRule_eq_rowTop`), where a
+  left-permutive rule has a row with a given image and given last two cells
+  (`LocalRule.LeftPermutive.exists_preimage`) and a row that keeps the right
+  edge of a cone alive (`LocalRule.LeftPermutive.exists_edge`). The first
+  hypothesis holds at the same rules
+  (`LocalRule.leftSlotRelationsAreLevel_of_leftPermutive`, in
+  `CoarseGrainingLevel.lean`, over the first-slot maps `LocalRule.slotMap`,
+  which split along a row, `LocalRule.slotMap_append`, and are one-to-one,
+  `LocalRule.slotMap_injective`). So at every rule permutive at its left end
+  whose dependence on the right cell varies with the middle cell, every
+  congruence of the supercell rule is the equality or total, at every
+  supercell size, and every projection a coarse rule commutes with is
+  injective or constant
+  (`LocalRule.isSuperCongruence_trivial_of_leftPermutive`,
+  `LocalRule.projection_injective_or_const_of_leftPermutive`, rule `30`
+  meeting the hypotheses,
+  `LocalRule.isSuperCongruence_trivial_of_leftPermutive_nonvacuous`); the
+  affine rule `90` has a congruence at two cells that is neither, the parity
+  of a row (`LocalRule.exists_nontrivial_superCongruence_rule90`). Prior
+  art: Israeli and Goldenfeld (2006) found no coarse-graining at sixteen
+  elementary rules, Song and Grochow (2020) list as open whether those rules
+  can be coarse-grained at all, and Wolfram Institute's Rule30PrizeKit proves
+  the statement at rule `30`; the statement over the class is proved here.
+  The same holds at a rule permutive at its right end, by the reflection of
+  the supercell rule (`LocalRule.superRule_mirrorRule`,
+  `LocalRule.isSuperCongruence_mirrorRule`,
+  `LocalRule.isSuperCongruence_trivial_of_rightPermutive`,
+  `LocalRule.projection_injective_or_const_of_rightPermutive`, in
+  `CoarseGrainingRight.lean`, rule `86` meeting the hypotheses,
+  `LocalRule.isSuperCongruence_trivial_of_rightPermutive_nonvacuous`), and
+  the rules meeting either pair of hypotheses are exactly the sixteen by
+  number, `30`, `45`, `106`, `154` with their mirrors and complements
+  (`permutive_quadratic_wolframRule_iff`), each with only trivial congruences
+  and coarse-grainings (`isSuperCongruence_trivial_wolframRule`,
+  `projection_injective_or_const_wolframRule`). *Rule Space* Proposition
+  5.48. Boundary: the definitions are Israeli and Goldenfeld's, with `N`
+  steps to a coarse step and a nearest-neighbour coarse rule.
+- **A coarse-graining at every other elementary rule**
+  (`CoarseGrainingWitnesses.lean`): at each of the 240 rules outside the
+  sixteen, some supercell size has a congruence of the supercell rule that is
+  neither the equality nor total
+  (`exists_nontrivial_superCongruence_wolframRule`, its hypotheses met at
+  `110` by `exists_nontrivial_superCongruence_wolframRule_nonvacuous`), so
+  among the 256 rules such a congruence exists exactly outside the sixteen
+  (`exists_nontrivial_superCongruence_wolframRule_iff`), and so does a
+  projection onto finitely many coarse states that a coarse rule commutes
+  with, neither injective nor constant
+  (`exists_coarseGraining_wolframRule_iff`). Each rule's table of classes was
+  found by a search and is checked in the kernel by a bitwise run of the
+  supercell rule over all triples of rows at once. Israeli and Goldenfeld
+  computed a coarse-graining at each of these rules; with the sixteen this
+  makes their division of the rules a theorem. *Rule Space* Proposition
+  5.49. Boundary: no supercell size is bounded in the statement, and the
+  projection need not be onto.
 
 ## Scope, and related formalizations
 

@@ -431,7 +431,7 @@ theorem Copies.fullWindow_second_copy {p s : FiniteConfiguration} {k G : ℕ} (h
   have hev : ∀ x, ((Finset.range k).sum fun j => translate (c j) p) x =
       (Finset.range k).sum fun j => p (x - c j) := by
     intro x
-    rw [Finsupp.finsetSum_apply]
+    rw [sum_apply]
     exact Finset.sum_congr rfl fun j _ => translate_apply' _ _ _
   have hk0 : 0 ∈ Finset.range k := Finset.mem_range.mpr (by omega)
   have hk1 : 1 ∈ Finset.range k := Finset.mem_range.mpr (by omega)
@@ -873,7 +873,7 @@ private theorem pair_eq_cfgOf :
     (Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 1 1 : FiniteConfiguration) =
       cfgOf {0, 1} := by
   ext x
-  simp only [Finsupp.add_apply, Finsupp.single_apply, Finsupp.indicator_apply,
+  simp only [add_apply, Finsupp.single_apply, Finsupp.indicator_apply,
     Finset.mem_insert, Finset.mem_singleton]
   split_ifs <;> first | omega | decide
 
@@ -927,7 +927,7 @@ theorem FiniteConfiguration.PairShadowed.reproduces_wolfram106_iff_load_bearing
         cfgOf {0, 1, 2} := by
       ext x
       rw [translate_apply', finRule_apply, wolframRule106_apply]
-      simp only [Finsupp.add_apply, Finsupp.single_apply, Finsupp.indicator_apply,
+      simp only [add_apply, Finsupp.single_apply, Finsupp.indicator_apply,
         Finset.mem_insert, Finset.mem_singleton]
       split_ifs <;> first | omega | decide
     rw [e] at h2
@@ -953,7 +953,7 @@ set_option linter.style.longLine false in
 #print axioms ECA.renorm_iterate_eq_zero_add
 
 set_option linter.style.longLine false in
-/-- info: 'ECA.renorm_iterate_eq_zero_add_sharp' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.renorm_iterate_eq_zero_add_sharp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.renorm_iterate_eq_zero_add_sharp
 

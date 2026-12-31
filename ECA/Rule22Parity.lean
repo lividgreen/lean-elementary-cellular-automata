@@ -113,7 +113,7 @@ private theorem sum_translate_apply_copy {p : FiniteConfiguration} {k G : ℕ} {
     (hG : 2 ≤ G) (hc : ∀ j, j + 1 < k → c j + diam p + G ≤ c (j + 1)) {j : ℕ} (hj : j < k)
     {a : ℤ} (ha : p a ≠ 0) :
     ((Finset.range k).sum fun j => translate (c j) p) (a + c j) = p a := by
-  rw [Finsupp.finsetSum_apply]
+  rw [sum_apply]
   simp only [translate_apply']
   rw [Finset.sum_eq_single j]
   · simp
@@ -136,7 +136,7 @@ private theorem sum_translate_not_adjacent {p : FiniteConfiguration} {k G : ℕ}
     ¬ (((Finset.range k).sum fun j => translate (c j) p) i ≠ 0 ∧
       ((Finset.range k).sum fun j => translate (c j) p) (i + 1) ≠ 0) := by
   rintro ⟨h1, h2⟩
-  rw [Finsupp.finsetSum_apply] at h1 h2
+  rw [sum_apply] at h1 h2
   simp only [translate_apply'] at h1 h2
   obtain ⟨j, hj, hj0⟩ := Finset.exists_ne_zero_of_sum_ne_zero h1
   obtain ⟨j', hj', hj0'⟩ := Finset.exists_ne_zero_of_sum_ne_zero h2
@@ -190,7 +190,7 @@ private theorem reduction_sum_translate {p : FiniteConfiguration} {k : ℕ} {c d
     reduction ((Finset.range k).sum fun j => translate (c j) p) =
       (Finset.range k).sum fun j => translate (d j) (reduction p) := by
   ext y
-  rw [reduction_apply, Finsupp.finsetSum_apply, Finsupp.finsetSum_apply]
+  rw [reduction_apply, sum_apply, sum_apply]
   refine Finset.sum_congr rfl fun j hj => ?_
   rw [translate_apply', translate_apply', reduction_apply, hd j (Finset.mem_range.mp hj)]
   congr 1
@@ -256,14 +256,14 @@ private theorem supportInCoset_single_zero :
 
 private theorem threeCells_apply (x : ℤ) :
     threeCells x = if -1 ≤ x ∧ x ≤ 1 then 1 else 0 := by
-  simp only [threeCells, Finsupp.add_apply, Finsupp.single_apply]
+  simp only [threeCells, add_apply, Finsupp.single_apply]
   split_ifs <;> first | omega | decide
 
 private theorem finRule_f22_single_zero :
     finRule f22 hq22 (Finsupp.single (0 : ℤ) (1 : ZMod 2)) = threeCells := by
   ext i
   rw [finRule_apply]
-  simp only [threeCells, f22, wolframRule, Finsupp.add_apply, Finsupp.single_apply]
+  simp only [threeCells, f22, wolframRule, add_apply, Finsupp.single_apply]
   split_ifs <;> first | decide | (exfalso; omega)
 
 private theorem reproduces_f22_threeCells : Reproduces (finRule f22 hq22) threeCells := by
@@ -457,18 +457,18 @@ theorem supportInCoset_of_reproduces_f22_of_iterate_oneParity_nonvacuous :
       Finsupp.single (-2) (1 : ZMod 2) + Finsupp.single 2 (1 : ZMod 2) := by
     ext i
     rw [Function.iterate_one, finRule_apply, threeCells_apply, threeCells_apply, threeCells_apply]
-    simp only [f22, wolframRule, Finsupp.add_apply, Finsupp.single_apply]
+    simp only [f22, wolframRule, add_apply, Finsupp.single_apply]
     split_ifs <;> first | decide | (exfalso; omega)
   have hpar : OneParity (Finsupp.single (-2) (1 : ZMod 2) + Finsupp.single 2 (1 : ZMod 2)) := by
     intro i j hi hj
-    simp only [Finsupp.add_apply, Finsupp.single_apply] at hi hj
+    simp only [add_apply, Finsupp.single_apply] at hi hj
     rw [even_iff_two_dvd]
     split_ifs at hi hj <;> first | omega | simp_all
   have hcoset : Rule22Sparse.SupportInCoset 4
       ⇑(Finsupp.single (-2) (1 : ZMod 2) + Finsupp.single 2 (1 : ZMod 2) :
         FiniteConfiguration) := by
     intro i j hi hj
-    simp only [Finsupp.add_apply, Finsupp.single_apply] at hi hj
+    simp only [add_apply, Finsupp.single_apply] at hi hj
     split_ifs at hi hj <;> first | omega | simp_all
   refine ⟨reproduces_f22_threeCells, himg, himg ▸ hpar, not_supportInCoset_threeCells, ?_⟩
   change Rule22Sparse.SupportInCoset 4 ⇑(finRule f22 hq22 threeCells)

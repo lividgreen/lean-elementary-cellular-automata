@@ -195,7 +195,7 @@ theorem oneOfDisjoint : OneOfDisjoint := by
   have h := (PascalColumns.step_rule90_single_eq_one_iff a b).mpr hab
   have e := congrFun (coe_finRule_iterate f90 hq90 (a + b)
     (Finsupp.single (0 : ℤ) (1 : ZMod 2))) ((a : ℤ) - b)
-  rw [Finsupp.single_eq_pi_single] at e
+  rw [Finsupp.coe_single] at e
   exact e.trans h
 
 /-- **Disjointness is load-bearing**: at `a = b = 1`, which share a binary digit, rule 90 from

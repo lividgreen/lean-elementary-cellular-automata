@@ -22,6 +22,7 @@ Two lists of data, which the kernel checks where they are consumed; this file pr
 
 namespace ECA
 
+set_option linter.longDeclaration false in
 /-- Per rule number, a word of bits with no preimage word. -/
 def orphans : List (Nat × List Nat) :=
 [(0, [1]),
@@ -251,6 +252,7 @@ def orphans : List (Nat × List Nat) :=
  (254, [0, 1, 0]),
  (255, [0])]
 
+set_option linter.longDeclaration false in
 /-- Per rule number, two distinct words of bits of one length whose periodic configurations have
 one image. -/
 def collisions : List (Nat × List Nat × List Nat) :=

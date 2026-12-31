@@ -782,7 +782,7 @@ Classical.choice, Quot.sound] -/
 #print axioms ECA.observedRationalRay_f90_iterate_single_eq_line
 
 /-- info: 'ECA.exists_late_one_f90_single_onLine_iff_nonvacuous' depends on axioms: [propext,
-Quot.sound] -/
+Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.exists_late_one_f90_single_onLine_iff_nonvacuous
 
@@ -825,8 +825,8 @@ Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.lateOnLineOdd
 
-/-- info: 'ECA.exists_disjoint_value_in_window_nonvacuous' depends on axioms: [propext, Quot.sound]
--/
+/-- info: 'ECA.exists_disjoint_value_in_window_nonvacuous' depends on axioms: [propext,
+Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.exists_disjoint_value_in_window_nonvacuous
 

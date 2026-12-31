@@ -101,20 +101,20 @@ private noncomputable abbrev unitCell : FiniteConfiguration := Finsupp.single (0
 
 example : kinkCount (unitCell + Finsupp.single 1 1) = 1 := by
   rw [kinkCount_of_support (S := {0, 1}) (support_of_cells fun i => by
-    simp only [unitCell, Finsupp.add_apply, Finsupp.single_apply]
-    split_ifs <;> simp_all <;> omega)]
+    simp only [unitCell, add_apply, Finsupp.single_apply]
+    split_ifs <;> simp_all)]
   decide
 
 example : kinkCount (unitCell + Finsupp.single 2 1) = 0 := by
   rw [kinkCount_of_support (S := {0, 2}) (support_of_cells fun i => by
-    simp only [unitCell, Finsupp.add_apply, Finsupp.single_apply]
-    split_ifs <;> simp_all <;> omega)]
+    simp only [unitCell, add_apply, Finsupp.single_apply]
+    split_ifs <;> simp_all)]
   decide
 
 example : kinkCount (unitCell + Finsupp.single 3 1) = 1 := by
   rw [kinkCount_of_support (S := {0, 3}) (support_of_cells fun i => by
-    simp only [unitCell, Finsupp.add_apply, Finsupp.single_apply]
-    split_ifs <;> simp_all <;> omega)]
+    simp only [unitCell, add_apply, Finsupp.single_apply]
+    split_ifs <;> simp_all)]
   decide
 
 example : oddRunCount unitCell = 1 := by
@@ -124,17 +124,17 @@ example : oddRunCount unitCell = 1 := by
 
 example : oddRunCount (unitCell + Finsupp.single 1 1) = 0 := by
   rw [oddRunCount_of_boundary (S := {-1, 1}) fun i => by
-    simp only [unitCell, Finsupp.add_apply, Finsupp.single_apply]; cells_iff]
+    simp only [unitCell, add_apply, Finsupp.single_apply]; cells_iff]
   decide
 
 example : oddRunCount (unitCell + Finsupp.single 1 1 + Finsupp.single 2 1) = 1 := by
   rw [oddRunCount_of_boundary (S := {-1, 2}) fun i => by
-    simp only [unitCell, Finsupp.add_apply, Finsupp.single_apply]; cells_iff]
+    simp only [unitCell, add_apply, Finsupp.single_apply]; cells_iff]
   decide
 
 example : oddRunCount (unitCell + Finsupp.single 3 1) = 2 := by
   rw [oddRunCount_of_boundary (S := {-1, 0, 2, 3}) fun i => by
-    simp only [unitCell, Finsupp.add_apply, Finsupp.single_apply]; cells_iff]
+    simp only [unitCell, add_apply, Finsupp.single_apply]; cells_iff]
   decide
 
 /-! ## The counts vanish exactly on the classes -/
@@ -333,7 +333,7 @@ theorem card_support_copies_le {p s : FiniteConfiguration} {k G : ℕ} (h : Copi
   have hev : ∀ x, ((Finset.range k).sum fun j => translate (c j) p) x
       = (Finset.range k).sum fun j => p (x - c j) := by
     intro x
-    rw [Finsupp.finsetSum_apply]
+    rw [sum_apply]
     exact Finset.sum_congr rfl fun j _ => translate_apply' _ _ _
   have hcard : (Finset.range k ×ˢ p.support).card = k * p.support.card := by simp
   rw [← hcard]
@@ -460,7 +460,7 @@ theorem oddRunCountCopies_gap_load_bearing :
     simp
   · have e1 : oddRunCount (unitCell + Finsupp.single 1 1) = 0 := by
       rw [oddRunCount_of_boundary (S := {-1, 1}) fun i => by
-        simp only [unitCell, Finsupp.add_apply, Finsupp.single_apply]; cells_iff]
+        simp only [unitCell, add_apply, Finsupp.single_apply]; cells_iff]
       decide
     have e2 : oddRunCount unitCell = 1 := by
       rw [oddRunCount_of_boundary (S := {-1, 0}) fun i => by
@@ -503,7 +503,7 @@ private theorem copies_apply {p : FiniteConfiguration} {c : ℕ → ℤ} {k G : 
     have := Finset.min'_le _ _ hm
     have := Finset.le_max' _ _ hm
     omega
-  rw [Finsupp.finsetSum_apply, Finset.sum_eq_single j]
+  rw [sum_apply, Finset.sum_eq_single j]
   · rw [translate_apply']
     simp
   · intro l hl hlj

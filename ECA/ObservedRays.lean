@@ -272,7 +272,7 @@ theorem observedColumn_f90_single_one_live (j : ℕ) :
     ((finRule f90 hq90) ^[2 ^ (j + 1) - 1] (Finsupp.single (0 : ℤ) (1 : ZMod 2))) 1 = 1 := by
   have h := congrFun (coe_finRule_iterate f90 hq90 (2 ^ (j + 1) - 1)
     (Finsupp.single (0 : ℤ) (1 : ZMod 2))) 1
-  rw [Finsupp.single_eq_pi_single] at h
+  rw [Finsupp.coe_single] at h
   exact h.trans (LocalRuleColumns.column_step90_single_one_live j)
 
 /-- **Dead strictly between two live times** ([RuleSpace] §4 Proposition 4.2(iv), row RS-6): at
@@ -284,7 +284,7 @@ theorem observedColumn_f90_single_one_dead_between (j r : ℕ) (hr : r < 2 ^ j -
     ((finRule f90 hq90) ^[2 ^ j + r] (Finsupp.single (0 : ℤ) (1 : ZMod 2))) 1 = 0 := by
   have h := congrFun (coe_finRule_iterate f90 hq90 (2 ^ j + r)
     (Finsupp.single (0 : ℤ) (1 : ZMod 2))) 1
-  rw [Finsupp.single_eq_pi_single] at h
+  rw [Finsupp.coe_single] at h
   exact h.trans (LocalRuleColumns.column_step90_single_one_dead_between j r hr)
 
 open Classical in
@@ -338,7 +338,7 @@ is dead, contradicting the period. -/
 theorem not_eventuallyPeriodic_observedColumn_f90_single_one :
     ¬ DrivenColumns.EventuallyPeriodic
       (observedColumn (finRule f90 hq90) (Finsupp.single (0 : ℤ) (1 : ZMod 2)) 1) := by
-  rw [observedColumn_finRule_eq_column, Finsupp.single_eq_pi_single]
+  rw [observedColumn_finRule_eq_column, Finsupp.coe_single]
   exact LocalRuleColumns.not_eventuallyPeriodic_column_step90_single_one
 
 /-! ## The guards -/

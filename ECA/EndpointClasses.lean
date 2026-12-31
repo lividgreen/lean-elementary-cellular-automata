@@ -254,6 +254,38 @@ private theorem iterate_max'_spread_S
     rw [max'_congr (congrArg Finsupp.support e) hne' hUjne', hSmax' _ hjS hjne' hUjne', ih hjne']
     push_cast; ring
 
+/-- **Every state of the invariant set lies in the growing part**: the diameter of its orbit under
+`U` is unbounded, since `S`'s exact endpoint moves sum to at least `1`. -/
+private theorem FiniteConfiguration.mem_growingPart_of_mem
+    (hS : ∀ s ∈ S, U s ∈ S) (hSne : ∀ s ∈ S, s ≠ 0)
+    (hSmin' : ∀ s ∈ S, ∀ (hne : s.support.Nonempty) (hne' : (U s).support.Nonempty),
+      (U s).support.min' hne' = s.support.min' hne - a)
+    (hSmax' : ∀ s ∈ S, ∀ (hne : s.support.Nonempty) (hne' : (U s).support.Nonempty),
+      (U s).support.max' hne' = s.support.max' hne + b)
+    (hab : 1 ≤ a + b) {s : FiniteConfiguration} (hiS : s ∈ S) :
+    s ∈ GrowingPart U diam := by
+  intro N
+  refine ⟨N + 1, ?_⟩
+  have hine : s.support.Nonempty := Finsupp.support_nonempty_iff.mpr (hSne _ hiS)
+  have hne' : (U^[N + 1] s).support.Nonempty :=
+    Finsupp.support_nonempty_iff.mpr (hSne _ (mem_S_iterate hS hiS (N + 1)))
+  have hmin := iterate_min'_spread_S hS hSne hSmin' hiS hine (N + 1) hne'
+  have hmax := iterate_max'_spread_S hS hSne hSmax' hiS hine (N + 1) hne'
+  have hle : s.support.min' hine ≤ s.support.max' hine :=
+    Finset.min'_le_max' _ hine
+  have hstep : ((N + 1 : ℕ) : ℤ) ≤ ((N + 1 : ℕ) : ℤ) * (a + b) := by
+    calc ((N + 1 : ℕ) : ℤ) = ((N + 1 : ℕ) : ℤ) * 1 := (mul_one _).symm
+      _ ≤ ((N + 1 : ℕ) : ℤ) * (a + b) := mul_le_mul_of_nonneg_left hab (by positivity)
+  have hexpand : ((N + 1 : ℕ) : ℤ) * (a + b) =
+      ((N + 1 : ℕ) : ℤ) * a + ((N + 1 : ℕ) : ℤ) * b := by ring
+  have hbig : (N : ℤ) + 1 ≤
+      (s.support.max' hine + ((N + 1 : ℕ) : ℤ) * b) -
+        (s.support.min' hine - ((N + 1 : ℕ) : ℤ) * a) := by
+    push_cast at hstep hexpand ⊢
+    linarith [hle, hstep, hexpand]
+  rw [diam_eq' hne', hmin, hmax]
+  omega
+
 /-- **Every translate lies in the growing part**: the diameter of
 `FiniteConfiguration.translate i s₀`'s orbit under `U` is unbounded, since `S`'s exact endpoint
 moves sum to at least `1`. -/
@@ -264,29 +296,8 @@ private theorem FiniteConfiguration.translate_mem_growingPart
     (hSmax' : ∀ s ∈ S, ∀ (hne : s.support.Nonempty) (hne' : (U s).support.Nonempty),
       (U s).support.max' hne' = s.support.max' hne + b)
     (hab : 1 ≤ a + b) {s₀ : FiniteConfiguration} (hs₀ : ∀ i : ℤ, translate i s₀ ∈ S) (i : ℤ) :
-    translate i s₀ ∈ GrowingPart U diam := by
-  intro N
-  refine ⟨N + 1, ?_⟩
-  have hiS : translate i s₀ ∈ S := hs₀ i
-  have hine : (translate i s₀).support.Nonempty := Finsupp.support_nonempty_iff.mpr (hSne _ hiS)
-  have hne' : (U^[N + 1] (translate i s₀)).support.Nonempty :=
-    Finsupp.support_nonempty_iff.mpr (hSne _ (mem_S_iterate hS hiS (N + 1)))
-  have hmin := iterate_min'_spread_S hS hSne hSmin' hiS hine (N + 1) hne'
-  have hmax := iterate_max'_spread_S hS hSne hSmax' hiS hine (N + 1) hne'
-  have hle : (translate i s₀).support.min' hine ≤ (translate i s₀).support.max' hine :=
-    Finset.min'_le_max' _ hine
-  have hstep : ((N + 1 : ℕ) : ℤ) ≤ ((N + 1 : ℕ) : ℤ) * (a + b) := by
-    calc ((N + 1 : ℕ) : ℤ) = ((N + 1 : ℕ) : ℤ) * 1 := (mul_one _).symm
-      _ ≤ ((N + 1 : ℕ) : ℤ) * (a + b) := mul_le_mul_of_nonneg_left hab (by positivity)
-  have hexpand : ((N + 1 : ℕ) : ℤ) * (a + b) =
-      ((N + 1 : ℕ) : ℤ) * a + ((N + 1 : ℕ) : ℤ) * b := by ring
-  have hbig : (N : ℤ) + 1 ≤
-      ((translate i s₀).support.max' hine + ((N + 1 : ℕ) : ℤ) * b) -
-        ((translate i s₀).support.min' hine - ((N + 1 : ℕ) : ℤ) * a) := by
-    push_cast at hstep hexpand ⊢
-    linarith [hle, hstep, hexpand]
-  rw [diam_eq' hne', hmin, hmax]
-  omega
+    translate i s₀ ∈ GrowingPart U diam :=
+  FiniteConfiguration.mem_growingPart_of_mem hS hSne hSmin' hSmax' hab (hs₀ i)
 
 /-- **The disjoint-orbit crux**: two iterates of two translates of `s₀` coincide only when the
 exponents and the offsets coincide — the arithmetic `(a + b)(j - k) = 0`. -/
@@ -1016,16 +1027,16 @@ private noncomputable def endWordSeed : FiniteConfiguration :=
   Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single (1 : ℤ) (1 : ZMod 2)
 
 private theorem endWordSeed_apply0 : endWordSeed 0 = 1 := by
-  rw [endWordSeed, Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply]
+  rw [endWordSeed, add_apply, Finsupp.single_apply, Finsupp.single_apply]
   simp
 
 private theorem endWordSeed_apply1 : endWordSeed 1 = 1 := by
-  rw [endWordSeed, Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply]
+  rw [endWordSeed, add_apply, Finsupp.single_apply, Finsupp.single_apply]
   simp
 
 private theorem endWordSeed_apply_other {x : ℤ} (h0 : x ≠ 0) (h1 : x ≠ 1) : endWordSeed x = 0 := by
-  rw [endWordSeed, Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply]
-  simp [Ne.symm h0, Ne.symm h1]
+  rw [endWordSeed, add_apply, Finsupp.single_apply, Finsupp.single_apply]
+  simp [h0, h1]
 
 private theorem endWordSeed_hne : endWordSeed.support.Nonempty :=
   ⟨0, Finsupp.mem_support_iff.mpr (by rw [endWordSeed_apply0]; decide)⟩
@@ -1111,6 +1122,39 @@ theorem LocalRule.GrowsByEndpoints.growingWidth_lightCone_unbounded
       (by norm_num) (s₀ := endWordSeed)
       (fun i => startsOneOne_translate endWord_seed_startsOneOne) n
 
+/-- **At a table with an end tap, every nonzero finite configuration is in the growing part**
+under the support diameter, whatever its shape: the first three clauses of
+`LocalRule.GrowsByEndpoints` — both ends tapping, the left tapping with the right end held by
+`110`, the right tapping with the left end held by `011` — give the orbit's endpoints exact moves
+summing to at least `1` on the set of nonzero states, which every step preserves. -/
+theorem mem_growingPart_of_ne_zero_of_endTaps (f : LocalRule) (hq : f 0 0 0 = 0)
+    (hf : (f 0 0 1 = 1 ∧ f 1 0 0 = 1) ∨
+      (f 0 0 1 = 1 ∧ f 1 0 0 = 0 ∧ f 0 1 0 = 1 ∧ f 1 1 0 = 1) ∨
+      (f 1 0 0 = 1 ∧ f 0 0 1 = 0 ∧ f 0 1 0 = 1 ∧ f 0 1 1 = 1))
+    {s : FiniteConfiguration} (hs : s ≠ 0) :
+    s ∈ Nonautonomous.GrowingPart (LocalRule.finRule f hq) FiniteConfiguration.diam := by
+  rcases hf with h | h | h
+  · exact FiniteConfiguration.mem_growingPart_of_mem (S := {s | s ≠ 0}) (a := 1) (b := 1)
+      (fun s hs => finRule_ne_zero_of_leftTap h.1 hs)
+      (fun s hs => hs)
+      (fun s _ hne hne' => finRule_min'_of_leftTap h.1 hne hne')
+      (fun s _ hne hne' => finRule_max'_of_rightTap h.2 hne hne')
+      (by norm_num) hs
+  · exact FiniteConfiguration.mem_growingPart_of_mem (S := {s | s ≠ 0}) (a := 1) (b := 0)
+      (fun s hs => finRule_ne_zero_of_leftTap h.1 hs)
+      (fun s hs => hs)
+      (fun s _ hne hne' => finRule_min'_of_leftTap h.1 hne hne')
+      (fun s _ hne hne' =>
+        (finRule_max'_of_rightHold h.2.1 h.2.2.1 h.2.2.2 hne hne').trans (add_zero _).symm)
+      (by norm_num) hs
+  · exact FiniteConfiguration.mem_growingPart_of_mem (S := {s | s ≠ 0}) (a := 0) (b := 1)
+      (fun s hs => finRule_ne_zero_of_rightTap h.1 hs)
+      (fun s hs => hs)
+      (fun s _ hne hne' =>
+        (finRule_min'_of_leftHold h.2.1 h.2.2.1 h.2.2.2 hne hne').trans (sub_zero _).symm)
+      (fun s _ hne hne' => finRule_max'_of_rightTap h.1 hne hne')
+      (by norm_num) hs
+
 /-- **The class theorem for `LocalRule.ZeroByEndpoints`**: the light cone's growing width is
 identically zero at every quiescent rule meeting the class — `48` of the `128` quiescent radius-one
 rules (`card_zeroByEndpoints`); the `28`-rule middle band between this class and
@@ -1125,34 +1169,21 @@ theorem LocalRule.ZeroByEndpoints.growingWidth_lightCone_eq_zero
   · exact growingWidth_lightCone_eq_zero_of_diam_le
       (diam_finRule_le_of_rightTap_leftDies h.1 h.2.1 h.2.2.1 h.2.2.2) n t
 
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 4000000 in
--- see card_quiescent.
 /-- **The two classes never overlap**. -/
 theorem LocalRule.growsByEndpoints_zeroByEndpoints_disjoint :
     ∀ f : LocalRule, ¬ (GrowsByEndpoints f ∧ ZeroByEndpoints f) := by
-  decide
+  decide +kernel
 
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 4000000 in
--- the ambient type has 256 members; kernel reduction of the nested Pi-Fintype instance needs more
--- than the defaults of both limits.
 theorem card_quiescent :
-    Fintype.card {f : LocalRule // f 0 0 0 = 0} = 128 := by decide
+    Fintype.card {f : LocalRule // f 0 0 0 = 0} = 128 := by decide +kernel
 
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 4000000 in
--- see card_quiescent.
 theorem card_growsByEndpoints :
     Fintype.card {f : LocalRule // f 0 0 0 = 0 ∧ GrowsByEndpoints f}
-      = 52 := by decide
+      = 52 := by decide +kernel
 
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 4000000 in
--- see card_quiescent.
 theorem card_zeroByEndpoints :
     Fintype.card {f : LocalRule // f 0 0 0 = 0 ∧ ZeroByEndpoints f}
-      = 48 := by decide
+      = 48 := by decide +kernel
 
 /-! ### The witness: `f202`, the end-word instance, jointly satisfiable -/
 
@@ -1256,6 +1287,11 @@ set_option linter.style.longLine false in
 /-- info: 'ECA.LocalRule.GrowsByEndpoints.growingWidth_lightCone_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.LocalRule.GrowsByEndpoints.growingWidth_lightCone_unbounded
+
+set_option linter.style.longLine false in
+/-- info: 'ECA.mem_growingPart_of_ne_zero_of_endTaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ECA.mem_growingPart_of_ne_zero_of_endTaps
 
 set_option linter.style.longLine false in
 /-- info: 'ECA.LocalRule.ZeroByEndpoints.growingWidth_lightCone_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/

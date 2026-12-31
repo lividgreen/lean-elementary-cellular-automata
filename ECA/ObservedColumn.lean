@@ -520,8 +520,7 @@ theorem observedColumn_f170_single :
   rw [hit, Finsupp.single_apply]
   by_cases ht : t = 0
   · simp [ht]
-  · have h0 : ¬ ((0 : ℤ) = (t : ℤ)) := by omega
-    simp [ht, h0]
+  · simp [ht]
 
 theorem hq90 : f90 0 0 0 = 0 := by decide
 
@@ -654,7 +653,7 @@ set_option linter.style.longLine false in
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.observedColumn_f170_single
 
-/-- info: 'ECA.hq90' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.hq90' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.hq90
 

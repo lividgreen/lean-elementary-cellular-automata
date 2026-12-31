@@ -48,35 +48,35 @@ private theorem listSeed_eleven_apply (i : ℤ) :
     listSeed [1, 1] i = if i = 0 ∨ i = 1 then 1 else 0 := by
   simp only [listSeed, List.length_cons, List.length_nil, zero_add, Nat.reduceAdd,
     List.getD_eq_getElem?_getD, Finset.sum_range_succ, Finset.range_one, Finset.sum_singleton,
-    Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply]
+    FunLike.coe_add, Pi.add_apply, Finsupp.single_apply]
   split_ifs <;> first | rfl | (exfalso; omega)
 
 private theorem listSeed_one_zero_zero_one_apply (i : ℤ) :
     listSeed [1, 0, 0, 1] i = if i = 0 ∨ i = 3 then 1 else 0 := by
   simp only [listSeed, List.length_cons, List.length_nil, zero_add, Nat.reduceAdd,
     List.getD_eq_getElem?_getD, Finset.sum_range_succ, Finset.range_one, Finset.sum_singleton,
-    Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply]
+    FunLike.coe_add, Pi.add_apply, Finsupp.single_apply]
   split_ifs <;> first | rfl | (exfalso; omega)
 
 private theorem listSeed_one_one_zero_one_apply (i : ℤ) :
     listSeed [1, 1, 0, 1] i = if i = 0 ∨ i = 1 ∨ i = 3 then 1 else 0 := by
   simp only [listSeed, List.length_cons, List.length_nil, zero_add, Nat.reduceAdd,
     List.getD_eq_getElem?_getD, Finset.sum_range_succ, Finset.range_one, Finset.sum_singleton,
-    Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply]
+    FunLike.coe_add, Pi.add_apply, Finsupp.single_apply]
   split_ifs <;> first | rfl | (exfalso; omega)
 
 private theorem listSeed_one_zero_one_one_apply (i : ℤ) :
     listSeed [1, 0, 1, 1] i = if i = 0 ∨ i = 2 ∨ i = 3 then 1 else 0 := by
   simp only [listSeed, List.length_cons, List.length_nil, zero_add, Nat.reduceAdd,
     List.getD_eq_getElem?_getD, Finset.sum_range_succ, Finset.range_one, Finset.sum_singleton,
-    Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply]
+    FunLike.coe_add, Pi.add_apply, Finsupp.single_apply]
   split_ifs <;> first | rfl | (exfalso; omega)
 
 private theorem listSeed_one_one_one_one_apply (i : ℤ) :
     listSeed [1, 1, 1, 1] i = if i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 then 1 else 0 := by
   simp only [listSeed, List.length_cons, List.length_nil, zero_add, Nat.reduceAdd,
     List.getD_eq_getElem?_getD, Finset.sum_range_succ, Finset.range_one, Finset.sum_singleton,
-    Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply]
+    FunLike.coe_add, Pi.add_apply, Finsupp.single_apply]
   split_ifs <;> first | rfl | (exfalso; omega)
 
 /-- **No three adjacent set cells**: among any three consecutive cells of the configuration, one

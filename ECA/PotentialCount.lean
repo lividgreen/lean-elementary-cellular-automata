@@ -480,7 +480,7 @@ noncomputable def p101101 : FiniteConfiguration :=
 
 private theorem p101101_apply (x : ℤ) :
     p101101 x = if x = 0 ∨ x = 2 ∨ x = 3 ∨ x = 5 then 1 else 0 := by
-  simp only [p101101, Finsupp.add_apply, single_cell_apply]
+  simp only [p101101, add_apply, single_cell_apply]
   by_cases h0 : x = 0
   · simp [h0]
   by_cases h2 : x = 2
@@ -565,7 +565,7 @@ noncomputable def p1011001 : FiniteConfiguration :=
 
 private theorem p1011001_apply (x : ℤ) :
     p1011001 x = if x = 0 ∨ x = 2 ∨ x = 3 ∨ x = 6 then 1 else 0 := by
-  simp only [p1011001, Finsupp.add_apply, single_cell_apply]
+  simp only [p1011001, add_apply, single_cell_apply]
   by_cases h0 : x = 0
   · simp [h0]
   by_cases h2 : x = 2
@@ -619,7 +619,7 @@ theorem LocalRule.PotentialCert.not_reproduces_nonvacuous :
 noncomputable def p1001 : FiniteConfiguration := Finsupp.single 0 1 + Finsupp.single 3 1
 
 private theorem p1001_apply (x : ℤ) : p1001 x = if x = 0 ∨ x = 3 then 1 else 0 := by
-  simp only [p1001, Finsupp.add_apply, single_cell_apply]
+  simp only [p1001, add_apply, single_cell_apply]
   by_cases h0 : x = 0
   · simp [h0]
   by_cases h3 : x = 3
@@ -677,7 +677,7 @@ theorem localCount_copies_gap_load_bearing :
   · have hs : ∀ x : ℤ, (Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 1 1 :
         FiniteConfiguration) x = if x = 0 ∨ x = 1 then 1 else 0 := by
       intro x
-      simp only [Finsupp.add_apply, single_cell_apply]
+      simp only [add_apply, single_cell_apply]
       by_cases h0 : x = 0
       · simp [h0]
       by_cases h1 : x = 1

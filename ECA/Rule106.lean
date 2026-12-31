@@ -417,7 +417,7 @@ private noncomputable abbrev pattern106 : FiniteConfiguration :=
 private theorem pattern_apply (x : ℤ) :
     pattern106 x =
       if x = 0 ∨ x = 1 ∨ x = 3 then 1 else 0 := by
-  simp only [Finsupp.add_apply, Finsupp.single_apply]
+  simp only [add_apply, Finsupp.single_apply]
   split_ifs <;> first | omega | decide
 
 private theorem pattern_ne_zero :
@@ -571,7 +571,7 @@ private theorem copies_of_window {u : FiniteConfiguration} (hu : u ≠ 0) {A B G
     push_cast [this]
     omega
   · ext x
-    rw [Finsupp.finsetSum_apply]
+    rw [sum_apply]
     simp only [translate_apply', pattern_apply]
     have e : ∀ j : ℕ, x - (u.leftEnd + ((6 * A * j : ℕ) : ℤ)) =
         (x - u.leftEnd) - ((6 * A : ℕ) : ℤ) * j := by
@@ -641,7 +641,9 @@ private theorem classZ_shift (a : ℤ) {f : ℤ → ZMod 2} (hf : ClassZ f) :
     (by simpa [shiftZ, add_assoc] using h2)
   omega
 
-set_option synthInstance.maxSize 1000 in
+/-- A cell of `ZMod 2` is clear or set. -/
+private theorem zmod_two_cases (a : ZMod 2) : a = 0 ∨ a = 1 := by revert a; decide
+
 private theorem local_four (G : ℤ → ZMod 2) (hG : ClassZ G) (r : ℤ) (hr0 : 0 ≤ r) (hr : r < 6) :
     stepZ^[4] (renormZ G) r = renormZ (stepZ G) r := by
   have c : ∀ k : ℤ, G k = 0 → G (k + 1) = 1 → G (k + 2) = 1 → (k + 1) % 3 = 0 := hG
@@ -654,7 +656,8 @@ private theorem local_four (G : ℤ → ZMod 2) (hG : ClassZ G) (r : ℤ) (hr0 :
   have c9 := c 1
   interval_cases r <;>
   simp only [stepZ, renormZ, Function.iterate_succ_apply', Function.iterate_zero, id_eq,
-    Int.reduceAdd, Int.reduceSub, Int.reduceMod, Int.reduceDiv, Int.reduceNeg, ↓reduceIte]
+    Int.reduceAdd, Int.reduceSub, Int.reduceMod, Int.reduceDiv, Int.reduceNeg, ↓reduceIte,
+    Int.reduceEq, mul_zero, zero_mul, add_zero, zero_add, imp_false, implies_true]
     at c3 c4 c5 c6 c7 c8 c9 ⊢
   all_goals generalize G (-5) = x0 at *
   all_goals generalize G (-4) = x1 at *
@@ -666,14 +669,18 @@ private theorem local_four (G : ℤ → ZMod 2) (hG : ClassZ G) (r : ℤ) (hr0 :
   all_goals generalize G 2 = x7 at *
   all_goals generalize G 3 = x8 at *
   all_goals clear hG c
-  all_goals revert c3 c4 c5 c6 c7 c8 c9
-  all_goals revert x0 x1 x2 x3 x4 x5 x6 x7 x8
-  all_goals decide +kernel
+  all_goals rcases zmod_two_cases x0 with rfl | rfl <;> rcases zmod_two_cases x1 with rfl | rfl <;>
+    rcases zmod_two_cases x2 with rfl | rfl <;> rcases zmod_two_cases x3 with rfl | rfl <;>
+    rcases zmod_two_cases x4 with rfl | rfl <;> rcases zmod_two_cases x5 with rfl | rfl <;>
+    rcases zmod_two_cases x6 with rfl | rfl <;> rcases zmod_two_cases x7 with rfl | rfl <;>
+    rcases zmod_two_cases x8 with rfl | rfl
+  all_goals simp_all (config := {decide := true})
 
 
-set_option maxHeartbeats 1000000 in
--- Twenty-four cases, each a `decide` over ten cells, together exceed the default budget.
+-- instance size beyond 800 for a decision over eleven cells; a split into cases per cell fails.
 set_option synthInstance.maxSize 1000 in
+set_option maxHeartbeats 500000 in
+-- the 24 cases together need about 220000 heartbeats; splitting them per cell costs more.
 private theorem local_class (G : ℤ → ZMod 2) (hG : ClassZ G) (n : ℕ) (hn : n < 4) (r : ℤ)
     (hr0 : 0 ≤ r) (hr : r < 6) :
     stepZ^[n] (renormZ G) r = 0 → stepZ^[n] (renormZ G) (r + 1) = 1 →

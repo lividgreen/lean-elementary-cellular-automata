@@ -241,7 +241,7 @@ theorem copies_diam_le {p s : FiniteConfiguration} {k G : ℕ} (hp : p ≠ 0) (h
   have hev : ∀ x, ((Finset.range (k' + 1)).sum fun j => translate (c j) p) x =
       (Finset.range (k' + 1)).sum fun j => p (x - c j) := by
     intro x
-    rw [Finsupp.finsetSum_apply]
+    rw [sum_apply]
     exact Finset.sum_congr rfl fun j _ => translate_apply' _ _ _
   have hs0 : ((Finset.range (k' + 1)).sum fun j => translate (c j) p)
       (p.support.min' hpne + c 0) ≠ 0 := by
@@ -328,14 +328,25 @@ theorem LocalRule.ZeroByEndpoints.diamBounded {f : LocalRule}
   · exact diamBounded_of_step_le fun s =>
       diam_finRule_le_of_rightTap_leftDies (hq := hq) h1 h2 h3 h4 s
 
-set_option maxRecDepth 8000 in
-set_option synthInstance.maxHeartbeats 400000 in
--- the `Decidable` instance for a universal over 256 rules and 27 disjuncts needs the larger
--- synthesis limits.
-set_option synthInstance.maxSize 4000 in
-set_option maxHeartbeats 8000000 in
--- the decision is over 256 rules and 27 disjuncts; the kernel reduction needs the larger
--- recursion and heartbeat limits.
+/-- The twenty-six rules decided one by one, thirteen and their mirrors. -/
+private def decidedTwentySix : List LocalRule :=
+  [f38, f46, f66, f166, f174, f6, f14, f142, f134, f74, f226, f194, f98, mirrorRule f38,
+    mirrorRule f46, mirrorRule f66, mirrorRule f166, mirrorRule f174, mirrorRule f6, mirrorRule f14,
+    mirrorRule f142, mirrorRule f134, mirrorRule f74, mirrorRule f226, mirrorRule f194,
+    mirrorRule f98]
+
+/-- Two rules agree at every window of three cells. -/
+private instance (g h : LocalRule) : Decidable (∀ a b c, g a b c = h a b c) := by
+  infer_instance
+
+/-- The finite decision behind `classify_outside_growing`, the twenty-six rules held in a list. -/
+private theorem classify_outside_growing_aux (g : LocalRule) :
+    g 0 0 0 = 0 → ¬ (GrowsByEndpoints g ∨ (∀ a b c, g a b c = f106 a b c) ∨
+        (∀ a b c, g a b c = f120 a b c)) →
+      ZeroByEndpoints g ∨ ∃ h ∈ decidedTwentySix, ∀ a b c, g a b c = h a b c := by
+  revert g
+  decide +kernel
+
 /-- **The seventy-four rules outside the growing fifty-four**: a quiescent rule that is
 neither in `LocalRule.GrowsByEndpoints` nor rule `106` or `120` is in `LocalRule.ZeroByEndpoints` or
 is one of the twenty-six rules [RuleSpace] §3 Propositions 3.2 to 3.7 decide one by one, thirteen
@@ -370,8 +381,13 @@ theorem classify_outside_growing (g : LocalRule) :
         (∀ a b c, g a b c = mirrorRule f226 a b c) ∨
         (∀ a b c, g a b c = mirrorRule f194 a b c) ∨
         (∀ a b c, g a b c = mirrorRule f98 a b c) := by
-  revert g
-  decide
+  intro h0 h1
+  rcases classify_outside_growing_aux g h0 h1 with h | ⟨k, hk, e⟩
+  · exact Or.inl h
+  · simp only [decidedTwentySix, List.mem_cons, List.not_mem_nil, or_false] at hk
+    rcases hk with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+      rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    all_goals simp [e]
 
 
 private theorem funext₃ {g h : LocalRule}
@@ -520,7 +536,7 @@ theorem not_copies_three_of_twoTap {f : LocalRule} {hq : f 0 0 0 = 0}
       have e : finRule f hq s = translate (-a) s +
           translate (-b) s := by
         ext i
-        rw [hU, Finsupp.add_apply, translate_apply', translate_apply']
+        rw [hU, add_apply, translate_apply', translate_apply']
         simp [sub_eq_add_neg]
       rw [e, map_add, weight_translate, weight_translate]
       exact two_self_eq_zero _
@@ -576,7 +592,7 @@ private theorem FiniteConfiguration.translate_sum' (a : ℤ) (n : ℕ) (g : ℕ 
     translate a ((Finset.range n).sum g) =
       (Finset.range n).sum fun j => translate a (g j) := by
   ext x
-  rw [translate_apply', Finsupp.finsetSum_apply, Finsupp.finsetSum_apply]
+  rw [translate_apply', sum_apply, sum_apply]
   exact Finset.sum_congr rfl fun j _ => (translate_apply' _ _ _).symm
 
 /-- A block of copies with a bound on how far the offsets spread. -/
@@ -674,7 +690,7 @@ private theorem reproduces_of_doubling_identity
       translate ((2 : ℤ) ^ M * (a0 + m * b)) (U^[t] p) := by
     intro M t
     ext i
-    rw [hid, Finsupp.finsetSum_apply]
+    rw [hid, sum_apply]
     exact Finset.sum_congr rfl fun m _ => (translate_apply' _ _ _).symm
   have key : ∀ (G r : ℕ), ∃ t w, CopiesW p (U^[t] p) (q ^ r) G w := by
     intro G r
@@ -791,7 +807,7 @@ theorem LocalRule.AgreesOffAdjacent.reproduces (f : LocalRule)
   have hs : OneParity
       (Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 2 (1 : ZMod 2)) := by
     intro i j hi hj
-    simp only [Finsupp.add_apply, Finsupp.single_apply] at hi hj
+    simp only [add_apply, Finsupp.single_apply] at hi hj
     rw [even_iff_two_dvd]
     split_ifs at hi hj <;> first | omega | simp_all
   have hp : (Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 2 (1 : ZMod 2)) ≠ 0 := by
@@ -816,7 +832,7 @@ private theorem FiniteConfiguration.dbl_translate' (c : ℤ) (x : FiniteConfigur
 private theorem FiniteConfiguration.dbl_sum' (n : ℕ) (g : ℕ → FiniteConfiguration) :
     dbl ((Finset.range n).sum g) = (Finset.range n).sum fun j => dbl (g j) := by
   ext j
-  rw [dbl_apply, Finsupp.finsetSum_apply, Finsupp.finsetSum_apply]
+  rw [dbl_apply, sum_apply, sum_apply]
   exact Finset.sum_congr rfl fun k _ => (dbl_apply _ _).symm
 
 private theorem FiniteConfiguration.diam_dbl_single_le :
@@ -1005,7 +1021,7 @@ private theorem supportInCoset_single_add_single_four :
       ⇑((Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 4 (1 : ZMod 2) :
         FiniteConfiguration)) := by
   intro i j hi hj
-  simp only [Finsupp.add_apply, Finsupp.single_apply] at hi hj
+  simp only [add_apply, Finsupp.single_apply] at hi hj
   split_ifs at hi hj <;> first | omega | simp_all
 
 private theorem supportInCoset_single_zero :
@@ -1017,10 +1033,6 @@ private theorem supportInCoset_single_zero :
     by_contra h; exact hj (by simp [Ne.symm h])
   subst hi' hj'; simp
 
-set_option synthInstance.maxSize 4000 in
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 8000000 in
--- the decision is over 256 rules; the kernel reduction needs the larger limits.
 /-- The finite decision behind the forward direction: the two-step images of the single cell and
 of the two cells `0` and `4`, read at the cells they can differ on, force a quiescent rule into
 the nine. -/
@@ -1035,7 +1047,7 @@ private theorem coset_class_decision :
           (LocalRuleColumns.step LocalRuleColumns.rule90)^[2]
             (Pi.single (0 : ℤ) (1 : ZMod 2) + Pi.single 4 (1 : ZMod 2)) i) →
       AgreesOffAdjacent f ∨ (∀ a b c, f a b c = f22 a b c) := by
-  decide
+  decide +kernel
 
 /-- **The class of the coset mechanism**: the quiescent rules whose two steps on every
 configuration supported in one coset of `4ℤ` are rule `90`'s two steps are exactly the eight
@@ -1054,8 +1066,8 @@ theorem iterate_two_eq_f90_on_coset_iff (f : LocalRule) (hq : f 0 0 0 = 0) :
     exact this
   have h1 := key _ supportInCoset_single_zero
   have h2 := key _ supportInCoset_single_add_single_four
-  rw [Finsupp.single_eq_pi_single] at h1
-  rw [Finsupp.coe_add, Finsupp.single_eq_pi_single, Finsupp.single_eq_pi_single] at h2
+  rw [Finsupp.coe_single] at h1
+  rw [FunLike.coe_add, Finsupp.coe_single, Finsupp.coe_single] at h2
   rcases coset_class_decision f hq (fun i _ => h1 i) (fun i _ => h2 i) with h | h
   · exact Or.inl h
   · exact Or.inr (funext₃ h)
@@ -1075,7 +1087,7 @@ end ECA
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.reproduction_bracket
 
-/-- info: 'ECA.fifteen_subset_growing' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.fifteen_subset_growing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.fifteen_subset_growing
 

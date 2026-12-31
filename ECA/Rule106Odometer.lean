@@ -195,11 +195,11 @@ theorem mod_two_mul_prefixPeriod106_eq_of_agree_nonvacuous :
 
 end ECA
 
-/-- info: 'ECA.readsBelow_readBelow106' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.readsBelow_readBelow106' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.readsBelow_readBelow106
 
-/-- info: 'ECA.window106_eq_triangularStep' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.window106_eq_triangularStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.window106_eq_triangularStep
 
@@ -234,6 +234,6 @@ set_option linter.style.longLine false in
 #print axioms ECA.mod_two_mul_prefixPeriod106_eq_of_agree
 
 set_option linter.style.longLine false in
-/-- info: 'ECA.mod_two_mul_prefixPeriod106_eq_of_agree_nonvacuous' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.mod_two_mul_prefixPeriod106_eq_of_agree_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.mod_two_mul_prefixPeriod106_eq_of_agree_nonvacuous

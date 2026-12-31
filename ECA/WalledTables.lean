@@ -77,7 +77,7 @@ private theorem walled_apply_of_wall (L : ℕ) (w : Fin L → ZMod 2) (i : ℤ)
 /-- The window of the walled state is the window it was built from. -/
 private theorem walled_apply_window (L : ℕ) (w : Fin L → ZMod 2) (k : Fin L) :
     walled L w (0 + (k : ℕ)) = w k := by
-  have hk := k.2
+  have hk := k.isLt
   have h1 : ¬ ((0 : ℤ) + (k : ℕ) = -2 ∨ (0 : ℤ) + (k : ℕ) = -1 ∨ (0 : ℤ) + (k : ℕ) = (L : ℤ) ∨
       (0 : ℤ) + (k : ℕ) = (L : ℤ) + 1) := by omega
   have h2 : 0 ≤ (0 : ℤ) + (k : ℕ) ∧ (0 : ℤ) + (k : ℕ) < (L : ℤ) := by omega

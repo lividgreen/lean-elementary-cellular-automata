@@ -515,7 +515,7 @@ set_option linter.style.longLine false in
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.eq_of_erasesWithin_two_of_forces
 
-/-- info: 'ECA.LocalRule.lineRule_iterate_shift' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.LocalRule.lineRule_iterate_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.LocalRule.lineRule_iterate_shift
 

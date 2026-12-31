@@ -58,16 +58,16 @@ theorem finRule_f90_single_one :
       = Finsupp.single (0 : ℤ) 1 + Finsupp.single (2 : ℤ) 1 := by
   ext i
   rw [finRule_apply]
-  simp only [f90, Finsupp.add_apply, Finsupp.single_apply]
+  simp only [f90, add_apply, Finsupp.single_apply]
   by_cases h0 : i = 0
   · subst h0; simp
   by_cases h2 : i = 2
   · subst h2; simp
-  by_cases e1 : (1 : ℤ) = i - 1
+  by_cases e1 : i - 1 = (1 : ℤ)
   · omega
-  by_cases e2 : (1 : ℤ) = i + 1
+  by_cases e2 : i + 1 = (1 : ℤ)
   · omega
-  simp [e1, e2, Ne.symm h0, Ne.symm h2]
+  simp [e1, e2, h0, h2]
 
 /-- A translated seed has the translated orbit. -/
 private theorem iterate_translate (t : ℕ) :
@@ -96,8 +96,8 @@ theorem f90_pair_iterate_apply (t : ℕ) (x : ℤ) :
   simp only [Finsupp.single_apply]
   by_cases h : y = 1
   · subst h; simp
-  · have : ¬ (0 : ℤ) = y - 1 := by omega
-    simp [this, Ne.symm h]
+  · have : ¬ y - 1 = (0 : ℤ) := by omega
+    simp [this, h]
 
 /-- The single seed's orbit reads `0` where step plus cell is odd. -/
 theorem f90_single_apply_eq_zero_of_odd (t : ℕ) (x : ℤ) (h : ¬ 2 ∣ ((t : ℤ) + x)) :
@@ -181,7 +181,7 @@ theorem zeroOfShared : ZeroOfShared := by
     hab ((PascalColumns.step_rule90_single_eq_one_iff a b).mp h1)
   have e := congrFun (coe_finRule_iterate f90 hq90 (a + b)
     (Finsupp.single (0 : ℤ) (1 : ZMod 2))) ((a : ℤ) - b)
-  rw [Finsupp.single_eq_pi_single] at e
+  rw [Finsupp.coe_single] at e
   have hz : ∀ x : ZMod 2, x ≠ 1 → x = 0 := by decide
   exact e.trans (hz _ h)
 
@@ -430,7 +430,7 @@ theorem observedRationalRay_f90_zeroLine (m j t : ℕ) (hm : 2 ≤ m) :
     exact f90_single_apply_zeroLine m _ hm (by omega)
   · intro y
     simp only [Finsupp.single_apply]
-    have : ((0 : ℤ) = y - -(j : ℤ)) ↔ (-(j : ℤ) = y) := by omega
+    have : (y - -(j : ℤ) = (0 : ℤ)) ↔ (y = -(j : ℤ)) := by omega
     simp only [this]
 
 end ECA

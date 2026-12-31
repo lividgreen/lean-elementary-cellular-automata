@@ -68,7 +68,7 @@ one.
   `not_eventuallyPeriodic_observedColumn_min_f210_parityAnchor`,
   `not_eventuallyPeriodic_observedColumn_min_f26_parityAnchor` and
   `not_eventuallyPeriodic_observedColumn_min_f154_parityAnchor` decide seven, two, seven and two
-  seeds of diameter at most four at tables `82`, `210`, `26` and `154`, each column at the leftmost
+  seeds of diameter at most five at tables `82`, `210`, `26` and `154`, each column at the leftmost
   cell not eventually periodic, the anchor appearing within two steps.
 * `not_triangleFrameCert_f82_zero_two` — the condition is load-bearing: at rule `82` and the seed
   with set cells `0` and `2` it fails at step zero, and the column at `0` reads `1` at step two

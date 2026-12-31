@@ -127,7 +127,7 @@ private theorem runState_mem_lightCone (n L a k : ℕ) :
 private theorem runState_ne_zero (L a : ℕ) : runState L a 0 ≠ 0 := by
   intro h
   have h1 := congrArg (fun y : FiniteConfiguration => y (-2)) h
-  simp only [runState_apply, Finsupp.coe_zero, Pi.zero_apply] at h1
+  simp only [runState_apply, FunLike.coe_zero, Pi.zero_apply] at h1
   rw [ite_eq_right_iff] at h1
   exact absurd (h1 (Or.inl ⟨by norm_num, le_rfl⟩)) (by decide)
 

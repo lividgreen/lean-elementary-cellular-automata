@@ -155,15 +155,15 @@ private theorem listSeed_eleven : listSeed [1, 1] =
   simp only [List.length_cons, List.length_nil, zero_add, Nat.reduceAdd,
     List.getD_eq_getElem?_getD, Finset.sum_range_succ, Finset.range_one, Finset.sum_singleton,
     CharP.cast_eq_zero, Order.lt_two_iff, zero_le, getElem?_pos, List.getElem_cons_zero,
-    Option.getD_some, Nat.cast_one, Std.le_refl, List.getElem_cons_succ, Finsupp.coe_add,
-    Pi.add_apply, Finsupp.single_apply, right_eq_add]
+    Option.getD_some, Nat.cast_one, Std.le_refl, List.getElem_cons_succ, FunLike.coe_add,
+    Pi.add_apply, Finsupp.single_apply]
   split_ifs <;> first | rfl | (exfalso; omega)
 
 private theorem finRule_f126_single_two :
     finRule f126 hq126 (Finsupp.single (2 : ℤ) (1 : ZMod 2)) =
       Finsupp.single (1 : ℤ) 1 + Finsupp.single (2 : ℤ) 1 + Finsupp.single (3 : ℤ) 1 := by
   ext i
-  simp only [finRule_apply, Finsupp.add_apply, Finsupp.single_apply]
+  simp only [finRule_apply, add_apply, Finsupp.single_apply]
   split_ifs <;> first | rfl | (exfalso; omega)
 
 private theorem listSeed_one_zero_zero_one : listSeed [1, 0, 0, 1] =
@@ -175,8 +175,8 @@ private theorem listSeed_one_zero_zero_one : listSeed [1, 0, 0, 1] =
     List.getD_eq_getElem?_getD, Finset.sum_range_succ, Finset.range_one, Finset.sum_singleton,
     CharP.cast_eq_zero, Nat.ofNat_pos, getElem?_pos, List.getElem_cons_zero, Option.getD_some,
     Nat.cast_one, Nat.one_lt_ofNat, List.getElem_cons_succ, Finsupp.single_zero, add_zero,
-    Nat.cast_ofNat, Nat.reduceLT, Nat.lt_add_one, Finsupp.coe_add, Pi.add_apply,
-    Finsupp.single_apply, right_eq_add]
+    Nat.cast_ofNat, Nat.reduceLT, Nat.lt_add_one, FunLike.coe_add, Pi.add_apply,
+    Finsupp.single_apply]
   split_ifs <;> first | rfl | (exfalso; omega)
 
 
@@ -555,7 +555,7 @@ private theorem iterate_f90_add (n : ℕ) :
     intro s s' x
     have h : finRule f90 hq90 (s + s') = finRule f90 hq90 s + finRule f90 hq90 s' := by
       ext i
-      simp only [finRule_apply, f90, Finsupp.add_apply]
+      simp only [finRule_apply, f90, add_apply]
       ring
     rw [Function.iterate_succ_apply, Function.iterate_succ_apply, Function.iterate_succ_apply, h]
     exact ih _ _ x
@@ -614,7 +614,7 @@ theorem f126_one_zero_one_two_mul_add_one (v : ℕ) (y : ℤ) :
   | zero =>
     intro y
     simp only [mul_zero, zero_add, Function.iterate_one, Function.iterate_zero, id_eq,
-      finRule_apply, halfIndex, Finsupp.add_apply, Finsupp.single_apply]
+      finRule_apply, halfIndex, add_apply, Finsupp.single_apply]
     split_ifs <;> first | rfl | (exfalso; omega)
   | succ v ih =>
     intro y
@@ -640,7 +640,7 @@ private theorem listSeed_one_one_one_one : listSeed [1, 1, 1, 1] =
   simp only [listSeed, finRule_apply, f102]
   simp only [List.length_cons, List.length_nil, zero_add, Nat.reduceAdd,
     List.getD_eq_getElem?_getD, Finset.sum_range_succ, Finset.range_one, Finset.sum_singleton,
-    Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply]
+    FunLike.coe_add, Pi.add_apply, Finsupp.single_apply]
   split_ifs <;> first | rfl | (exfalso; omega)
 
 /-- rule `90` at the even cells at the doubled step reads rule `90` at the step -/

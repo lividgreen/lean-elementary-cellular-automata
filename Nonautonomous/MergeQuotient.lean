@@ -299,7 +299,7 @@ theorem exists_mergeMk_injective {U : X → X} {F : M → M} {ℓ : ℕ → X �
     ∃ g : ↥(imageFiber ℓ Ω t) → MergeQuot U,
       (∀ m, g m ∈ imageFiber (fun _ s => mergeMk U s) Ω t) ∧ Function.Injective g := by
   classical
-  choose s hsmem hseq using fun m : ↥(imageFiber ℓ Ω t) => m.2
+  choose s hsmem hseq using fun m : ↥(imageFiber ℓ Ω t) => m.property
   refine ⟨fun m => mergeMk U (s m), fun m => ⟨s m, hsmem m, rfl⟩, ?_⟩
   intro m m' hmm'
   have hmerges : Merges U (s m) (s m') := Quotient.exact hmm'

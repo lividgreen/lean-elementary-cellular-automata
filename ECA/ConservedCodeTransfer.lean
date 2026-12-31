@@ -111,14 +111,14 @@ private theorem local_of_conserved (f : LocalRule) (hq : f 0 0 0 = 0) {L : ℕ}
   have e1 : (fun k : Fin L => LocalRule.finRule f hq (windowConfig (L + 2) u) (1 + (k : ℕ))) =
       fun k : Fin L => f (u ⟨k, by omega⟩) (u ⟨k + 1, by omega⟩) (u ⟨k + 2, by omega⟩) := by
     funext k
-    have hk := k.2
+    have hk := k.isLt
     rw [LocalRule.finRule_apply, windowConfig_apply (L + 2) u _ k (by omega) (by ring),
       windowConfig_apply (L + 2) u _ (k + 1) (by omega) (by push_cast; ring),
       windowConfig_apply (L + 2) u _ (k + 2) (by omega) (by push_cast; ring)]
   have e2 : (fun k : Fin L => windowConfig (L + 2) u (1 + (k : ℕ))) =
       fun k : Fin L => u ⟨k + 1, by omega⟩ := by
     funext k
-    have hk := k.2
+    have hk := k.isLt
     rw [windowConfig_apply (L + 2) u _ (k + 1) (by omega) (by push_cast; ring)]
   rw [e1, e2] at h1
   exact h1
@@ -137,11 +137,11 @@ theorem LocalRule.ClearsWindows.conservesNoCode {f : LocalRule} {hq : f 0 0 0 = 
   simp only [blockCode_zero_apply] at h1
   have e1 : (fun j : Fin L => z (j : ℕ)) = q := by
     funext j
-    have hj := j.2
+    have hj := j.isLt
     rw [hz _ (by omega) (by omega), windowConfig_apply L q _ j hj (by simp)]
   have e2 : (fun j : Fin L => (LocalRule.finRule f hq)^[k] z (j : ℕ)) = 0 := by
     funext j
-    have hj := j.2
+    have hj := j.isLt
     exact hk _ (by omega) (by omega)
   rw [e1, e2, hg] at h1
   exact h1.symm
@@ -228,7 +228,7 @@ theorem conservesNoCode_f146 (h : LocalRule.ClearsWindows f18 hq18) :
     rw [blockCode_zero_apply]
     congr 1
     funext j
-    exact (windowConfig_apply L q _ j j.2 (by simp)).symm
+    exact (windowConfig_apply L q _ j j.isLt (by simp)).symm
   set y := (LocalRule.finRule f146 hq146)^[(windowConfig L q).support.card] (windowConfig L q)
     with hy
   have hno : NoThreeAdjacentOnes y := noThreeAdjacentOnes_iterate_f146 _
@@ -241,7 +241,7 @@ theorem conservesNoCode_f146 (h : LocalRule.ClearsWindows f18 hq18) :
   | zero =>
     have e : (fun j : Fin L => y (j : ℕ)) = 0 := by
       funext j
-      have hj := j.2
+      have hj := j.isLt
       rw [← hz' _ (by omega) (by omega)]
       exact hk _ (by omega) (by omega)
     rw [hx0, ← hxy, blockCode_zero_apply, e, hg]
@@ -257,7 +257,7 @@ theorem conservesNoCode_f146 (h : LocalRule.ClearsWindows f18 hq18) :
     have hC := iterate_f146_eq_f18_of_noThreeAdjacentOnes z hB k
     have hD : ∀ j : Fin L, (LocalRule.finRule f146 hq146)^[k] z (j : ℕ) = 0 := by
       intro j
-      have hj := j.2
+      have hj := j.isLt
       rw [hC, hz, ← Function.iterate_succ_apply (LocalRule.finRule f18 hq18) k z']
       exact hk _ (by omega) (by omega)
     have hE := congrArg (fun w : FiniteConfiguration => w 0)
@@ -270,7 +270,7 @@ theorem conservesNoCode_f146 (h : LocalRule.ClearsWindows f18 hq18) :
     have e2 : (fun j : Fin L => LocalRule.finRule f146 hq146 y (j : ℕ)) =
         fun j : Fin L => z (j : ℕ) := by
       funext j
-      have hj := j.2
+      have hj := j.isLt
       exact hA _ (by omega) (by omega)
     rw [e1, hg] at hE
     rw [e2] at hF
@@ -329,7 +329,7 @@ private theorem cumWin_diffWin {M : ℕ} (v : Fin (M + 1) → ZMod 2) :
 private theorem diffWin_cumWin {M : ℕ} (w : Fin M → ZMod 2) : diffWin (cumWin w) = w := by
   funext j
   simp only [diffWin]
-  rw [cumWin_succ w j j.2]
+  rw [cumWin_succ w j j.isLt]
   exact zmod2_cancel _ _
 
 /-- **Rule `18` conserving no code but zero gives table `126` conserving no code but zero**: a
@@ -353,7 +353,7 @@ theorem conservesNoCode_f126 (h : LocalRule.ConservesNoCode f18 hq18) :
         fun j => if hj : 1 ≤ j.val ∧ j.val ≤ M + 1 then v ⟨j.val - 1, by omega⟩ else 0
       have hm : ∀ k : Fin (M + 1), u ⟨k + 1, by omega⟩ = v k := by
         intro k
-        have hk := k.2
+        have hk := k.isLt
         have h1 : 1 ≤ (k : ℕ) + 1 ∧ (k : ℕ) + 1 ≤ M + 1 := by omega
         simp only [u, h1, and_self, dite_true]
         congr 1
@@ -379,7 +379,7 @@ theorem conservesNoCode_f126 (h : LocalRule.ConservesNoCode f18 hq18) :
       rw [hρ]
       have hc : cumWin (diffWin v) = fun k => v ⟨0, by omega⟩ + v k := by
         funext k
-        exact cumWin_diffWin v k k.2
+        exact cumWin_diffWin v k k.isLt
       rcases zmod2 (v ⟨0, by omega⟩) with h0 | h0
       · have : (fun k => v ⟨0, by omega⟩ + v k) = v := by
           funext k

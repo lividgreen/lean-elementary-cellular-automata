@@ -1,6 +1,7 @@
 module
 
 public import Nonautonomous.MergeQuotient
+public import Nonautonomous.GrowingFactor
 
 /-!
 # Axiom audit for the `Nonautonomous` library root
@@ -62,3 +63,34 @@ set_option linter.style.longLine false in
 /-- info: 'Nonautonomous.mergeMk_bijective_of_injective' depends on axioms: [propext, Classical.choice] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Nonautonomous.mergeMk_bijective_of_injective
+
+-- Proper growing factor maps (`Nonautonomous/GrowingFactor.lean`).
+
+set_option linter.style.longLine false in
+/-- info: 'Nonautonomous.IsProperGrowingFactor.mem_growingPart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonautonomous.IsProperGrowingFactor.mem_growingPart
+
+set_option linter.style.longLine false in
+/-- info: 'Nonautonomous.IsProperGrowingFactor.growingPart_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonautonomous.IsProperGrowingFactor.growingPart_nonempty
+
+set_option linter.style.longLine false in
+/-- info: 'Nonautonomous.not_isProperGrowingFactor_of_growingPart_eq_empty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonautonomous.not_isProperGrowingFactor_of_growingPart_eq_empty
+
+set_option linter.style.longLine false in
+/-- info: 'Nonautonomous.not_isProperGrowingFactor_id' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonautonomous.not_isProperGrowingFactor_id
+
+/-- info: 'Nonautonomous.not_isProperGrowingFactor_copy' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonautonomous.not_isProperGrowingFactor_copy
+
+set_option linter.style.longLine false in
+/-- info: 'Nonautonomous.exists_growing_law_not_sizeControlled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Nonautonomous.exists_growing_law_not_sizeControlled

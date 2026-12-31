@@ -289,12 +289,12 @@ set_option linter.style.longLine false in
 #print axioms ECA.periodicColumnsOddClear218
 
 set_option linter.style.longLine false in
-/-- info: 'ECA.periodicColumnsOddClear218_nonvacuous' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.periodicColumnsOddClear218_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.periodicColumnsOddClear218_nonvacuous
 
 set_option linter.style.longLine false in
-/-- info: 'ECA.not_periodicColumnsOddClear218_without_clear' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.not_periodicColumnsOddClear218_without_clear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.not_periodicColumnsOddClear218_without_clear
 

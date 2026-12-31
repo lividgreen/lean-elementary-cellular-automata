@@ -224,7 +224,7 @@ theorem LocalRule.AgreesOffAdjacent.reproduces_of_oneParity_nonvacuous :
   have hs : OneParity
       (Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 4 (1 : ZMod 2)) := by
     intro i j hi hj
-    simp only [Finsupp.add_apply, Finsupp.single_apply] at hi hj
+    simp only [add_apply, Finsupp.single_apply] at hi hj
     rw [even_iff_two_dvd]
     split_ifs at hi hj <;> first | omega | simp_all
   have hp : (Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 4 (1 : ZMod 2)) ≠ 0 := by
@@ -260,7 +260,7 @@ theorem reproduces_f22_of_supportInCoset_nonvacuous :
       ⇑(Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 4 (1 : ZMod 2) :
           FiniteConfiguration) := by
     intro i j hi hj
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply] at hi hj
+    simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_apply] at hi hj
     split_ifs at hi hj <;> first | omega | simp_all
   have hp : (Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 4 (1 : ZMod 2)) ≠ 0 := by
     intro h0
@@ -343,8 +343,8 @@ private theorem finRule_sum_translate (f : LocalRule) (hq : f 0 0 0 = 0) {p : Fi
       first
       | have := copies_cells_apart hG hc hjj' hj' h1 h2; omega
   ext i
-  rw [finRule_apply, Finsupp.finsetSum_apply, Finsupp.finsetSum_apply]
-  simp only [Finsupp.finsetSum_apply, translate_apply', finRule_apply]
+  rw [finRule_apply, sum_apply, sum_apply]
+  simp only [sum_apply, translate_apply', finRule_apply]
   by_cases hex : ∃ j0 ∈ Finset.range k,
       (p (i - c j0 - 1) ≠ 0 ∨ p (i - c j0) ≠ 0 ∨ p (i - c j0 + 1) ≠ 0)
   · obtain ⟨j0, hj0, hW⟩ := hex
@@ -576,14 +576,14 @@ theorem finRule_copies_nonvacuous :
   have himg : finRule f60 hq60 (Finsupp.single (0 : ℤ) (1 : ZMod 2)) =
       Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 1 (1 : ZMod 2) := by
     ext i
-    simp only [finRule_apply, f60, Finsupp.add_apply, Finsupp.single_apply]
+    simp only [finRule_apply, f60, add_apply, Finsupp.single_apply]
     split_ifs <;> first | decide | (exfalso; omega)
   have hsum : finRule f60 hq60
         (Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 4 (1 : ZMod 2)) =
       Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 1 (1 : ZMod 2) +
         (Finsupp.single 4 (1 : ZMod 2) + Finsupp.single 5 (1 : ZMod 2)) := by
     ext i
-    simp only [finRule_apply, f60, Finsupp.add_apply, Finsupp.single_apply]
+    simp only [finRule_apply, f60, add_apply, Finsupp.single_apply]
     split_ifs <;> first | decide | (exfalso; omega)
   exact ⟨hc, himg, hsum, finRule_copies f60 hq60 (by omega) hc⟩
 
@@ -621,7 +621,7 @@ theorem finRule_copies_gap_load_bearing :
         (t' := Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 2 (1 : ZMod 2))
         (m := 0) (M := 2) (fun x hx => by
           have hx' := Finsupp.mem_support_iff.mp hx
-          simp only [Finsupp.add_apply, Finsupp.single_apply] at hx'
+          simp only [add_apply, Finsupp.single_apply] at hx'
           split_ifs at hx' <;> first | omega | (exfalso; exact hx' (by decide))) (by omega)
       simpa using this
     omega
@@ -640,7 +640,7 @@ theorem Reproduces.step_nonvacuous :
   have hs : OneParity
       (Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 4 (1 : ZMod 2)) := by
     intro i j hi hj
-    simp only [Finsupp.add_apply, Finsupp.single_apply] at hi hj
+    simp only [add_apply, Finsupp.single_apply] at hi hj
     rw [even_iff_two_dvd]
     split_ifs at hi hj <;> first | omega | simp_all
   have hp : (Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 4 (1 : ZMod 2)) ≠ 0 := by
@@ -653,7 +653,7 @@ theorem Reproduces.step_nonvacuous :
       Finsupp.single (-1) (1 : ZMod 2) + Finsupp.single 1 (1 : ZMod 2) +
         (Finsupp.single 3 (1 : ZMod 2) + Finsupp.single 5 (1 : ZMod 2)) := by
     ext i
-    simp only [finRule_apply, f18, Finsupp.add_apply, Finsupp.single_apply]
+    simp only [finRule_apply, f18, add_apply, Finsupp.single_apply]
     split_ifs <;> first | decide | (exfalso; omega)
   exact ⟨h1, himg, himg ▸ Reproduces.step f18 hq18 h1⟩
 
@@ -689,7 +689,7 @@ theorem reproduces_f22_iterate_of_supportInCoset_nonvacuous :
   refine ⟨hs, hp, ?_, reproduces_f22_iterate_of_supportInCoset hs hp 1⟩
   ext i
   rw [Function.iterate_one, finRule_apply]
-  simp only [f22, wolframRule, Finsupp.add_apply, Finsupp.single_apply]
+  simp only [f22, wolframRule, add_apply, Finsupp.single_apply]
   split_ifs <;> first | decide | (exfalso; omega)
 
 /-- The periodicity statement has a fixed instance: at rule `106` the single cell `0` moves one cell

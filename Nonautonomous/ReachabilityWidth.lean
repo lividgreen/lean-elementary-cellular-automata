@@ -341,30 +341,30 @@ theorem exists_is_root_antichain_of_finite {U : X → X} {Ω : ℕ → Set X} {t
         fun h => ⟨h.2, h.1⟩,
         fun h1 h2 => ⟨Reaches.trans h1.1 h2.1, Reaches.trans h2.2 h1.2⟩⟩ }
   let sM : Setoid ↥M := mutSetoid.comap (Subtype.val : ↥M → MergeQuot U)
-  set Q : Set (MergeQuot U) := Set.range (fun c : Quotient sM => (Quotient.out c : ↥M).1) with hQ
+  set Q : Set (MergeQuot U) := Set.range (fun c : Quotient sM => (Quotient.out c : ↥M).val) with hQ
   refine ⟨Q, ?_, ?_, ?_⟩
   · rintro _ ⟨c, rfl⟩
-    exact (Quotient.out c : ↥M).2.1
+    exact (Quotient.out c : ↥M).property.1
   · rintro _ ⟨c1, rfl⟩ _ ⟨c2, rfl⟩ hne hreach
     apply hne
-    have hp1 := (Quotient.out c1 : ↥M).2
-    have hp2 := (Quotient.out c2 : ↥M).2
-    have hmut : Reaches U (Quotient.out c2 : ↥M).1 (Quotient.out c1 : ↥M).1 :=
+    have hp1 := (Quotient.out c1 : ↥M).property
+    have hp2 := (Quotient.out c2 : ↥M).property
+    have hmut : Reaches U (Quotient.out c2 : ↥M).val (Quotient.out c1 : ↥M).val :=
       hp2.2.le_of_le hp1.1 hreach
     have hrel : sM (Quotient.out c1 : ↥M) (Quotient.out c2 : ↥M) :=
       (Setoid.comap_rel _ _ _ _).mpr ⟨hreach, hmut⟩
     have hc : (Quotient.mk sM (Quotient.out c1 : ↥M) : Quotient sM) = Quotient.mk sM
         (Quotient.out c2 : ↥M) := Quotient.sound hrel
     rw [Quotient.out_eq, Quotient.out_eq] at hc
-    exact congrArg (fun c : Quotient sM => (Quotient.out c : ↥M).1) hc
+    exact congrArg (fun c : Quotient sM => (Quotient.out c : ↥M).val) hc
   · intro q hq
     obtain ⟨p, hple, hpmin⟩ := hfin.exists_le_minimal hq
     have hpM : p ∈ M := ⟨hpmin.1, hpmin⟩
     set c : Quotient sM := Quotient.mk sM (⟨p, hpM⟩ : ↥M) with hc_def
     have hrel : sM (Quotient.out c : ↥M) (⟨p, hpM⟩ : ↥M) := Quotient.exact (Quotient.out_eq c)
-    have hreach : Reaches U (Quotient.out c : ↥M).1 p :=
+    have hreach : Reaches U (Quotient.out c : ↥M).val p :=
       ((Setoid.comap_rel _ _ _ _).mp hrel).1
-    exact ⟨(Quotient.out c : ↥M).1, ⟨c, rfl⟩, Reaches.trans hreach hple⟩
+    exact ⟨(Quotient.out c : ↥M).val, ⟨c, rfl⟩, Reaches.trans hreach hple⟩
 
 /-- **The corollary at a finite state fiber**: the finiteness clause of a nonautonomous system is
 on `Ω t`, not directly on `mergeFiber U Ω t`, and `mergeFiber` is `mergeMk U`'s image of it, so a
@@ -1069,6 +1069,6 @@ set_option linter.style.longLine false in
 #guard_msgs (whitespace := lax) in
 #print axioms Nonautonomous.imageFiber_halfElapsedRead_slow_clock_encard
 
-/-- info: 'Nonautonomous.not_injOn_halfElapsedRead' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Nonautonomous.not_injOn_halfElapsedRead' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Nonautonomous.not_injOn_halfElapsedRead

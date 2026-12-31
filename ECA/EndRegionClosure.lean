@@ -568,45 +568,24 @@ theorem not_erasesWithin_two_of_certOK (tf : ℕ) (L : List ℕ) (hc : certOK tf
     rw [herase] at hne'
     exact hne' rfl
 
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 4000000 in
--- the kernel evaluation of the certificate check needs more than the default limits.
 /-- The certificate at rule `38` passes the check. -/
 theorem certOK_38 : certOK 38 cert38 = true := by decide +kernel
 
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 4000000 in
--- see `certOK_38`.
 /-- The certificate at rule `46` passes the check. -/
 theorem certOK_46 : certOK 46 cert46 = true := by decide +kernel
 
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 4000000 in
--- see `certOK_38`.
 /-- The certificate at rule `66` passes the check. -/
 theorem certOK_66 : certOK 66 cert66 = true := by decide +kernel
 
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 4000000 in
--- see `certOK_38`.
 /-- The certificate at rule `139` passes the check. -/
 theorem certOK_139 : certOK 139 cert139 = true := by decide +kernel
 
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 4000000 in
--- see `certOK_38`.
 /-- The certificate at rule `155` passes the check. -/
 theorem certOK_155 : certOK 155 cert155 = true := by decide +kernel
 
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 4000000 in
--- see `certOK_38`.
 /-- The certificate at rule `189` passes the check. -/
 theorem certOK_189 : certOK 189 cert189 = true := by decide +kernel
 
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 4000000 in
--- see `certOK_38`.
 /-- **The check is load-bearing**: a certificate is refused at rule `128`, which sends only
 `(1, 1, 1)` to `1` and so holds two-flip plateaus; the member clause fails there. -/
 theorem certOK_refuses_128 : certOK 128 cert38 = false := by decide +kernel
@@ -817,31 +796,31 @@ set_option linter.style.longLine false in
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.not_erasesWithin_two_of_certOK
 
-/-- info: 'ECA.certOK_38' depends on axioms: [propext] -/
+/-- info: 'ECA.certOK_38' depends on axioms: [propext, Classical.choice] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.certOK_38
 
-/-- info: 'ECA.certOK_46' depends on axioms: [propext] -/
+/-- info: 'ECA.certOK_46' depends on axioms: [propext, Classical.choice] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.certOK_46
 
-/-- info: 'ECA.certOK_66' depends on axioms: [propext] -/
+/-- info: 'ECA.certOK_66' depends on axioms: [propext, Classical.choice] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.certOK_66
 
-/-- info: 'ECA.certOK_139' depends on axioms: [propext] -/
+/-- info: 'ECA.certOK_139' depends on axioms: [propext, Classical.choice] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.certOK_139
 
-/-- info: 'ECA.certOK_155' depends on axioms: [propext] -/
+/-- info: 'ECA.certOK_155' depends on axioms: [propext, Classical.choice] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.certOK_155
 
-/-- info: 'ECA.certOK_189' depends on axioms: [propext] -/
+/-- info: 'ECA.certOK_189' depends on axioms: [propext, Classical.choice] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.certOK_189
 
-/-- info: 'ECA.certOK_refuses_128' depends on axioms: [propext] -/
+/-- info: 'ECA.certOK_refuses_128' depends on axioms: [propext, Classical.choice] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.certOK_refuses_128
 

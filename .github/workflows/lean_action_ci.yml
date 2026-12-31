@@ -89,9 +89,9 @@ jobs:
       # complements the `#guard_msgs in #print axioms` guards rather than
       # replacing them: the guards pin each capstone's EXACT axiom set in-source
       # and render into the API docs; the audit covers everything they do not
-      # name. The tool is `forgive`, an INHERITED dependency (it arrives via
-      # Foundation, tagged per toolchain), so nothing is added to lakefile.toml
-      # and `lake exe` resolves it as-is. Its allowlist is the checked-in
+      # name. The tool is `forgive`, required directly by lakefile.toml at its
+      # tag for the toolchain, since Foundation no longer brings it in, so
+      # `lake exe` resolves it as-is. Its allowlist is the checked-in
       # `forgive.yml`: the three standard axioms accepted, nothing forgiven. An
       # accept list missing `Classical.choice` was checked to fail, so the audit
       # is not a green that never tested anything.

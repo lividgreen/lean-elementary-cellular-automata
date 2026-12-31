@@ -382,7 +382,7 @@ set_option linter.style.longLine false in
 #print axioms ECA.not_kinkCountMono_f6
 
 set_option linter.style.longLine false in
-/-- info: 'ECA.LocalRule.kinkCountMono_of_atMostOne_nonvacuous' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.LocalRule.kinkCountMono_of_atMostOne_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.LocalRule.kinkCountMono_of_atMostOne_nonvacuous
 

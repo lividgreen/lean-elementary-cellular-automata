@@ -36,7 +36,15 @@ A rule is quiescent when it keeps a blank line blank.
 - **Erasure of local perturbations.** At 164 of the 256 rules, two
   configurations that each erase every perturbation of two cells have the same
   successor.
-- **Self-simulation.** Rule `90` simulates itself by blocks.
+- **Growth is undecidable from the table.** No algorithm decides, from the table
+  of a quiescent rule of radius one over finitely many states, whether some
+  finite configuration grows without bound
+  ([`TableUndecidable.lean`](https://lividgreen.github.io/lean-elementary-cellular-automata/docs/ECA/TableUndecidable.html)).
+- **Which rules coarse-grain.** Group the cells in blocks of `N` and read `N`
+  steps as one step. Some block size has a projection, neither injective nor
+  constant, that a rule on the coarse states follows, at exactly 240 of the 256
+  rules
+  ([`CoarseGrainingWitnesses.lean`](https://lividgreen.github.io/lean-elementary-cellular-automata/docs/ECA/CoarseGrainingWitnesses.html)).
 
 The reproduction theorem as stated (namespace `ECA`):
 
@@ -80,7 +88,7 @@ builds on this package.
 
 - No `sorry`, `admit`, or `native_decide`; standard axioms only
   (`propext`, `Classical.choice`, `Quot.sound`).
-- 1176 `#guard_msgs in #print axioms` guards assert each capstone's exact axiom
+- 1656 `#guard_msgs in #print axioms` guards assert each capstone's exact axiom
   set, so `lake build` fails on any drift.
 - CI checks every declaration under `Nonautonomous` and `ECA` against the
   checked-in `forgive.yml` with

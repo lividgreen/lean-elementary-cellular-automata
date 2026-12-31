@@ -125,13 +125,13 @@ theorem not_semiconj_decim_f22_oneParity :
   intro H
   have hs : OneParity (Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 2 1) := by
     intro i j hi hj
-    simp only [Finsupp.add_apply, Finsupp.single_apply] at hi hj
+    simp only [add_apply, Finsupp.single_apply] at hi hj
     rw [even_iff_two_dvd]
     split_ifs at hi hj <;> first | omega | simp_all
   have h := congrFun (congrArg (⇑) (H 0 _ hs)) 0
   simp only [pow_one, Function.iterate_succ, Function.iterate_zero, Function.comp_apply, id_eq,
     finRule_apply, decim_apply] at h
-  simp only [f22, f90, Finsupp.add_apply, Finsupp.single_apply] at h
+  simp only [f22, f90, add_apply, Finsupp.single_apply] at h
   revert h
   norm_num
   decide +revert

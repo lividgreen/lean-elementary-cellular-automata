@@ -51,7 +51,7 @@ theorem not_injective_decim {M : ℕ} (hM : 0 < M) (r : ℤ) : ¬ Function.Injec
   have h : decim M r (Finsupp.single (r + 1) (1 : ZMod 2)) = decim M r 0 := by
     ext i
     rw [decim_apply, decim_apply, Finsupp.single_apply]
-    have hne : ¬ (r + 1 = r + 2 ^ M * i) := by
+    have hne : ¬ (r + 2 ^ M * i = r + 1) := by
       intro h1
       have h2 : (1 : ℤ) = 2 ^ M * i := by linarith
       rcases lt_trichotomy i 0 with hi | hi | hi

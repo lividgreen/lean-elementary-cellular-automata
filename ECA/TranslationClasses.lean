@@ -22,6 +22,7 @@ of any representative: that is the growing part of the rule at the diameter
 * `FiniteConfiguration.translationSetoid` / `TranslationClass` — the relation and its quotient.
 * `LocalRule.classRule` / `LocalRule.classRule_mk` / `LocalRule.classRule_iterate_mk` — the update
   a table rule induces on the classes, and its iterates.
+* `LocalRule.classRule_injective` — injective on finite configurations, injective on the classes.
 * `TranslationClass.diam` / `TranslationClass.diam_mk` / `TranslationClass.finite_diam_le` — the
   support diameter of a class, and the finitely many classes of diameter at most `D`.
 * `LocalRule.finite_range_classRule_iff` — the orbit of a class under the induced update is finite
@@ -83,6 +84,20 @@ theorem LocalRule.classRule_iterate_mk (f : LocalRule) (hq : f 0 0 0 = 0) (k : �
   induction k with
   | zero => rfl
   | succ k ih => rw [Function.iterate_succ_apply', ih, classRule_mk, Function.iterate_succ_apply']
+
+/-- **A rule injective on finite configurations is injective on the translation classes**: if the
+images of two configurations are translates, then, the rule commuting with translation, the
+configurations are. -/
+theorem LocalRule.classRule_injective {f : LocalRule} {hq : f 0 0 0 = 0}
+    (hinj : Function.Injective (finRule f hq)) : Function.Injective (f.classRule hq) := by
+  intro c d
+  induction c using Quotient.inductionOn with | _ x =>
+  induction d using Quotient.inductionOn with | _ y =>
+  intro h
+  rw [classRule_mk, classRule_mk] at h
+  obtain ⟨k, hk⟩ := Quotient.exact h
+  rw [← finRule_translate] at hk
+  exact Quotient.sound (show ∃ j : ℤ, y = translate j x from ⟨k, hinj hk⟩)
 
 /-- The support diameter of a class, `FiniteConfiguration.diam` of any representative. -/
 def TranslationClass.diam : TranslationClass → ℕ :=

@@ -452,7 +452,7 @@ private theorem copies_apply_left {p s : FiniteConfiguration} {k G : ℕ} (hp : 
       · have h2 := ih (by omega) (by omega)
         push_cast at h1 h2 ⊢
         omega
-  rw [Finsupp.finsetSum_apply, Finset.sum_eq_single 0]
+  rw [sum_apply, Finset.sum_eq_single 0]
   · rw [translate_eq_sub]
   · intro j hj hj0
     rw [translate_eq_sub]
@@ -517,12 +517,12 @@ theorem leftWindowCopies_nonvacuous {p s : FiniteConfiguration}
   have hpv : ∀ x : ℤ, p x = (if x = 0 then 1 else 0) + (if x = 2 then 1 else 0) := by
     intro x
     subst hp
-    simp [Finsupp.single_apply, eq_comm]
+    simp [Finsupp.single_apply]
   have hsv : ∀ x : ℤ, s x = (if x = 5 then 1 else 0) + (if x = 7 then 1 else 0) +
       (if x = 9 then 1 else 0) + (if x = 11 then 1 else 0) := by
     intro x
     subst hs
-    simp [Finsupp.single_apply, eq_comm]
+    simp [Finsupp.single_apply]
   have hp0 : p ≠ 0 := by
     intro hc
     have := congrArg (fun g : FiniteConfiguration => g 0) hc
@@ -588,7 +588,7 @@ theorem leftWindowCopies_nonvacuous {p s : FiniteConfiguration}
       subst this
       simp [hdiam]
     · ext x
-      simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, Finsupp.add_apply,
+      simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, add_apply,
         translate_eq_sub, hpv, hsv, ite_true, show (1 : ℕ) ≠ 0 from by omega, ite_false]
       have b1 : (x - 5 = 2) ↔ x = 7 := by omega
       have b2 : (x - 9 = 2) ↔ x = 11 := by omega
@@ -626,7 +626,7 @@ private theorem iterate_single_apply (f : LocalRule) (hq : f 0 0 0 = 0) (n : ℕ
     ((finRule f hq)^[n] (Finsupp.single (0 : ℤ) (1 : ZMod 2) : FiniteConfiguration)) i =
       cellAt f n i := by
   induction n generalizing i with
-  | zero => simp [cellAt, Finsupp.single_apply, eq_comm]
+  | zero => simp [cellAt, Finsupp.single_apply]
   | succ n ih =>
     rw [Function.iterate_succ_apply', finRule_apply, ih, ih, ih]
     rfl
@@ -753,11 +753,11 @@ theorem not_leftWindowClosed_wolfram4 (hq : wolframRule 4 0 0 0 = 0) {a b : Fini
   have hbv : ∀ x : ℤ, (Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single (1 : ℤ) (1 : ZMod 2)
       : FiniteConfiguration) x = (if x = 0 then 1 else 0) + (if x = 1 then 1 else 0) := by
     intro x
-    simp [Finsupp.single_apply, eq_comm]
+    simp [Finsupp.single_apply]
   have hav : ∀ x : ℤ, (Finsupp.single (0 : ℤ) (1 : ZMod 2) : FiniteConfiguration) x =
       if x = 0 then 1 else 0 := by
     intro x
-    simp [Finsupp.single_apply, eq_comm]
+    simp [Finsupp.single_apply]
   have r1 : wolframRule 4 0 0 1 = 0 := by decide
   have r2 : wolframRule 4 0 1 0 = 1 := by decide
   have r3 : wolframRule 4 1 0 0 = 0 := by decide
@@ -852,7 +852,7 @@ theorem not_etherBlocks_early_wolfram54 (hq : wolframRule 54 0 0 0 = 0) {s : Fin
       (if x = 0 then 1 else 0) + (if x = 1 then 1 else 0) + (if x = 3 then 1 else 0) := by
     intro x
     subst hs
-    simp [Finsupp.single_apply, eq_comm]
+    simp [Finsupp.single_apply]
   have hq1 : wolframRule 54 0 0 1 = 1 := by decide
   have hs0 : s ≠ 0 := by
     intro hc

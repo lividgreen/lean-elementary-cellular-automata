@@ -515,13 +515,13 @@ private theorem shiftEmbed_injective (n : ℕ) :
 private theorem leftEdgeMember_apply_shift (n : ℕ) (g : Fin (n - 1) → ZMod 2) (i : Fin (n - 1)) :
     leftEdgeMember n g ((i : ℤ) + 1) = g i := by
   have hne : (0 : ℤ) ≠ (i : ℤ) + 1 := by positivity
-  rw [leftEdgeMember, Finsupp.add_apply, Finsupp.single_apply, ite_eq_right hne, zero_add]
+  rw [leftEdgeMember, add_apply, Finsupp.single_apply, ite_eq_right hne.symm, zero_add]
   simpa using Finsupp.mapDomain_apply_of_injective (shiftEmbed_injective n)
     (Finsupp.equivFunOnFinite.symm g) i
 
 private theorem leftEdgeMember_zero (n : ℕ) (g : Fin (n - 1) → ZMod 2) :
     leftEdgeMember n g 0 = 1 := by
-  rw [leftEdgeMember, Finsupp.add_apply, Finsupp.single_eq_same]
+  rw [leftEdgeMember, add_apply, Finsupp.single_eq_same]
   have hz : Finsupp.mapDomain (fun i : Fin (n - 1) => (i : ℤ) + 1)
       (Finsupp.equivFunOnFinite.symm g) 0 = 0 := by
     apply Finsupp.mapDomain_of_notMem_range
@@ -534,7 +534,7 @@ private theorem leftEdgeMember_zero (n : ℕ) (g : Fin (n - 1) → ZMod 2) :
 private theorem leftEdgeMember_outside (n : ℕ) (g : Fin (n - 1) → ZMod 2) (x : ℤ)
     (hx0 : x ≠ 0) (hxrange : ¬ (0 < x ∧ x < n)) :
     leftEdgeMember n g x = 0 := by
-  rw [leftEdgeMember, Finsupp.add_apply, Finsupp.single_apply, ite_eq_right (Ne.symm hx0), zero_add]
+  rw [leftEdgeMember, add_apply, Finsupp.single_apply, ite_eq_right hx0, zero_add]
   apply Finsupp.mapDomain_of_notMem_range
   rintro ⟨i, hi⟩
   simp only [] at hi
@@ -2034,7 +2034,7 @@ theorem guard_rule170_max'_spread_load_bearing :
     by_contra hc
     push Not at hc
     apply hb
-    rw [Finsupp.single_apply, ite_eq_right (by omega : ¬ (0 : ℤ) = b + 1)]
+    rw [Finsupp.single_apply, ite_eq_right (by omega : ¬ b + 1 = (0 : ℤ))]
   omega
 
 /-! ## The two shifts, at the endpoint-move generalization

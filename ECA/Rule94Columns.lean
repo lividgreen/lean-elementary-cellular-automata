@@ -67,12 +67,14 @@ private theorem f94_pairs_zero (a b c d : ZMod 2) (h1 : f94 a b c = 0) (h2 : f94
     (a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0) ∨ (a = 1 ∧ b = 1 ∧ c = 1 ∧ d = 1) := by
   revert a b c d; decide
 
-set_option synthInstance.maxSize 4096 in
 /-- Four consecutive rule `94` values one leave two adjacent clear cells among the first five. -/
 private theorem f94_chain_a (a0 a1 a2 a3 a4 a5 : ZMod 2) (h0 : f94 a0 a1 a2 = 1)
     (h1 : f94 a1 a2 a3 = 1) (h2 : f94 a2 a3 a4 = 1) (h3 : f94 a3 a4 a5 = 1) :
     (a0 = 0 ∧ a1 = 0) ∨ (a1 = 0 ∧ a2 = 0) ∨ (a2 = 0 ∧ a3 = 0) ∨ (a3 = 0 ∧ a4 = 0) := by
-  revert a0 a1 a2 a3 a4 a5; decide
+  have z : ∀ a : ZMod 2, a = 0 ∨ a = 1 := by decide
+  rcases z a0 with rfl | rfl <;> rcases z a1 with rfl | rfl <;> rcases z a2 with rfl | rfl <;>
+    rcases z a3 with rfl | rfl <;> rcases z a4 with rfl | rfl <;> rcases z a5 with rfl | rfl <;>
+    revert h0 h1 h2 h3 <;> decide
 
 /-- The same with the middle pair unequal. -/
 private theorem f94_chain_b (a0 a1 a2 a3 a4 a5 : ZMod 2) (h0 : f94 a0 a1 a2 = 1)
@@ -80,12 +82,14 @@ private theorem f94_chain_b (a0 a1 a2 a3 a4 a5 : ZMod 2) (h0 : f94 a0 a1 a2 = 1)
     (a2 = 0 ∧ a3 = 0) ∨ (a3 = 0 ∧ a4 = 0) ∨ (a1 = 0 ∧ a4 = 0 ∧ a5 = 0) := by
   revert a0 a1 a2 a3 a4 a5; decide
 
-set_option synthInstance.maxSize 4096 in
 /-- The same with the first pair equal and the third pair unequal. -/
 private theorem f94_chain_c (a0 a1 a2 a3 a4 a5 : ZMod 2) (h0 : f94 a0 a1 a2 = 1)
     (h1 : f94 a1 a2 a3 = 1) (h2 : f94 a2 a3 a4 = 1) (h3 : f94 a3 a4 a5 = 1) (heq : a0 = a1)
     (hne : a2 ≠ a3) : a3 = 0 ∧ a4 = 0 := by
-  revert a0 a1 a2 a3 a4 a5; decide
+  have z : ∀ a : ZMod 2, a = 0 ∨ a = 1 := by decide
+  rcases z a0 with rfl | rfl <;> rcases z a1 with rfl | rfl <;> rcases z a2 with rfl | rfl <;>
+    rcases z a3 with rfl | rfl <;> rcases z a4 with rfl | rfl <;> rcases z a5 with rfl | rfl <;>
+    revert h0 h1 h2 h3 heq hne <;> decide
 
 /-- **No two adjacent clear cells above an unequal pair.** In a family of purely periodic columns
 at rule `94` with the pair `(b, b + 1)` equal and the pair `(b + 2, b + 3)` unequal at every time,

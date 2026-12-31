@@ -270,9 +270,6 @@ theorem LocalRule.hasPersistentWord_of_return (f : LocalRule)
   rw [iter_succ]
   exact stepsInto_stepWord f (iter f W t).1 (iter f W t).2
 
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 4000000 in
--- the decided iterates of the step at a concrete rule need more than the default heartbeats.
 /-- **The return lemma's hypotheses are jointly satisfiable**: at the majority rule, the word on
 the two cells `0` and `1` valued `0`, at `t₁ = 0`, `t₂ = 1`, `s = 0`, every hypothesis holds and
 the rule has a persistent word. -/
@@ -304,15 +301,9 @@ theorem LocalRule.ReturnsWithinTwo.hasPersistentWord (f : LocalRule)
     omega
   exact hasPersistentWord_of_return f W (card_le_two_of_mem_sixWords W hW) 0 t ht' hne s hc
 
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 4000000 in
--- see the return lemma's witness.
 /-- The certificate holds at the majority rule. -/
 theorem returnsWithinTwo_majRule : ReturnsWithinTwo majRule := by decide
 
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 4000000 in
--- see the return lemma's witness.
 /-- The certificate fails at the rule `a + c`, which is permutive at both ends. -/
 theorem not_returnsWithinTwo_add_ends :
     ¬ ReturnsWithinTwo (fun a _ c : ZMod 2 => a + c) := by decide
@@ -373,9 +364,6 @@ theorem LocalRule.lineRule_iterate_eq_of_erasesWithin_two_of_forcingClass
   · exact Or.inr (Or.inl h)
   · exact Or.inr (Or.inr h)
 
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 4000000 in
--- see the return lemma's witness.
 /-- **The corollary's hypotheses are jointly satisfiable**: at the product rule the certificate
 holds, and the two states `0` and the single `1` at the origin each erase within `2` at scale `2`
 and differ. -/

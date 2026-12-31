@@ -116,7 +116,7 @@ private theorem iterate_three_of_left (f : LocalRule) (hq : f 0 0 0 = 0)
     rw [hfr]
     push_cast
     ring
-  · have hk := k.2
+  · have hk := k.isLt
     rw [h (i + 3 - m - 6 + (k : ℕ)) (by omega) (by omega)]
     push_cast
     linear_combination (-3 : ZMod 2) * h2
@@ -140,7 +140,7 @@ private theorem iterate_three_of_right (f : LocalRule) (hq : f 0 0 0 = 0)
     rw [hfr]
     push_cast
     linear_combination (-3 : ZMod 2) * h2
-  · have hk := k.2
+  · have hk := k.isLt
     rw [h (i - 3 - m + ((k + 4 : ℕ) : ℤ)) (by push_cast; omega) (by push_cast; omega)]
     push_cast
     ring
@@ -206,7 +206,7 @@ private noncomputable def leftState (a L : ℕ) (w : Fin L → ZMod 2) : FiniteC
 private theorem leftState_window (a L : ℕ) (w : Fin L → ZMod 2) (k : Fin L) :
     leftState a L w (0 + (k : ℕ)) = w k := by
   have h : 0 ≤ (0 : ℤ) + (k : ℕ) ∧ (0 : ℤ) + (k : ℕ) < L := by
-    have := k.2
+    have := k.isLt
     omega
   simp only [leftState, Finsupp.onFinset_apply]
   rw [dite_eq_left_of_eq_true (eq_true h)]
@@ -236,7 +236,7 @@ private noncomputable def rightState (a L : ℕ) (w : Fin L → ZMod 2) : Finite
 private theorem rightState_window (a L : ℕ) (w : Fin L → ZMod 2) (k : Fin L) :
     rightState a L w (0 + (k : ℕ)) = w k := by
   have h : 0 ≤ (0 : ℤ) + (k : ℕ) ∧ (0 : ℤ) + (k : ℕ) < L := by
-    have := k.2
+    have := k.isLt
     omega
   simp only [rightState, Finsupp.onFinset_apply]
   rw [dite_eq_left_of_eq_true (eq_true h)]
@@ -280,7 +280,7 @@ theorem blockCode_eq_zero_of_checkerboardFrontLeft (f : LocalRule) (hq : f 0 0 0
         fun k : Fin L => (((0 : ℤ) + (k : ℕ) : ℤ) : ZMod 2) + ((3 * L : ℕ) : ZMod 2) := by
     intro w
     funext k
-    have hk := k.2
+    have hk := k.isLt
     exact iterate_three_mul_of_left f hq hfront (leftState (4 * L + 6) L w) (4 * L + 6)
       (fun c h1 h2 => leftState_block _ L w c h1 h2) L (by omega) _ (by push_cast; omega)
       (by omega)
@@ -312,7 +312,7 @@ theorem blockCode_eq_zero_of_checkerboardFrontRight (f : LocalRule) (hq : f 0 0 
         fun k : Fin L => (((0 : ℤ) + (k : ℕ) : ℤ) : ZMod 2) + ((3 * L : ℕ) : ZMod 2) := by
     intro w
     funext k
-    have hk := k.2
+    have hk := k.isLt
     exact iterate_three_mul_of_right f hq hfront (rightState (4 * L + 6) L w) L (4 * L + 6)
       (fun c h1 h2 => rightState_block _ L w c h1 h2) L (by omega) _ (by omega)
       (by push_cast; omega)

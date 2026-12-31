@@ -134,7 +134,7 @@ private theorem markedWindow_apply_end (L : ℕ) (w : Fin L → ZMod 2) (i : ℤ
 /-- The window of the marked window state is the window it was built from. -/
 private theorem markedWindow_apply_window (L : ℕ) (w : Fin L → ZMod 2) (k : Fin L) :
     markedWindow L w (0 + (k : ℕ)) = w k := by
-  have hk := k.2
+  have hk := k.isLt
   have h1 : ¬ ((0 : ℤ) + (k : ℕ) = -1 ∨ (0 : ℤ) + (k : ℕ) = (L : ℤ) + 1) := by omega
   have h2 : 0 ≤ (0 : ℤ) + (k : ℕ) ∧ (0 : ℤ) + (k : ℕ) < (L : ℤ) := by omega
   simp only [markedWindow, Finsupp.onFinset_apply]
@@ -165,7 +165,7 @@ private theorem markedWindowLeft_apply_end (L : ℕ) (w : Fin L → ZMod 2) (i :
 /-- The window of the mirrored marked window state is the window it was built from. -/
 private theorem markedWindowLeft_apply_window (L : ℕ) (w : Fin L → ZMod 2) (k : Fin L) :
     markedWindowLeft L w (0 + (k : ℕ)) = w k := by
-  have hk := k.2
+  have hk := k.isLt
   have h1 : ¬ ((0 : ℤ) + (k : ℕ) = -2 ∨ (0 : ℤ) + (k : ℕ) = (L : ℤ)) := by omega
   have h2 : 0 ≤ (0 : ℤ) + (k : ℕ) ∧ (0 : ℤ) + (k : ℕ) < (L : ℤ) := by omega
   simp only [markedWindowLeft, Finsupp.onFinset_apply]
@@ -359,7 +359,7 @@ private theorem markedWindowLeft_mem_growingPart {g : LocalRule}
     intro h
     have h1 := FiniteConfiguration.markedWindowLeft_apply_end L w (-2) (Or.inl rfl)
     have h2 := congrArg (fun y : FiniteConfiguration => y 2) h
-    simp only [FiniteConfiguration.reflect_apply_cell, Finsupp.coe_zero, Pi.zero_apply] at h2
+    simp only [FiniteConfiguration.reflect_apply_cell, FunLike.coe_zero, Pi.zero_apply] at h2
     rw [show -(2 : ℤ) = -2 by norm_num, h1] at h2
     exact absurd h2 (by decide)
   have hmem := FiniteConfiguration.reflect_mem_growingPart_mirrorRule (mem_growingPart_f188 hY)

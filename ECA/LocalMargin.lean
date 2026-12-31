@@ -225,7 +225,9 @@ states, which are not finitely supported. -/
 def LocalRule.lineRule (f : LocalRule) : Configuration → Configuration :=
   fun x i => f (x (i - 1)) (x i) (x (i + 1))
 
-private theorem LocalRule.lineRule_iterate_apply_congr (f : LocalRule)
+/-- The light cone of `LocalRule.lineRule`: two configurations agreeing on the cells within `τ` of
+a cell give the same value there after `τ` steps. -/
+theorem LocalRule.lineRule_iterate_apply_congr (f : LocalRule)
     (τ : ℕ) (i : ℤ) (x x' : Configuration)
     (h : ∀ j : ℤ, i - (τ : ℤ) ≤ j → j ≤ i + (τ : ℤ) → x j = x' j) :
     (lineRule f)^[τ] x i = (lineRule f)^[τ] x' i := by
@@ -301,7 +303,7 @@ theorem LocalRule.finRule_margins_add_le_two_mul (f : LocalRule)
       intro j hj
       by_contra hjD
       have hz : d j = 0 := by
-        rw [hd_def, Finsupp.sub_apply, hx'_apply, hx j hjD, sub_self]
+        rw [hd_def, sub_apply, hx'_apply, hx j hjD, sub_self]
       exact (Finsupp.mem_support_iff.mp hj) hz
     have hd_card : d.support.card ≤ e := (Finset.card_le_card hd_supp).trans hD
     have hx'_eq : x' = c + d := by rw [hd_def]; abel
@@ -333,7 +335,7 @@ private theorem finRule_majRule_single (p : ℤ) :
     finRule majRule (by decide : majRule 0 0 0 = 0) (Finsupp.single p (1 : ZMod 2)) = 0 := by
   ext i
   rw [finRule_apply]
-  simp only [Finsupp.coe_zero, Pi.zero_apply]
+  simp only [FunLike.coe_zero, Pi.zero_apply]
   by_cases h1 : i - 1 = p <;> by_cases h2 : i = p <;> by_cases h3 : i + 1 = p <;>
     simp_all [majRule]
   omega

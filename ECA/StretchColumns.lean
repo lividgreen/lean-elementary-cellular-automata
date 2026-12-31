@@ -470,7 +470,7 @@ noncomputable def listSeed (L : List (ZMod 2)) : FiniteConfiguration :=
 
 private theorem coe_listSeed (L : List (ZMod 2)) : ⇑(listSeed L) = listConfig L 0 := by
   funext x
-  simp only [listSeed, listConfig, sub_zero, Finsupp.coe_finsetSum, Finset.sum_apply,
+  simp only [listSeed, listConfig, sub_zero, FunLike.coe_sum, Finset.sum_apply,
     Finsupp.single_apply]
   by_cases h0 : 0 ≤ x
   · by_cases hl : x.toNat < L.length
@@ -581,11 +581,11 @@ private theorem coe_single_eq_listConfig :
   simp only [listConfig, sub_zero, Finsupp.single_apply]
   rcases lt_trichotomy x 0 with h | h | h
   · rw [listVal_of_neg _ h]
-    simp [show ¬ (0 : ℤ) = x by omega]
+    simp [show ¬ x = (0 : ℤ) by omega]
   · subst h
     simp [listVal]
   · rw [listVal_of_ge _ (by simp; omega)]
-    simp [show ¬ (0 : ℤ) = x by omega]
+    simp [show ¬ x = (0 : ℤ) by omega]
 
 private theorem coe_iterate_single (f : LocalRule) (hq : f 0 0 0 = 0) (t : ℕ) :
     ⇑((finRule f hq)^[t] (Finsupp.single (0 : ℤ) (1 : ZMod 2))) =

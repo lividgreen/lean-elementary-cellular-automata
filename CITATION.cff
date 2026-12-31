@@ -23,8 +23,8 @@ abstract: >-
   unbounded, unbounded at exactly 54 of the 128 — over the Wolfram number; the
   columns, windows and rays of an orbit that are eventually periodic; rule
   90's rays from a single cell at every rational speed; the erasure of a
-  perturbation of two cells at every scale over a class of rules; and a
-  bracket on which rules reproduce a pattern. No sorry, no native_decide,
+  perturbation of two cells at every scale over a class of rules; which
+  rules reproduce a pattern, and which have a coarse-graining. No sorry, no native_decide,
   standard axioms only, with
   each capstone's axiom footprint asserted by a build-enforced guard.
 license: Apache-2.0

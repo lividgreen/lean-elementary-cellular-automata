@@ -175,9 +175,6 @@ theorem doubledAgree_f94 : DoubledAgree f94 := by decide
 theorem doubledAgree_f122 : DoubledAgree f122 := by decide
 theorem doubledAgree_f126 : DoubledAgree f126 := by decide
 
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 4000000 in
--- the ambient type has 256 members, as in `card_quiescent`.
 /-- **Exactly four quiescent rules meet `LocalRule.DoubledAgree`** (the instances
 `doubledAgree_f90`, `doubledAgree_f94`, `doubledAgree_f122`, `doubledAgree_f126` are its witnesses).
 -/
@@ -185,14 +182,10 @@ theorem card_doubledAgree :
     Fintype.card {f : LocalRule // f 0 0 0 = 0 ∧ DoubledAgree f} = 4 := by
   decide
 
-set_option maxRecDepth 8000 in
-set_option synthInstance.maxHeartbeats 400000 in
--- the `Decidable` instance for a universal over 256 rules and four disjuncts needs the larger
--- synthesis limits.
-set_option synthInstance.maxSize 2000 in
-set_option maxHeartbeats 4000000 in
--- the decision is over 256 rules and four disjuncts; the `Decidable` instance needs the larger
--- synthesis limits and the kernel reduction the larger recursion and heartbeat limits.
+/-- Two rules agree at every window of three cells. -/
+private instance (g h : LocalRule) : Decidable (∀ a b c, g a b c = h a b c) := by
+  infer_instance
+
 /-- **The four are all of them**: a quiescent rule agreeing with rule 90 at equal adjacent cells
 is rule `90`, `94`, `122` or `126`. -/
 theorem LocalRule.doubledAgree_cases (f : LocalRule) :
@@ -202,7 +195,7 @@ theorem LocalRule.doubledAgree_cases (f : LocalRule) :
       (DoubledAgree g ∧ g 0 0 0 = 0 →
         (∀ a b c, g a b c = f90 a b c) ∨ (∀ a b c, g a b c = f94 a b c) ∨
         (∀ a b c, g a b c = f122 a b c) ∨ (∀ a b c, g a b c = f126 a b c)) := by
-    decide
+    decide +kernel
   rcases key f h with h | h | h | h
   · exact Or.inl (funext fun a => funext fun b => funext fun c => h a b c)
   · exact Or.inr (Or.inl (funext fun a => funext fun b => funext fun c => h a b c))
@@ -232,7 +225,7 @@ theorem not_doubled_f22 :
     simp
   change finRule f22 hq22 (finRule f22 hq22 (dbl doubledWitness)) 0 =
       finRule f22 hq22 (finRule f22 hq22 (dbl doubledWitness)) 1 at hh
-  simp only [finRule_apply, dbl_apply, doubledWitness, Finsupp.add_apply,
+  simp only [finRule_apply, dbl_apply, doubledWitness, add_apply,
     Finsupp.single_apply] at hh
   revert hh
   norm_num [f22, wolframRule]

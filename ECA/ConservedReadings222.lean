@@ -204,7 +204,7 @@ private theorem blockD_ne_zero (lo up p q : ℤ) (h : lo < p) (h2 : lo ≤ up) :
     blockD lo up p q ≠ 0 := by
   intro hz
   have h1 := congrArg (fun y : FiniteConfiguration => y lo) hz
-  simp only [blockD_apply, Finsupp.coe_zero, Pi.zero_apply] at h1
+  simp only [blockD_apply, FunLike.coe_zero, Pi.zero_apply] at h1
   rw [ite_eq_right_iff] at h1
   exact absurd (h1 ⟨le_rfl, h2, by omega⟩) (by decide)
 

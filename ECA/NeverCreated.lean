@@ -220,17 +220,14 @@ private theorem reads_five {s : FiniteConfiguration} {a b c d e : ZMod 2} {i : �
     simp only [List.length_cons, List.length_nil] at hk
     interval_cases k <;> simp [h0, h1, h2, h3, h4]
 
-set_option synthInstance.maxSize 256 in
--- the `Decidable` instance for a universal over seven cells and a seven-fold conclusion needs the
--- larger synthesis size.
 /-- **The finite statement**: of the 128 windows of seven cells, the only one whose image under
 rule `22` reads `10101` at its middle five cells is `0101010`. -/
 private theorem f22_window (a0 a1 a2 a3 a4 a5 a6 : ZMod 2) (h0 : f22 a0 a1 a2 = 1)
     (h1 : f22 a1 a2 a3 = 0) (h2 : f22 a2 a3 a4 = 1) (h3 : f22 a3 a4 a5 = 0)
     (h4 : f22 a4 a5 a6 = 1) :
     a0 = 0 ∧ a1 = 1 ∧ a2 = 0 ∧ a3 = 1 ∧ a4 = 0 ∧ a5 = 1 ∧ a6 = 0 := by
-  revert a0 a1 a2 a3 a4 a5 a6
-  decide
+  have z : ∀ a : ZMod 2, a = 0 ∨ a = 1 := by decide
+  rcases z a0 with rfl | rfl <;> revert a1 a2 a3 a4 a5 a6 <;> decide
 
 /-- **Rule `22` never creates the word `10101` in place**: of the 128 windows of seven cells exactly
 `0101010` has an image reading `10101` at its middle five cells, so every occurrence of `10101` in
@@ -259,7 +256,7 @@ noncomputable def p110101 : FiniteConfiguration :=
 
 private theorem p110101_apply (x : ℤ) :
     p110101 x = if x = 0 ∨ x = 1 ∨ x = 3 ∨ x = 5 then 1 else 0 := by
-  simp only [p110101, Finsupp.add_apply, Finsupp.single_apply]
+  simp only [p110101, add_apply, Finsupp.single_apply]
   by_cases h0 : x = 0
   · simp [h0]
   by_cases h1 : x = 1
@@ -268,7 +265,7 @@ private theorem p110101_apply (x : ℤ) :
   · simp [h3]
   by_cases h5 : x = 5
   · simp [h5]
-  simp [h0, h1, h3, h5, Ne.symm h0, Ne.symm h1, Ne.symm h3, Ne.symm h5]
+  simp [h0, h1, h3, h5]
 
 /-- The pattern `110101` is nonzero. -/
 private theorem p110101_ne_zero : p110101 ≠ 0 := by
@@ -325,12 +322,12 @@ theorem LocalRule.NeverCreatedInPlace.not_reproduces_nonvacuous :
 noncomputable def p10001 : FiniteConfiguration := Finsupp.single 0 1 + Finsupp.single 4 1
 
 private theorem p10001_apply (x : ℤ) : p10001 x = if x = 0 ∨ x = 4 then 1 else 0 := by
-  simp only [p10001, Finsupp.add_apply, Finsupp.single_apply]
+  simp only [p10001, add_apply, Finsupp.single_apply]
   by_cases h0 : x = 0
   · simp [h0]
   by_cases h4 : x = 4
   · simp [h4]
-  simp [h0, h4, Ne.symm h0, Ne.symm h4]
+  simp [h0, h4]
 
 /-- One step of rule `90` on `10001` sets the cells `-1`, `1`, `3` and `5`. -/
 private theorem finRule_f90_p10001_apply (x : ℤ) :

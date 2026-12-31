@@ -81,7 +81,7 @@ private theorem windowState_window (L : ℕ) (w : Fin L → ZMod 2) (d : ℤ)
     (hd : -(L : ℤ) ≤ d ∧ d ≤ L) (k : Fin L) :
     windowState L w d hd (0 + (k : ℕ)) = w k := by
   have h : 0 ≤ (0 : ℤ) + (k : ℕ) ∧ (0 : ℤ) + (k : ℕ) < L := by
-    have := k.2
+    have := k.isLt
     omega
   simp only [windowState, Finsupp.onFinset_apply]
   rw [dite_eq_left_of_eq_true (eq_true h)]
@@ -117,7 +117,7 @@ private theorem blockCode_apply_eq_ones (f : LocalRule) (hq : f 0 0 0 = 0) (e : 
   have hones : (fun k : Fin L => (finRule f hq)^[L] x (0 + (k : ℕ))) = fun _ => 1 := by
     funext k
     apply iterate_finRule_apply_eq_one f hq e hforce L x
-    have hk := k.2
+    have hk := k.isLt
     have hne : (0 : ℤ) + (k : ℕ) + (L : ℤ) * e = (L : ℤ) * e + (k : ℕ) := by ring
     rw [hne]
     apply windowState_ones L w _ hd

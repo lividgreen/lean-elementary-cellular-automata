@@ -76,7 +76,7 @@ noncomputable def blockCode (L : ℕ) (g : (Fin L → ZMod 2) → ZMod 2) (hg : 
       have h0 : (fun k : Fin L => s (i + (k : ℕ))) = 0 := by
         funext k
         by_contra hk
-        exact hcon (Finset.mem_biUnion.mpr ⟨k, Finset.mem_range.mpr k.2,
+        exact hcon (Finset.mem_biUnion.mpr ⟨k, Finset.mem_range.mpr k.isLt,
           Finset.mem_image.mpr ⟨i + (k : ℕ), Finsupp.mem_support_iff.mpr hk, by ring⟩⟩)
       rw [h0]
       exact hg)
@@ -627,7 +627,7 @@ theorem blockCode_finRule_nonvacuous :
   refine ⟨hq206, codeF206_zero, by decide +kernel, Finsupp.single 0 1, ?_⟩
   intro h
   have h0 := congrArg (fun x : FiniteConfiguration => x 0) h
-  simp only [FiniteConfiguration.blockCode_apply, Finsupp.coe_zero, Pi.zero_apply] at h0
+  simp only [FiniteConfiguration.blockCode_apply, FunLike.coe_zero, Pi.zero_apply] at h0
   revert h0
   simp [codeF206]
 
@@ -647,7 +647,7 @@ theorem blockCode_finRule_carry_nonvacuous :
     Finsupp.single 0 1 + Finsupp.single 3 1 + Finsupp.single 4 1, ?_⟩
   intro h
   have h0 := congrArg (fun x : FiniteConfiguration => x 0) h
-  simp only [FiniteConfiguration.blockCode_apply, Finsupp.coe_zero, Pi.zero_apply] at h0
+  simp only [FiniteConfiguration.blockCode_apply, FunLike.coe_zero, Pi.zero_apply] at h0
   revert h0
   simp [code100110]
 

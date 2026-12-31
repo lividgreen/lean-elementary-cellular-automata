@@ -19,6 +19,7 @@ proves nothing.
 
 namespace ECA
 
+set_option linter.longDeclaration false in
 /-- The column words of the six families, each up to its table length. -/
 def rule110Tables : List (List Nat) := [
   [

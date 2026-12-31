@@ -484,14 +484,13 @@ theorem f6_leftClear : ∀ a b c, f6 a b c = 1 → a = 0 ∧ (b = 1 ∨ c = 1) :
 /-- `f6` sets a clear cell with a clear left neighbour and a set right neighbour. -/
 theorem f6_tap : f6 0 0 1 = 1 := by decide
 
-set_option maxRecDepth 8000 in
 /-- **None of the four left-clear rules is in either endpoint class**: `f14`, `f6` and their
 mirrors lie in neither `LocalRule.GrowsByEndpoints` nor `LocalRule.ZeroByEndpoints`. -/
 theorem not_mem_endpoint_classes_leftClear_four :
     ∀ f ∈ ([f14, f6, mirrorRule f14, mirrorRule f6] :
         List LocalRule),
       ¬ GrowsByEndpoints f ∧ ¬ ZeroByEndpoints f := by
-  decide
+  decide +kernel
 
 /-- **Identically zero growing width at `f14`** ([RuleSpace] §3 Proposition 3.7). -/
 theorem growingWidth_lightCone_eq_zero_f14 (n t : ℕ) :
@@ -546,7 +545,7 @@ theorem leftClear_hypothesis_load_bearing :
     seedOneOne ∈ GrowingPart (finRule f106 hq106) diam ∧
     GrowingPart (finRule f106 hq106) diam ≠ ∅ :=
   ⟨by decide, ⟨by decide, by decide⟩, seedOneOne_mem_growingPart_f106,
-    Set.nonempty_iff_ne_empty.mp ⟨_, seedOneOne_mem_growingPart_f106⟩⟩
+    Set.ne_empty_iff_nonempty.mpr ⟨_, seedOneOne_mem_growingPart_f106⟩⟩
 
 /-- The state with exactly the cells of a list set. -/
 private noncomputable def stateOf (L : List ℤ) : FiniteConfiguration :=
@@ -584,7 +583,7 @@ theorem diam_iterate_five_alternating_f14 :
       stateOf [0, 2, 4] := by
     ext x
     rw [stateOf_apply]
-    simp only [Finsupp.add_apply, Finsupp.single_apply, List.mem_cons, List.not_mem_nil, or_false]
+    simp only [add_apply, Finsupp.single_apply, List.mem_cons, List.not_mem_nil, or_false]
     split_ifs <;> first | (exfalso; omega) | decide
   have s1 : finRule f14 hq14 (stateOf [0, 2, 4]) = stateOf [-1, 0, 2, 4] := by
     apply step_stateOf; intro x
@@ -917,14 +916,13 @@ theorem growingWidth_lightCone_eq_zero_mirror_f142 (n t : ℕ) :
   growingWidth_lightCone_eq_zero_of_diam_le_affine
     (fun s k => diam_iterate_le_mirror_f142 s k) n t
 
-set_option maxRecDepth 8000 in
 /-- **Rule `142` and its mirror are in neither endpoint class**: `f142` and
 `LocalRule.mirrorRule f142` lie in neither `LocalRule.GrowsByEndpoints` nor
 `LocalRule.ZeroByEndpoints`. -/
 theorem not_mem_endpoint_classes_f142 :
     ∀ f ∈ ([f142, mirrorRule f142] : List LocalRule),
       ¬ GrowsByEndpoints f ∧ ¬ ZeroByEndpoints f := by
-  decide
+  decide +kernel
 
 /-- **Rule `142` is outside the left-clear class**: it sets a clear cell with a clear left
 neighbour and a set right neighbour, and it sets a cell whose left neighbour is set
@@ -1164,14 +1162,13 @@ theorem growingWidth_lightCone_eq_zero_mirror_f134 (n t : ℕ) :
   growingWidth_lightCone_eq_zero_of_diam_le_affine
     (fun s k => diam_iterate_le_mirror_f134 s k) n t
 
-set_option maxRecDepth 8000 in
 /-- **Rule `134` and its mirror are in neither endpoint class**: `f134` and
 `LocalRule.mirrorRule f134` lie in neither `LocalRule.GrowsByEndpoints` nor
 `LocalRule.ZeroByEndpoints`. -/
 theorem not_mem_endpoint_classes_f134 :
     ∀ f ∈ ([f134, mirrorRule f134] : List LocalRule),
       ¬ GrowsByEndpoints f ∧ ¬ ZeroByEndpoints f := by
-  decide
+  decide +kernel
 
 /-- **Rule `134` is outside the left-clear class**: it sets a clear cell with a clear left
 neighbour and a set right neighbour, and it sets a cell whose left neighbour is set
@@ -1199,14 +1196,14 @@ theorem finRule_f134_ne_f6_block :
   have e : ∀ x : ℤ, (Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 1 1 +
       Finsupp.single 2 1 : FiniteConfiguration) x = if x = 0 ∨ x = 1 ∨ x = 2 then 1 else 0 := by
     intro x
-    simp only [Finsupp.add_apply, Finsupp.single_apply]
+    simp only [add_apply, Finsupp.single_apply]
     by_cases h0 : x = 0
     · subst h0; decide
     · by_cases h1 : x = 1
       · subst h1; decide
       · by_cases h2 : x = 2
         · subst h2; decide
-        · simp [Ne.symm h0, Ne.symm h1, Ne.symm h2, h0, h1, h2]
+        · simp [h0, h1, h2]
   have c1 : (finRule f134 hq134
       (Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 1 1 + Finsupp.single 2 1) 1) = 1 := by
     rw [finRule_apply, e, e, e]; decide
@@ -1275,13 +1272,16 @@ set and the right neighbour is clear. -/
 private theorem f74_right_or_pair : ∀ a b c : ZMod 2, f74 a b c = 1 →
     c = 1 ∨ (a = 1 ∧ b = 1 ∧ c = 0) := by decide
 
-set_option synthInstance.maxSize 1000 in
 /-- A long start of an image of `f74`, from the five cells around it: the start was held (the
 cell was a long start, a block of two, with a set cell two places to its left) or moved (the cell
 to its right is a long start). -/
 private theorem f74_long : ∀ a0 a1 a2 a3 a4 : ZMod 2,
     f74 a0 a1 a2 = 0 → f74 a1 a2 a3 = 1 → f74 a2 a3 a4 = 1 →
-      (a1 = 0 ∧ a2 = 1 ∧ a3 = 1 ∧ a0 = 1 ∧ a4 = 0) ∨ (a2 = 0 ∧ a3 = 1 ∧ a4 = 1) := by decide
+      (a1 = 0 ∧ a2 = 1 ∧ a3 = 1 ∧ a0 = 1 ∧ a4 = 0) ∨ (a2 = 0 ∧ a3 = 1 ∧ a4 = 1) := by
+  intro a0 a1 a2 a3 a4 h0 h1 h2
+  have z : ∀ a : ZMod 2, a = 0 ∨ a = 1 := by decide
+  rcases z a0 with rfl | rfl <;> rcases z a1 with rfl | rfl <;> rcases z a2 with rfl | rfl <;>
+    rcases z a3 with rfl | rfl <;> rcases z a4 with rfl | rfl <;> revert h0 h1 h2 <;> decide
 
 /-- The image of a state is read off from seven cells after three steps. -/
 private def y2 (a0 a1 a2 a3 a4 : ZMod 2) : ZMod 2 :=
@@ -1304,7 +1304,6 @@ private theorem iter3_apply (w : FiniteConfiguration) (p : ℤ) :
     finRule_apply, y3, y2]
   ring_nf
 
-set_option maxRecDepth 100000 in
 /-- **The set after three steps** (the kernel decision over fourteen cells): a window of
 fourteen cells of a state, whose image after three steps has the clear, set, clear, set, set,
 clear pattern, has set cells four and five places before that pattern's last set cell. -/
@@ -1678,13 +1677,12 @@ theorem growingWidth_lightCone_eq_zero_mirror_f74 (n t : ℕ) :
   growingWidth_lightCone_eq_zero_of_diam_le_affine
     (fun s k => diam_iterate_le_mirror_f74 s k) n t
 
-set_option maxRecDepth 8000 in
 /-- **Rule `74` and its mirror are in neither endpoint class**: `f74` and `LocalRule.mirrorRule f74`
 lie in neither `LocalRule.GrowsByEndpoints` nor `LocalRule.ZeroByEndpoints`. -/
 theorem not_mem_endpoint_classes_f74 :
     ∀ f ∈ ([f74, mirrorRule f74] : List LocalRule),
       ¬ GrowsByEndpoints f ∧ ¬ ZeroByEndpoints f := by
-  decide
+  decide +kernel
 
 /-- **Rule `74` is outside the left-clear class**: it sets a clear cell with a clear left
 neighbour and a set right neighbour, and it sets a cell whose left neighbour is set
@@ -1713,7 +1711,7 @@ theorem three_steps_needed_f74 :
       FiniteConfiguration) x =
       if x = 0 ∨ x = 1 ∨ x = 4 ∨ x = 5 ∨ x = 7 ∨ x = 8 then 1 else 0 := by
     intro x
-    simp only [Finsupp.add_apply, Finsupp.single_apply]
+    simp only [add_apply, Finsupp.single_apply]
     by_cases h0 : x = 0
     · subst h0; decide
     · by_cases h1 : x = 1
@@ -1726,8 +1724,7 @@ theorem three_steps_needed_f74 :
             · subst h7; decide
             · by_cases h8 : x = 8
               · subst h8; decide
-              · simp [Ne.symm h0, Ne.symm h1, Ne.symm h4, Ne.symm h5, Ne.symm h7, Ne.symm h8,
-                  h0, h1, h4, h5, h7, h8]
+              · simp [h0, h1, h4, h5, h7, h8]
   simp only [y]
   rw [iter2_apply, iter2_apply, iter2_apply, iter2_apply, iter2_apply, iter2_apply, iter2_apply]
   simp only [e, y2]
@@ -1818,11 +1815,11 @@ set_option linter.style.longLine false in
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.growingWidth_lightCone_eq_zero_mirror_of_leftClear
 
-/-- info: 'ECA.hq14' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.hq14' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.hq14
 
-/-- info: 'ECA.f14_values' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.f14_values' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f14_values
 
@@ -1830,15 +1827,15 @@ set_option linter.style.longLine false in
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f14_leftClear
 
-/-- info: 'ECA.f14_tap' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.f14_tap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f14_tap
 
-/-- info: 'ECA.hq6' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.hq6' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.hq6
 
-/-- info: 'ECA.f6_values' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.f6_values' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f6_values
 
@@ -1846,7 +1843,7 @@ set_option linter.style.longLine false in
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f6_leftClear
 
-/-- info: 'ECA.f6_tap' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.f6_tap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f6_tap
 
@@ -1895,11 +1892,11 @@ set_option linter.style.longLine false in
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.diam_iterate_five_alternating_f14
 
-/-- info: 'ECA.hq142' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.hq142' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.hq142
 
-/-- info: 'ECA.f142_values' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.f142_values' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f142_values
 
@@ -1927,7 +1924,7 @@ set_option linter.style.longLine false in
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.not_mem_endpoint_classes_f142
 
-/-- info: 'ECA.f142_not_leftClear' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.f142_not_leftClear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f142_not_leftClear
 
@@ -1936,7 +1933,7 @@ set_option linter.style.longLine false in
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.FiniteConfiguration.endsFrom_pattern_gain_one
 
-/-- info: 'ECA.f134_values' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.f134_values' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f134_values
 
@@ -1964,7 +1961,7 @@ set_option linter.style.longLine false in
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.not_mem_endpoint_classes_f134
 
-/-- info: 'ECA.f134_not_leftClear' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.f134_not_leftClear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f134_not_leftClear
 
@@ -1973,11 +1970,11 @@ set_option linter.style.longLine false in
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.finRule_f134_ne_f6_block
 
-/-- info: 'ECA.hq74' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.hq74' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.hq74
 
-/-- info: 'ECA.f74_values' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.f74_values' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f74_values
 
@@ -2005,7 +2002,7 @@ set_option linter.style.longLine false in
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.not_mem_endpoint_classes_f74
 
-/-- info: 'ECA.f74_not_leftClear' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.f74_not_leftClear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f74_not_leftClear
 

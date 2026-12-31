@@ -164,7 +164,7 @@ theorem FiniteConfiguration.OneParity.finRule_eq_f90_nonvacuous :
       (s : FiniteConfiguration), OneParity s ∧ finRule f h.1 s = finRule f90 hq90 s := by
   have hs : OneParity (Finsupp.single 0 1 + Finsupp.single 2 1) := by
     intro i j hi hj
-    simp only [Finsupp.add_apply, Finsupp.single_apply] at hi hj
+    simp only [add_apply, Finsupp.single_apply] at hi hj
     rw [even_iff_two_dvd]
     split_ifs at hi hj <;> first | omega | simp_all
   exact ⟨f18, agreesOffAdjacent_f18, _, hs,
@@ -240,15 +240,15 @@ theorem f90_does_not_erase_gapFill :
 
 end ECA
 
-/-- info: 'ECA.hq18' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.hq18' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.hq18
 
-/-- info: 'ECA.agreesOffAdjacent_f90' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.agreesOffAdjacent_f90' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.agreesOffAdjacent_f90
 
-/-- info: 'ECA.agreesOffAdjacent_f18' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.agreesOffAdjacent_f18' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.agreesOffAdjacent_f18
 

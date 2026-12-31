@@ -963,7 +963,7 @@ end ECA
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.exists_zero_pair
 
-/-- info: 'ECA.and_add_shift_eq_zero' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.and_add_shift_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.and_add_shift_eq_zero
 
@@ -1008,7 +1008,7 @@ Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.lateDisjointOnRay_of_three_mul_lt_nonvacuous
 
-/-- info: 'ECA.and_pump_top' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.and_pump_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.and_pump_top
 

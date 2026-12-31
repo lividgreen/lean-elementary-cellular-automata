@@ -234,7 +234,6 @@ private theorem exists_first_violation {w : ℕ → ZMod 2} (hn : ¬ Rule106Runs
       by_contra hm
       exact Nat.find_min hex (show i < Nat.find hex by omega) ⟨h0, h1, h2, by omega⟩
 
-set_option synthInstance.maxSize 1000 in
 private theorem local_bad_one (G : ℤ → ZMod 2)
     (c : ∀ k : ℤ, k < 0 → G k = 0 → G (k + 1) = 1 → G (k + 2) = 1 → (k + 1) % 3 = 0)
     (g0 : G 0 = 0) (g1 : G 1 = 1) (g2 : G 2 = 1) :
@@ -258,11 +257,13 @@ private theorem local_bad_one (G : ℤ → ZMod 2)
   generalize G 2 = x7 at *
   generalize G 3 = x8 at *
   generalize G 4 = x9 at *
-  revert c3 c4 c5 c6 c7 g0 g1 g2
-  revert x0 x1 x2 x3 x4 x5 x6 x7 x8 x9
-  decide +kernel
+  subst g0 g1 g2
+  have z : ∀ a : ZMod 2, a = 0 ∨ a = 1 := by decide
+  rcases z x0 with rfl | rfl <;> rcases z x1 with rfl | rfl <;> rcases z x2 with rfl | rfl <;>
+    rcases z x3 with rfl | rfl <;> rcases z x4 with rfl | rfl <;> rcases z x8 with rfl | rfl <;>
+    rcases z x9 with rfl | rfl <;>
+    simp_all (config := {decide := true})
 
-set_option synthInstance.maxSize 1000 in
 private theorem local_bad_two (G : ℤ → ZMod 2)
     (c : ∀ k : ℤ, k < 1 → G k = 0 → G (k + 1) = 1 → G (k + 2) = 1 → (k + 1) % 3 = 0)
     (g1 : G 1 = 0) (g2 : G 2 = 1) (g3 : G 3 = 1) :
@@ -288,9 +289,12 @@ private theorem local_bad_two (G : ℤ → ZMod 2)
   generalize G 3 = x8 at *
   generalize G 4 = x9 at *
   generalize G 5 = x10 at *
-  revert c3 c4 c5 c6 c7 c8 g1 g2 g3
-  revert x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10
-  decide +kernel
+  subst g1 g2 g3
+  have z : ∀ a : ZMod 2, a = 0 ∨ a = 1 := by decide
+  rcases z x0 with rfl | rfl <;> rcases z x1 with rfl | rfl <;> rcases z x2 with rfl | rfl <;>
+    rcases z x3 with rfl | rfl <;> rcases z x4 with rfl | rfl <;> rcases z x5 with rfl | rfl <;>
+    rcases z x9 with rfl | rfl <;> rcases z x10 with rfl | rfl <;>
+    simp_all (config := {decide := true})
 
 /-- A difference of the two sides at the shifted window is a difference at the original. -/
 private theorem ne_of_local {w : ℕ → ZMod 2} (a r : ℕ)
@@ -396,7 +400,7 @@ theorem rule106RenormIff_nonvacuous (w v : ℕ → ZMod 2)
   exact absurd this (by decide)
 
 set_option linter.style.longLine false in
-/-- info: 'ECA.renorm_window106_iterate_iff_of' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.renorm_window106_iterate_iff_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.renorm_window106_iterate_iff_of
 

@@ -676,7 +676,7 @@ set_option linter.style.longLine false in
 #print axioms ECA.pairWindow_window106_iterate_renorm
 
 set_option linter.style.longLine false in
-/-- info: 'ECA.imageWindow_mem_language' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.imageWindow_mem_language' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.imageWindow_mem_language
 

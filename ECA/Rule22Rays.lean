@@ -174,7 +174,7 @@ theorem f22_single_apply_eq_f90 (t : ℕ) (i : ℤ) :
   · have h22 : ∀ n, ⇑((finRule f22 hq22)^[n] (Finsupp.single (0 : ℤ) (1 : ZMod 2))) =
         (LocalRuleColumns.step Rule22Sparse.rule22)^[n] (Pi.single 0 1) := by
       intro n
-      rw [coe_finRule_iterate, f22_eq_rule22, Finsupp.single_eq_pi_single]
+      rw [coe_finRule_iterate, f22_eq_rule22, Finsupp.coe_single]
     have hodd := Rule22Sparse.iterate_step_rule22_odd_single j i
     have e1 := congrFun (h22 (2 * j + 1)) i
     have e2 := congrFun (h22 (2 * j)) (i - 1)

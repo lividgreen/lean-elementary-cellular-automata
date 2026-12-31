@@ -178,8 +178,8 @@ theorem not_exists_decim_law_f30 :
   have hdec : decim 1 0 (Finsupp.single (1 : ℤ) (1 : ZMod 2)) = decim 1 0 0 := by
     ext i
     rw [decim_apply, decim_apply]
-    simp only [Finsupp.single_apply, Finsupp.coe_zero, Pi.zero_apply]
-    have : ¬ (1 : ℤ) = 0 + 2 ^ 1 * i := by omega
+    simp only [Finsupp.single_apply, FunLike.coe_zero, Pi.zero_apply]
+    have : ¬ 0 + 2 ^ 1 * i = (1 : ℤ) := by omega
     simp only [this, ite_false]
   have h1 := hF (Finsupp.single (1 : ℤ) (1 : ZMod 2))
   have h0 := hF 0
@@ -187,7 +187,7 @@ theorem not_exists_decim_law_f30 :
   have h2 := congrArg (fun s : FiniteConfiguration => s 0) h1
   simp only [decim_apply] at h2
   simp only [Function.iterate_succ, Function.iterate_zero, Function.comp_apply, id_eq,
-    finRule_apply, f30, Finsupp.single_apply, Finsupp.coe_zero, Pi.zero_apply] at h2
+    finRule_apply, f30, Finsupp.single_apply, FunLike.coe_zero, Pi.zero_apply] at h2
   revert h2
   decide +revert
 

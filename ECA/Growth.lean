@@ -1060,7 +1060,6 @@ theorem diam_iterate_one_single_f166 :
 /-- **The two-cell state** `{0, 1}`: cells `0` and `1` set, all others clear. -/
 noncomputable def seedOneOne : FiniteConfiguration := Finsupp.single 0 1 + Finsupp.single 1 1
 
-set_option maxRecDepth 8000 in
 /-- **None of the twelve rules is in either class**: the six rules above and their mirrors lie
 in neither `LocalRule.GrowsByEndpoints` nor `LocalRule.ZeroByEndpoints`. -/
 theorem not_mem_endpoint_classes_middle_twelve :
@@ -1068,7 +1067,7 @@ theorem not_mem_endpoint_classes_middle_twelve :
         mirrorRule f46, mirrorRule f66, mirrorRule f174] :
         List LocalRule),
       ¬ GrowsByEndpoints f ∧ ¬ ZeroByEndpoints f := by
-  decide
+  decide +kernel
 
 /-! ## Rule `106`: the two-cell state is no image -/
 
@@ -1661,14 +1660,13 @@ theorem f98_values :
 /-- `f98` meets the traffic-class hypothesis. -/
 theorem f98_traffic : ∀ a b c, f98 a b c = 1 → (b = 0 ∧ c = 1) ∨ (a = 1 ∧ b = 1) := by decide
 
-set_option maxRecDepth 8000 in
 /-- **None of the six traffic rules is in either endpoint class**: `f226`, `f194`, `f98` and
 their mirrors lie in neither `LocalRule.GrowsByEndpoints` nor `LocalRule.ZeroByEndpoints`. -/
 theorem not_mem_endpoint_classes_traffic_six :
     ∀ f ∈ ([f226, f194, f98, mirrorRule f226, mirrorRule f194, mirrorRule f98] :
         List LocalRule),
       ¬ GrowsByEndpoints f ∧ ¬ ZeroByEndpoints f := by
-  decide
+  decide +kernel
 
 /-- **Identically zero growing width at `f226`** ([RuleSpace] §3 Proposition 3.6). -/
 theorem growingWidth_lightCone_eq_zero_f226 (n t : ℕ) :
@@ -1726,7 +1724,7 @@ theorem traffic_hypothesis_load_bearing :
     seedOneOne ∈ GrowingPart (finRule f106 hq106) diam ∧
     GrowingPart (finRule f106 hq106) diam ≠ ∅ :=
   ⟨⟨by decide, by decide⟩, seedOneOne_mem_growingPart_f106,
-    Set.nonempty_iff_ne_empty.mp ⟨_, seedOneOne_mem_growingPart_f106⟩⟩
+    Set.ne_empty_iff_nonempty.mpr ⟨_, seedOneOne_mem_growingPart_f106⟩⟩
 
 private theorem FiniteConfiguration.diam_eq_of_cells (s : FiniteConfiguration) {a b : ℤ} (hab : a ≤
   b) (ha : s a ≠ 0)
@@ -1813,51 +1811,51 @@ set_option linter.style.longLine false in
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.FiniteConfiguration.reflect_mem_growingPart_mirrorRule
 
-/-- info: 'ECA.hq106' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.hq106' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.hq106
 
-/-- info: 'ECA.f106_values' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.f106_values' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f106_values
 
-/-- info: 'ECA.hq166' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.hq166' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.hq166
 
-/-- info: 'ECA.f166_values' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.f166_values' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f166_values
 
-/-- info: 'ECA.hq38' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.hq38' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.hq38
 
-/-- info: 'ECA.f38_values' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.f38_values' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f38_values
 
-/-- info: 'ECA.hq46' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.hq46' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.hq46
 
-/-- info: 'ECA.f46_values' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.f46_values' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f46_values
 
-/-- info: 'ECA.hq66' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.hq66' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.hq66
 
-/-- info: 'ECA.f66_values' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.f66_values' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f66_values
 
-/-- info: 'ECA.hq174' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.hq174' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.hq174
 
-/-- info: 'ECA.f174_values' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.f174_values' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f174_values
 
@@ -2044,11 +2042,11 @@ set_option linter.style.longLine false in
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.growingWidth_lightCone_eq_zero_mirror_of_traffic
 
-/-- info: 'ECA.hq226' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.hq226' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.hq226
 
-/-- info: 'ECA.f226_values' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.f226_values' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f226_values
 
@@ -2056,11 +2054,11 @@ set_option linter.style.longLine false in
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f226_traffic
 
-/-- info: 'ECA.hq194' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.hq194' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.hq194
 
-/-- info: 'ECA.f194_values' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.f194_values' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f194_values
 
@@ -2068,11 +2066,11 @@ set_option linter.style.longLine false in
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f194_traffic
 
-/-- info: 'ECA.hq98' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.hq98' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.hq98
 
-/-- info: 'ECA.f98_values' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.f98_values' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.f98_values
 

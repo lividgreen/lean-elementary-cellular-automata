@@ -317,7 +317,7 @@ theorem finRule_iterate_mirror_nonvacuous :
         (Finsupp.single (0 : ℤ) (1 : ZMod 2)) (0 - i)) ∧
       ((finRule f90 hq90)^[1] (Finsupp.single (0 : ℤ) (1 : ZMod 2))) (0 + 1) = 1 := by
   refine ⟨by decide, fun i => ?_, ?_⟩
-  · simp only [Finsupp.single_apply, zero_add, zero_sub, eq_comm (a := (0 : ℤ)), neg_eq_zero]
+  · simp only [Finsupp.single_apply, zero_add, zero_sub, neg_eq_zero]
   · simp [finRule_apply, f90]
 
 end ECA

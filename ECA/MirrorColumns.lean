@@ -150,8 +150,8 @@ private def ThreeTap (F : FiniteConfiguration → FiniteConfiguration) (ε : ZMo
 private theorem threeTap_add {F : FiniteConfiguration → FiniteConfiguration} {ε : ZMod 2}
     (hF : ThreeTap F ε) (a b : FiniteConfiguration) : F (a + b) = F a + F b := by
   ext i
-  rw [Finsupp.add_apply, hF a i, hF b i, hF (a + b) i]
-  simp only [Finsupp.add_apply]
+  rw [add_apply, hF a i, hF b i, hF (a + b) i]
+  simp only [add_apply]
   ring
 
 private theorem threeTap_iterate_add {F : FiniteConfiguration → FiniteConfiguration} {ε : ZMod 2}
@@ -599,7 +599,7 @@ theorem eventuallyPeriodic_observedColumn_iff_of_oneParity_nonvacuous :
       FiniteConfiguration.OneParity (Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 2 1) := by
   refine ⟨agreesOffAdjacent_f18, ?_⟩
   intro i j hi hj
-  simp only [Finsupp.add_apply, Finsupp.single_apply] at hi hj
+  simp only [add_apply, Finsupp.single_apply] at hi hj
   rw [even_iff_two_dvd]
   split_ifs at hi hj <;> first | omega | simp_all
 
@@ -781,7 +781,7 @@ private theorem listSeed_eleven_eq_dbl :
   ext j
   simp only [listSeed, List.length_cons, List.length_nil, zero_add, Nat.reduceAdd,
     List.getD_eq_getElem?_getD, Finset.sum_range_succ, Finset.range_one, Finset.sum_singleton,
-    Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply, dbl_apply]
+    FunLike.coe_add, Pi.add_apply, Finsupp.single_apply, dbl_apply]
   split_ifs <;> first | rfl | (exfalso; omega)
 
 /-- **Rule `94`: the column from the seed `11` at its leftmost cell is not eventually periodic**
@@ -938,13 +938,13 @@ theorem not_eventuallyPeriodic_of_two_pow_blocks_nonvacuous :
       ((Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 1 1 :
         FiniteConfiguration) : ℤ → ZMod 2) i = 0 := by
     intro i hi
-    simp only [Finsupp.add_apply, Finsupp.single_apply]
+    simp only [add_apply, Finsupp.single_apply]
     split_ifs <;> first | omega | rfl
   have hL : ∀ i : ℤ, i ≤ 2 * 0 - 1 →
       ((Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 1 1 :
         FiniteConfiguration) : ℤ → ZMod 2) i = 0 := by
     intro i hi
-    simp only [Finsupp.add_apply, Finsupp.single_apply]
+    simp only [add_apply, Finsupp.single_apply]
     split_ifs <;> first | omega | rfl
   refine ⟨fun q => ?_, fun J => ?_⟩
   · obtain ⟨J, hJ⟩ := edge_copy threeTap_f90 two_pow_f90 _ 0 1 hR2 hL q

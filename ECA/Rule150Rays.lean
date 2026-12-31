@@ -396,9 +396,6 @@ private theorem orbit150_eq (fuel : ℕ) :
     by_cases h0 : t = 0
     · subst h0
       simp only [orbit150, ite_true, Function.iterate_zero, id_eq, Finsupp.single_apply]
-      by_cases hx : x = 0
-      · simp [hx]
-      · simp [hx, Ne.symm hx]
     · have h1 : 2 ^ Nat.log2 t ≤ t := Nat.log2_self_le h0
       have hpos : 0 < 2 ^ Nat.log2 t := by positivity
       have hlt : t - 2 ^ Nat.log2 t < fuel := by omega
@@ -1096,7 +1093,7 @@ theorem not_eventuallyPeriodic_observedRationalRay_f150_single_of_lt_nonvacuous 
 end ECA
 
 /-- info:
-'ECA.hq150' depends on axioms: [propext, Quot.sound] -/
+'ECA.hq150' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.hq150
 
@@ -1214,7 +1211,7 @@ set_option linter.style.longLine false in
 #print axioms ECA.not_eventuallyPeriodic_observedRationalRay_f150_single_of_coprime
 
 set_option linter.style.longLine false in
-/-- info: 'ECA.exists_two_pow_sub_ray_mod_three_ne_guard' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.exists_two_pow_sub_ray_mod_three_ne_guard' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.exists_two_pow_sub_ray_mod_three_ne_guard
 

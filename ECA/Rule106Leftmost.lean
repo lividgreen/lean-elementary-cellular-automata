@@ -102,7 +102,7 @@ theorem FiniteConfiguration.dropLeftmost_add {X Y : FiniteConfiguration} (hX : X
     by_contra hy
     exact lt_irrefl _ (hXY _ _ hm hy)
   have hsum : (X + Y) (X.support.min' hXne) ≠ 0 := by
-    rw [Finsupp.add_apply, hY0, add_zero]
+    rw [add_apply, hY0, add_zero]
     exact hm
   have hne : (X + Y).support.Nonempty := ⟨_, Finsupp.mem_support_iff.mpr hsum⟩
   have hmin : (X + Y).support.min' hne = X.support.min' hXne := by
@@ -111,14 +111,14 @@ theorem FiniteConfiguration.dropLeftmost_add {X Y : FiniteConfiguration} (hX : X
     · apply Finset.le_min'
       intro y hy
       have hy' := Finsupp.mem_support_iff.mp hy
-      rw [Finsupp.add_apply] at hy'
+      rw [add_apply] at hy'
       by_cases hxy : X y = 0
       · rw [hxy, zero_add] at hy'
         have := hXY _ _ hm hy'
         omega
       · exact Finset.min'_le _ _ (Finsupp.mem_support_iff.mpr hxy)
   ext i
-  rw [dropLeftmost_apply hne, hmin, Finsupp.add_apply, Finsupp.add_apply (dropLeftmost X) Y i,
+  rw [dropLeftmost_apply hne, hmin, add_apply, add_apply (dropLeftmost X) Y i,
     dropLeftmost_apply hXne]
   by_cases h : i = X.support.min' hXne
   · rw [ite_eq_left h, ite_eq_left h, h, hY0, add_zero]
@@ -162,7 +162,7 @@ theorem mem_range_or_dropLeftmost_mem_range_wolfram106 (hq : wolframRule 106 0 0
   have hAgt : ∀ i, a < i → A i = 0 := fun i hi => above_max'_eq_zero hAne (by omega)
   have hBlt : ∀ i, i < b → B i = 0 := fun i hi => below_min'_eq_zero hBne (by omega)
   have hcell : ∀ i, x (i + 1) + x (i - 1) * x i = A i + B i := fun i => by
-    rw [← finRule_wolfram106_apply hq x i, hx, Finsupp.add_apply]
+    rw [← finRule_wolfram106_apply hq x i, hx, add_apply]
   have hmid : ∀ i, a < i → i < b → x (i + 1) = x (i - 1) * x i := fun i h1 h2 => by
     have := hcell i
     rw [hAgt i h1, hBlt i h2, add_zero] at this
@@ -277,10 +277,10 @@ theorem FiniteConfiguration.dropLeftmost_single (a : ℤ) (c : ZMod 2) :
       exact Finset.singleton_nonempty a
     ext i
     rw [dropLeftmost_apply hne]
-    simp only [hs, Finset.min'_singleton, Finsupp.coe_zero, Pi.zero_apply]
+    simp only [hs, Finset.min'_singleton, FunLike.coe_zero, Pi.zero_apply]
     by_cases h : i = a
     · rw [ite_eq_left h]
-    · rw [ite_eq_right h, Finsupp.single_apply, ite_eq_right (Ne.symm h)]
+    · rw [ite_eq_right h, Finsupp.single_apply, ite_eq_right h]
 
 /-- A single set cell followed by cells strictly to its right loses that cell. -/
 theorem FiniteConfiguration.dropLeftmost_single_add {a : ℤ} {Y : FiniteConfiguration}
@@ -293,7 +293,7 @@ theorem FiniteConfiguration.dropLeftmost_single_add {a : ℤ} {Y : FiniteConfigu
   rw [dropLeftmost_add hX (fun i j hi hj => ?_), dropLeftmost_single, zero_add]
   have : i = a := by
     by_contra hne
-    exact hi (by rw [Finsupp.single_apply, ite_eq_right (Ne.symm hne)])
+    exact hi (by rw [Finsupp.single_apply, ite_eq_right hne])
   rw [this]
   exact hY j hj
 
@@ -303,8 +303,8 @@ private theorem pair_apply_ne_zero {b c j : ℤ}
   by_contra hn
   push Not at hn
   apply h
-  rw [Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply, ite_eq_right (Ne.symm hn.1),
-    ite_eq_right (Ne.symm hn.2), add_zero]
+  rw [add_apply, Finsupp.single_apply, Finsupp.single_apply, ite_eq_right hn.1,
+    ite_eq_right hn.2, add_zero]
 
 /-- Clearing the leftmost set cell of a pair of cells leaves the right one. -/
 theorem FiniteConfiguration.dropLeftmost_single_add_single {a b : ℤ} (h : a < b) :
@@ -313,7 +313,7 @@ theorem FiniteConfiguration.dropLeftmost_single_add_single {a b : ℤ} (h : a < 
   intro j hj
   have : j = b := by
     by_contra hne
-    exact hj (by rw [Finsupp.single_apply, ite_eq_right (Ne.symm hne)])
+    exact hj (by rw [Finsupp.single_apply, ite_eq_right hne])
   omega
 
 /-- A cell of the state with its leftmost set cell cleared is a cell of the state. -/
@@ -362,11 +362,11 @@ theorem mem_range_or_dropLeftmost_mem_range_wolfram106_nonvacuous
   · ext i
     rw [finRule_wolfram106_apply]
     rcases (by omega : i < -1 ∨ (-1 ≤ i ∧ i ≤ 8) ∨ 8 < i) with h | h | h
-    · simp (disch := omega) only [Finsupp.add_apply, Finsupp.single_eq_of_ne, add_zero, mul_zero]
+    · simp (disch := omega) only [add_apply, Finsupp.single_eq_of_ne, add_zero, mul_zero]
     · obtain ⟨h1, h2⟩ := h
-      simp only [Finsupp.add_apply, Finsupp.single_apply]
+      simp only [add_apply, Finsupp.single_apply]
       interval_cases i <;> decide
-    · simp (disch := omega) only [Finsupp.add_apply, Finsupp.single_eq_of_ne, add_zero, mul_zero]
+    · simp (disch := omega) only [add_apply, Finsupp.single_eq_of_ne, add_zero, mul_zero]
   · rw [dropLeftmost_single_add_single (by omega : (4 : ℤ) < 5)]
     refine ⟨Finsupp.single (6 : ℤ) (1 : ZMod 2), ?_⟩
     ext i
@@ -397,7 +397,7 @@ private theorem blocks_gap {ρ : FiniteConfiguration} {n : ℕ} {c : ℕ → ℤ
     (hc : ∀ j, j + 1 < n + 2 → c j + diam ρ + (2 : ℕ) ≤ c (j + 1)) {A : FiniteConfiguration}
     (hA : ∀ i, A i ≠ 0 → ρ (i - c 0) ≠ 0) (i j : ℤ) (hi : A i ≠ 0)
     (hj : ((Finset.range (n + 1)).sum fun m => translate (c (m + 1)) ρ) j ≠ 0) : i + 3 ≤ j := by
-  rw [Finsupp.finsetSum_apply] at hj
+  rw [sum_apply] at hj
   obtain ⟨m, hm, hm'⟩ := Finset.exists_ne_zero_of_sum_ne_zero hj
   rw [translate_apply'] at hm'
   have := copies_cells_apart (p := ρ) (k := n + 2) (G := 2) (c := c) le_rfl hc
@@ -413,7 +413,7 @@ private theorem blocks_drop {ρ : FiniteConfiguration} (hρ0 : ρ ≠ 0) {n : �
   rw [Finset.sum_range_succ', add_comm]
   rw [dropLeftmost_add ((translate_ne_zero_iff _).not.mpr hρ0), dropLeftmost_translate]
   · intro i j hi hj
-    rw [Finsupp.finsetSum_apply] at hj
+    rw [sum_apply] at hj
     obtain ⟨m, hm, hm'⟩ := Finset.exists_ne_zero_of_sum_ne_zero hj
     rw [translate_apply'] at hm'
     rw [translate_apply'] at hi
@@ -521,11 +521,11 @@ theorem Reproduces.dropLeftmost_mem_range_wolfram106_root_load_bearing
     ext i
     rw [finRule_wolfram106_apply]
     rcases (by omega : i < -2 ∨ (-2 ≤ i ∧ i ≤ 3) ∨ 3 < i) with h | h | h
-    · simp (disch := omega) only [Finsupp.single_eq_of_ne, Finsupp.add_apply, add_zero, mul_zero]
+    · simp (disch := omega) only [Finsupp.single_eq_of_ne, add_apply, add_zero, mul_zero]
     · obtain ⟨h1, h2⟩ := h
-      simp only [Finsupp.add_apply, Finsupp.single_apply]
+      simp only [add_apply, Finsupp.single_apply]
       interval_cases i <;> decide
-    · simp (disch := omega) only [Finsupp.single_eq_of_ne, Finsupp.add_apply, add_zero, mul_zero]
+    · simp (disch := omega) only [Finsupp.single_eq_of_ne, add_apply, add_zero, mul_zero]
   have hdrop : (Finsupp.single (-1 : ℤ) (1 : ZMod 2) + Finsupp.single 0 1 + Finsupp.single 1 1 :
       FiniteConfiguration).dropLeftmost =
       Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 1 1 := by
@@ -650,16 +650,16 @@ private theorem triple_apply_ne_zero {a b c j : ℤ}
   by_contra hn
   push Not at hn
   apply h
-  rw [Finsupp.add_apply, Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply,
-    Finsupp.single_apply, ite_eq_right (Ne.symm hn.1), ite_eq_right (Ne.symm hn.2.1),
-    ite_eq_right (Ne.symm hn.2.2), add_zero, add_zero]
+  rw [add_apply, add_apply, Finsupp.single_apply, Finsupp.single_apply,
+    Finsupp.single_apply, ite_eq_right hn.1, ite_eq_right hn.2.1,
+    ite_eq_right hn.2.2, add_zero, add_zero]
 
 private theorem triple_rightPairOnly :
     (Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 2 1 + Finsupp.single 3 1 :
       FiniteConfiguration).RightPairOnly := by
   refine ⟨3, by simp, by simp, fun i hi => ?_,
     fun i hi hi1 => ?_⟩
-  · simp (disch := omega) only [Finsupp.add_apply, Finsupp.single_eq_of_ne, add_zero]
+  · simp (disch := omega) only [add_apply, Finsupp.single_eq_of_ne, add_zero]
   · rcases triple_apply_ne_zero hi with h | h | h
     · subst h
       exact absurd hi1 (by simp)
@@ -711,7 +711,7 @@ theorem FiniteConfiguration.RightPairOnly.reproduces_wolfram106_iff
     have heq : s = FiniteConfiguration.translate (r - 1)
         (Finsupp.single (0 : ℤ) (1 : ZMod 2) + Finsupp.single 1 1) := by
       ext i
-      rw [translate_apply', Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply]
+      rw [translate_apply', add_apply, Finsupp.single_apply, Finsupp.single_apply]
       rcases (by omega : i < r - 1 ∨ i = r - 1 ∨ i = r ∨ r < i) with h | h | h | h
       · rw [hlow i h, ite_eq_right (by omega), ite_eq_right (by omega), add_zero]
       · subst h

@@ -88,14 +88,14 @@ private theorem exists_even_kinks_extension (a b : ℤ) (x : FiniteConfiguration
       · exact ⟨b + 2, by omega, by omega⟩
     have hsingle : ∀ i, i ≠ e → (Finsupp.single e (1 : ZMod 2)) i = 0 := fun i hi => by
       rw [Finsupp.single_apply]
-      exact ite_eq_right_iff.mpr fun h => absurd h.symm hi
+      exact ite_eq_right_iff.mpr fun h => absurd h hi
     have hze : z₀ e = 0 := by
       by_contra h
       have := (hz₀a e h).2
       omega
     obtain ⟨z, hzdef⟩ : ∃ z : FiniteConfiguration, z = z₀ + Finsupp.single e 1 := ⟨_, rfl⟩
     have hza : ∀ i, z i = z₀ i + Finsupp.single e (1 : ZMod 2) i := fun i => by
-      rw [hzdef, Finsupp.add_apply]
+      rw [hzdef, add_apply]
     refine ⟨z, fun i h1 h2 => ?_, ?_⟩
     · rw [hza, hsingle i (by omega), add_zero, hz₀x i h1 h2]
     · rw [kinkCount_eq_kinks]

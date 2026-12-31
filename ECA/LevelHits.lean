@@ -44,7 +44,7 @@ open FiniteConfiguration LocalRule
 theorem decim_add (M : ℕ) (r : ℤ) (a b : FiniteConfiguration) :
     decim M r (a + b) = decim M r a + decim M r b := by
   ext i
-  simp only [decim_apply, Finsupp.add_apply]
+  simp only [decim_apply, add_apply]
 
 /-- The decimation of a single-cell state: the cell `(c - r) / 2 ^ M` when `c` is on the
 residue, and zero otherwise. -/
@@ -138,7 +138,7 @@ theorem LocalRule.AgreesOffAdjacent.decim_iterate_add_single_eq_iff_nonvacuous :
     rw [even_iff_two_dvd]
     split_ifs at hi hj <;> first | omega | simp_all
   · intro i j hi hj
-    simp only [Finsupp.add_apply, Finsupp.single_apply] at hi hj
+    simp only [add_apply, Finsupp.single_apply] at hi hj
     rw [even_iff_two_dvd]
     split_ifs at hi hj <;> first | omega | simp_all
 
@@ -168,7 +168,7 @@ theorem decim_iterate_f22_add_single_eq_iff_nonvacuous :
     simp only [Finsupp.single_apply] at hi hj
     split_ifs at hi hj <;> first | omega | simp_all
   · intro i j hi hj
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply] at hi hj
+    simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_apply] at hi hj
     split_ifs at hi hj <;> first | omega | simp_all
 
 /-! ## The non-linear reproducing rules: a hit off the class is seen -/
@@ -195,43 +195,43 @@ theorem decim_iterate_add_single_ne_oneParityHosts :
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intro h
   · have h := congrFun (congrArg (⇑) h) (-1)
     simp only [decim_apply, Function.iterate_succ, Function.iterate_zero, Function.comp_apply,
-      id_eq, finRule_apply, f18, Finsupp.add_apply, Finsupp.single_apply] at h
+      id_eq, finRule_apply, f18, add_apply, Finsupp.single_apply] at h
     revert h
     norm_num
     decide +revert
   · have h := congrFun (congrArg (⇑) h) (-1)
     simp only [decim_apply, Function.iterate_succ, Function.iterate_zero, Function.comp_apply,
-      id_eq, finRule_apply, f82, Finsupp.add_apply, Finsupp.single_apply] at h
+      id_eq, finRule_apply, f82, add_apply, Finsupp.single_apply] at h
     revert h
     norm_num
     decide +revert
   · have h := congrFun (congrArg (⇑) h) (-1)
     simp only [decim_apply, Function.iterate_succ, Function.iterate_zero, Function.comp_apply,
-      id_eq, finRule_apply, f146, Finsupp.add_apply, Finsupp.single_apply] at h
+      id_eq, finRule_apply, f146, add_apply, Finsupp.single_apply] at h
     revert h
     norm_num
     decide +revert
   · have h := congrFun (congrArg (⇑) h) (-1)
     simp only [decim_apply, Function.iterate_succ, Function.iterate_zero, Function.comp_apply,
-      id_eq, finRule_apply, f210, Finsupp.add_apply, Finsupp.single_apply] at h
+      id_eq, finRule_apply, f210, add_apply, Finsupp.single_apply] at h
     revert h
     norm_num
     decide +revert
   · have h := congrFun (congrArg (⇑) h) (0)
     simp only [decim_apply, Function.iterate_succ, Function.iterate_zero, Function.comp_apply,
-      id_eq, finRule_apply, f218, Finsupp.add_apply, Finsupp.single_apply] at h
+      id_eq, finRule_apply, f218, add_apply, Finsupp.single_apply] at h
     revert h
     norm_num
     decide +revert
   · have h := congrFun (congrArg (⇑) h) (1)
     simp only [decim_apply, Function.iterate_succ, Function.iterate_zero, Function.comp_apply,
-      id_eq, finRule_apply, f26, Finsupp.add_apply, Finsupp.single_apply] at h
+      id_eq, finRule_apply, f26, add_apply, Finsupp.single_apply] at h
     revert h
     norm_num
     decide +revert
   · have h := congrFun (congrArg (⇑) h) (1)
     simp only [decim_apply, Function.iterate_succ, Function.iterate_zero, Function.comp_apply,
-      id_eq, finRule_apply, f154, Finsupp.add_apply, Finsupp.single_apply] at h
+      id_eq, finRule_apply, f154, add_apply, Finsupp.single_apply] at h
     revert h
     norm_num
     decide +revert
@@ -252,21 +252,21 @@ theorem decim_iterate_add_single_ne_doubledHosts :
   · have h := congrFun (congrArg (⇑) h) 0
     simp only [decim_apply, Function.iterate_succ, Function.iterate_zero, Function.comp_apply,
       id_eq, finRule_apply] at h
-    simp only [f94, wolframRule, Finsupp.add_apply, Finsupp.single_apply] at h
+    simp only [f94, wolframRule, add_apply, Finsupp.single_apply] at h
     revert h
     norm_num
     decide +revert
   · have h := congrFun (congrArg (⇑) h) 0
     simp only [decim_apply, Function.iterate_succ, Function.iterate_zero, Function.comp_apply,
       id_eq, finRule_apply] at h
-    simp only [f122, wolframRule, Finsupp.add_apply, Finsupp.single_apply] at h
+    simp only [f122, wolframRule, add_apply, Finsupp.single_apply] at h
     revert h
     norm_num
     decide +revert
   · have h := congrFun (congrArg (⇑) h) 0
     simp only [decim_apply, Function.iterate_succ, Function.iterate_zero, Function.comp_apply,
       id_eq, finRule_apply] at h
-    simp only [f126, wolframRule, Finsupp.add_apply, Finsupp.single_apply] at h
+    simp only [f126, wolframRule, add_apply, Finsupp.single_apply] at h
     revert h
     norm_num
     decide +revert
@@ -279,7 +279,7 @@ theorem decim_iterate_f22_add_single_ne :
   have h := congrFun (congrArg (⇑) h) 0
   simp only [decim_apply, Function.iterate_succ, Function.iterate_zero, Function.comp_apply,
     id_eq, finRule_apply] at h
-  simp only [f22, wolframRule, Finsupp.add_apply, Finsupp.single_apply] at h
+  simp only [f22, wolframRule, add_apply, Finsupp.single_apply] at h
   revert h
   norm_num
   decide +revert

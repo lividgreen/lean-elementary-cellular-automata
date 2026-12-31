@@ -457,7 +457,7 @@ set_option linter.style.longLine false in
 #print axioms ECA.exists_eventuallyExact_iff_eventuallyPeriodic
 
 set_option linter.style.longLine false in
-/-- info: 'ECA.eventuallyExact_nat_id_not_eventuallyPeriodic' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.eventuallyExact_nat_id_not_eventuallyPeriodic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.eventuallyExact_nat_id_not_eventuallyPeriodic
 

@@ -29,6 +29,9 @@ here over `mirrorNum` and `complementNum` (`card_classes_ofWolfram`).
 * The number of ones of a finitely supported configuration is kept exactly by the quiescent
   numbers `170`, `184`, `204`, `226` and `240` (`card_support_finRule_ofWolfram_iff`, which is
   `NumberConservation.conserves_iff` on the carrier `ℤ →₀ ZMod 2`).
+* A quiescent number is non-increasing, never increasing that number, exactly when it lies below
+  one of those five (`card_support_finRule_ofWolfram_le_iff`, which is
+  `NumberConservation.ones_step_le_iff` on the same carrier).
 * The six numbers `204`, `170`, `240`, `51`, `85`, `15` give bijections of the line, the identity,
   the two shifts and the three complemented ones (`lineRule_ofWolfram_204` and its five companions,
   `bijective_lineRule_ofWolfram_204` and its five companions).
@@ -381,6 +384,29 @@ theorem card_support_finRule_ofWolfram_iff (n : Fin 256) (hq : LocalRule.ofWolfr
       ↔ n ∈ ({170, 184, 204, 226, 240} : Finset (Fin 256)) := by
   rw [← NumberConservation.conserves_iff n (by rwa [LocalRule.ofWolfram_eq_elementaryRule] at hq)]
   simp only [LocalRule.ofWolfram_eq_elementaryRule] at hq ⊢
+  constructor
+  · intro h x hx
+    have e := h (Finsupp.ofSupportFinite x hx)
+    rw [← ones_coe, ← ones_coe, coe_finRule_step] at e
+    exact e
+  · intro h s
+    have e := h ⇑s (by rw [Finsupp.fun_support_eq]; exact s.support.finite_toSet)
+    rw [← coe_finRule_step (ElementaryRuleClasses.elementaryRule n) hq, ones_coe, ones_coe] at e
+    exact e
+
+/-- **Among the quiescent numbers, the non-increasing ones are exactly those below `170`, `184`,
+`204`, `226` or `240`**, on the carrier `ℤ →₀ ZMod 2`: the step of a finitely supported
+configuration never has more ones than the configuration exactly when the rule lies below a
+number-conserving one; it is `NumberConservation.ones_step_le_iff` through
+`LocalRule.ofWolfram_eq_elementaryRule`. -/
+theorem card_support_finRule_ofWolfram_le_iff (n : Fin 256)
+    (hq : LocalRule.ofWolfram n 0 0 0 = 0) :
+    (∀ s : FiniteConfiguration, (finRule (LocalRule.ofWolfram n) hq s).support.card ≤
+      s.support.card)
+      ↔ ∃ m ∈ ({170, 184, 204, 226, 240} : Finset (Fin 256)),
+        ∀ a b c, (LocalRule.ofWolfram n a b c).val ≤ (LocalRule.ofWolfram m a b c).val := by
+  simp only [LocalRule.ofWolfram_eq_elementaryRule] at hq ⊢
+  rw [← NumberConservation.ones_step_le_iff n hq]
   constructor
   · intro h x hx
     have e := h (Finsupp.ofSupportFinite x hx)

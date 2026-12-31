@@ -143,7 +143,7 @@ theorem copies_of_fullWindow_blockLattice {q u : FiniteConfiguration} (hq : q �
     push_cast [this]
     omega
   · ext x
-    rw [Finsupp.finsetSum_apply]
+    rw [sum_apply]
     simp only [translate_apply', hq_apply]
     have e : ∀ j : ℕ, x - (u.leftEnd - q.leftEnd + ((L * j : ℕ) : ℤ)) - q.leftEnd =
         (x - u.leftEnd) - (L : ℤ) * j := by
@@ -169,7 +169,7 @@ private noncomputable abbrev pairCfg : FiniteConfiguration :=
   Finsupp.single 0 1 + Finsupp.single 1 1
 
 private theorem pairCfg_apply (x : ℤ) : pairCfg x = if x = 0 ∨ x = 1 then 1 else 0 := by
-  simp only [Finsupp.add_apply, Finsupp.single_apply]
+  simp only [add_apply, Finsupp.single_apply]
   split_ifs <;> first | omega | decide
 
 private theorem pairCfg_ne_zero : pairCfg ≠ 0 := by
@@ -460,7 +460,7 @@ theorem copies_window106_orbit_nonvacuous (hq : wolframRule 106 0 0 0 = 0) :
 end ECA
 
 set_option linter.style.longLine false in
-/-- info: 'ECA.window106_iterate_eq_zero' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.window106_iterate_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.window106_iterate_eq_zero
 

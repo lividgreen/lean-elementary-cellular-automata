@@ -1,5 +1,5 @@
 name = "elementary_cellular_automata"
-version = "0.5.0"
+version = "0.6.0"
 keywords = ["math", "cellular-automata", "elementary-cellular-automata", "learning-theory"]
 
 [leanOptions]
@@ -11,20 +11,25 @@ weak.linter.style.header = false
 maxSynthPendingDepth = 3
 
 [[require]]
+name = "Forgive"
+git = "https://github.com/FormalizedFormalLogic/forgive"
+rev = "v4.37.1"
+
+[[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.36.0"
+rev = "v4.37.1"
 
 [[require]]
 name = "classical_upstream"
 git = "https://github.com/lividgreen/lean-classical-upstream"
-rev = "v0.6.0"
+rev = "v0.7.0"
 
 # Wolfram Institute's `Rule30PrizeKit` comes with it, inherited; it needs no Mathlib.
 [[require]]
 name = "rule30open"
 git = "https://github.com/lhallee/rule30-open"
-rev = "a3b4a64f8423bbc8380149a021f39e528b4ea189"
+rev = "d41a1cb0ad3997a8da348c3b66f6a9fa32f5dfb8"
 
 # In every library below the glob includes the root itself (`<Root>.*` matches the root and its
 # submodules, `<Root>.+` would exclude the root): Lake only counts a root that some glob matches,

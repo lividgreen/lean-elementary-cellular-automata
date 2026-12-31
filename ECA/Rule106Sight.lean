@@ -483,7 +483,7 @@ set_option linter.style.longLine false in
 #print axioms ECA.window106_iterate_pair_sharp
 
 set_option linter.style.longLine false in
-/-- info: 'ECA.window106_iterate_add_windowShift' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.window106_iterate_add_windowShift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.window106_iterate_add_windowShift
 

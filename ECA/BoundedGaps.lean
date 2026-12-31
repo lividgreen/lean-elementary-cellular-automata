@@ -242,7 +242,7 @@ theorem not_reproduces_of_gapLe : NotReproducesOfGapLe := by
   have hord := offsets_ordered_gap hc
   have hev : ∀ x, (U^[t] p) x = (Finset.range k).sum fun j => p (x - c j) := by
     intro x
-    rw [hs, Finsupp.finsetSum_apply]
+    rw [hs, sum_apply]
     exact Finset.sum_congr rfl fun j _ => translate_apply_gap _ _ _
   have hc01 : c 0 + diam p + (B + 1) ≤ c 1 := hc 0 (by omega)
   have hs0 : (U^[t] p) (b + c 0) ≠ 0 := by
@@ -805,9 +805,20 @@ def LocalRule.SevenConstLift (f : LocalRule) : Prop :=
       (f x5 x6 x7) = (f x6 x7 x8) ∧
       (f x6 x7 x8) = (f x7 x8 x9))
 
-set_option synthInstance.maxSize 2000 in
 instance (f : LocalRule) : Decidable (LocalRule.SevenConstLift f) := by
-  unfold LocalRule.SevenConstLift; infer_instance
+  unfold LocalRule.SevenConstLift
+  refine @Fintype.decidableForallFintype _ _ (fun x0 => ?_) _
+  refine @Fintype.decidableForallFintype _ _ (fun x1 => ?_) _
+  refine @Fintype.decidableForallFintype _ _ (fun x2 => ?_) _
+  refine @Fintype.decidableForallFintype _ _ (fun x3 => ?_) _
+  refine @Fintype.decidableForallFintype _ _ (fun x4 => ?_) _
+  refine @Fintype.decidableForallFintype _ _ (fun x5 => ?_) _
+  refine @Fintype.decidableForallFintype _ _ (fun x6 => ?_) _
+  refine @Fintype.decidableForallFintype _ _ (fun x7 => ?_) _
+  refine @Fintype.decidableForallFintype _ _ (fun x8 => ?_) _
+  refine @Fintype.decidableForallFintype _ _ (fun x9 => ?_) _
+  refine @Fintype.decidableForallFintype _ _ (fun x10 => ?_) _
+  infer_instance
 
 /-- The lifting of a window of seven constant cells, with the images given by their values. -/
 private theorem sevenConst_window {f : LocalRule} (h : f.SevenConstLift)
@@ -1414,7 +1425,7 @@ theorem pairFreeLe_finRule_wolfram202_nonvacuous :
   have hv : ∀ x : ℤ, (Finsupp.single 0 1 + Finsupp.single 3 1 + Finsupp.single 4 1 :
       FiniteConfiguration) x = if x = 0 ∨ x = 3 ∨ x = 4 then 1 else 0 := by
     intro x
-    simp only [Finsupp.add_apply, Finsupp.single_apply]
+    simp only [add_apply, Finsupp.single_apply]
     split_ifs <;> first | omega | decide
   have key : ∀ k : ℤ, (Finsupp.single 0 1 + Finsupp.single 3 1 + Finsupp.single 4 1 :
       FiniteConfiguration) k ≠ 0 → k = 0 ∨ k = 3 ∨ k = 4 := by

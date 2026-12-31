@@ -432,11 +432,11 @@ end ECA
 Every theorem above is `#print axioms`-clean on the standard triple, and the guards below make
 that build-enforced. -/
 
-/-- info: 'ECA.hq222' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.hq222' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.hq222
 
-/-- info: 'ECA.hq254' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ECA.hq254' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ECA.hq254
 
