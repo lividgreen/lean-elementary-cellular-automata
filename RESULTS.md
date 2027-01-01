@@ -955,7 +955,8 @@ statement's number in the library's paper is given where it has one.
   2003, Proposition 3.1 and Theorem 3.3, and is proved here by another argument), as rule 26 does.
   The orbit of rule 218 from a finite configuration is that of rule 90 at every step, or every
   column is eventually periodic (`iterate_f218_eq_f90_or_eventuallyPeriodic`; an observation of
-  Wolfram 2002, p. 952, with no proof there), and each case fails at an instance
+  Wolfram 2002, p. 952, with no proof there, and the wall of two set cells behind it is Goles,
+  Little and Rapaport's, 2008, on finite words), and each case fails at an instance
   (`iterate_f218_ne_f90_pair`, `not_eventuallyPeriodic_observedColumn_f218_single_one`). So a
   column of rule 154, 210, 26, 82 or 218 from any finite configuration has at most `C n` factors
   of length `n` (`exists_ncard_factors_observedColumn_offAdjacent_le`), and for every `n` some
@@ -1201,7 +1202,8 @@ statement's number in the library's paper is given where it has one.
   (`AgreesOffAdjacent.single_apply_zeroLine`), the Fibonacci ceiling holds
   (`AgreesOffAdjacent.card_ones_observedRationalRay_single_le_fib`) and the
   zero lines are the only lines reading `0` from some step on
-  (`AgreesOffAdjacent.exists_late_one_single_onLine_iff`). Rule 254, outside
+  (`AgreesOffAdjacent.exists_late_one_single_onLine_iff`). The class and its agreement with
+  rule 90 on one parity are Ohi's (2003, Proposition 1.1). Rule 254, outside
   the class, fills its light cone and reads `1` along the ray of speed `1/2`
   (`eventuallyPeriodic_observedRationalRay_wolfram254_single`). *Rule Space*
   Proposition 5.15. Boundary: the single seed.
@@ -1452,7 +1454,8 @@ statement's number in the library's paper is given where it has one.
   adjacent set cells (`AgreesOffAdjacent`; eight rules,
   `card_agreesOffAdjacent`, rule 18 among them) steps as rule 90 does on every
   finitely supported state whose set cells lie on one parity
-  (`OneParity.finRule_eq_f90`, `OneParity.iterate_eq_f90`), so a
+  (`OneParity.finRule_eq_f90`, `OneParity.iterate_eq_f90`; the class and this agreement are
+  Ohi's, 2003, Proposition 1.1, and again Rupe and Crutchfield's, 2018), so a
   further power of two of steps gives two translated copies of the orbit
   (`OneParity.iterate_two_pow_add`), which do not overlap once the power
   exceeds the support's width (`two_pow_copies_disjoint`). At rule 18, from
@@ -1832,7 +1835,8 @@ statement's number in the library's paper is given where it has one.
   doubling of a state in two steps to the doubling of one step of rule 90
   (`finRule_two_dbl`), and in `2 ^ (M + 1)` steps to that of `2 ^ M`
   (`finRule_iterate_dbl`). Exactly four rules agree so
-  (`card_doubledAgree`, `doubledAgree_cases`): 90, 94, 122 and 126. Rule 22
+  (`card_doubledAgree`, `doubledAgree_cases`): 90, 94, 122 and 126, the four Rupe and
+  Crutchfield (2018) find acting as rule 90 where every run of equal cells is even. Rule 22
   does not, and two of its steps break a doubled state (`not_doubled_f22`).
   *Rule Space* Proposition 5.8.
 - **Every pattern of a mechanism's class is reproduced** (`ReproducedPatterns.lean`): the identities
@@ -2546,8 +2550,12 @@ of them.
 A preprint read on 2026-10-13, Chan-López and Martín-Ruiz (2026), gives rule
 22's rows from a single cell in closed form; the classical package carries
 that form on every configuration supported in one coset of `4ℤ`, and the
-reproduction bracket's fifteen include rule 22 by it. Corrections are
-welcome as issues.
+reproduction bracket's fifteen include rule 22 by it. Two works read on
+2027-01-01 hold the classes behind three of its mechanisms: Ohi (2003,
+Proposition 1.1) the eight rules agreeing with rule 90 off adjacent cells, acting
+as rule 90 on one parity, and Rupe and Crutchfield (2018) those eight again, the
+four rules agreeing with it on doubled configurations, and rule 22's even steps
+on one coset of `4ℤ`. Corrections are welcome as issues.
 
 What is not here: Wolfram's four classes, which are not a formal notion; rules
 of wider radius or more states; and the surjectivity of the permutive rules, a
